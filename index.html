@@ -545,7 +545,7 @@ function cone(c, w, h, g, s, o = {}) {
 }
 const metres = v => v < 1000 ? Math.round(v) + ' m' : (v / 1000).toFixed(1) + ' km';
 
-// ---- contact symbols: NATO APP-6 / MIL-STD-2525 space-track frames and icons, geometry from the milsymbol library (MIT licence, Copyright (c) 2017 Måns Beckman - www.spatialillusions.com)
+// ---- contact symbols: NATO APP-6 / MIL-STD-2525 space-track frames and icons, geometry from the milsymbol library (MIT licence, Copyright (c) 2017 Måns Beckman - www.spatialillusions.com)
 const FR = { F: ['M155,150C155,50 115,30 100,30 85,30 45,50 45,150', 'M100,30C90,30 80,35 68.65625,50l62.6875,0C120,35 110,30 100,30'], H: ['M45,150L45,70 100,20 155,70 155,150', 'M67,50L100,20 133,50z'], N: ['M45,150L45,30 155,30 155,150', 'M45,50l0,-20 110,0 0,20z'], U: ['M65,150c-55,0 -50,-90 0,-90 0,-50 70,-50 70,0 50,0 55,90 0,90', 'M100,22.5C85,22.5 70,31.669 66,50L134,50C130,31.669 115,22.5 100,22.5z'] };
 const IC = { torpedo: 'm87,135v-11l6,-5V65l7,-10 7,10v54l6,5v11l-13,-10z', drone: 'm60,84 40,20 40,-20 0,8 -40,25 -40,-25z', fighter: 'F', frigate: 'FF', destroyer: 'DD', cruiser: 'CG' };
 const FP = {}; const p2d = d => FP[d] || (FP[d] = new Path2D(d));
