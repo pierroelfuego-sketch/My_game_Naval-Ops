@@ -1,5 +1,5 @@
 // Change VERSION whenever a file changes, so phones fetch the new copy.
-const VERSION = 'cone-of-fire-3';
+const VERSION = 'cone-of-fire-4';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil((async () => {
