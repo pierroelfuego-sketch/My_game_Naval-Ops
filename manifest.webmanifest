@@ -1,13 +1,13 @@
 {
-  "name": "Action Stations",
-  "short_name": "Action Stations",
-  "description": "Naval weapons officer game, playable offline.",
+  "name": "Cone of Fire",
+  "short_name": "Cone of Fire",
+  "description": "Space weapons officer game, playable offline.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#b9c2bf",
-  "theme_color": "#aeb8b6",
+  "background_color": "#0a0c0f",
+  "theme_color": "#0a0c0f",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
