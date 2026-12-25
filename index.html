@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Cone of Fire</title>
-<meta name="claude:search" content="Single-player space gunnery game in the browser. The player is the weapons officer of a warship, identifies contacts marked with NATO-style symbols, picks one of eight kinds of ammunition including nuclear and antimatter blasts, sees the cone of possible trajectories in 3D, fires, and manages jamming, defences, crew and damage. Black screen with thin pale and gold lines, touch controls, portrait.">
+<meta name="claude:search" content="Single-player space gunnery game in the browser. The player is the weapons officer of a warship, fights alone or beside allied ships, identifies contacts marked with NATO-style symbols, picks one of eight kinds of ammunition including nuclear and antimatter blasts, sees the cone of possible trajectories in 3D, fires, and manages jamming, defences, crew and damage. Black screen with thin pale and gold lines, touch controls, portrait.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0c0f">
 <link rel="manifest" href="manifest.webmanifest">
@@ -37,15 +37,15 @@ button.on{background:var(--ink);color:#0a0c0f}
 #time{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:4px;padding:6px 8px;background:var(--pan)}
 #time button{min-height:42px;padding:0}
 #pan{height:344px;padding:0 8px 8px;overflow:hidden;background:var(--pan)}
-#lst,#tdf,#tcr{height:calc(100% - 52px);overflow-y:auto;touch-action:pan-y}#tdf,#tcr{overflow-y:auto;touch-action:pan-y}#lst p{margin:0;color:var(--soft)}#lt{display:grid;grid-template-columns:1fr 1.15fr;gap:8px;align-items:center;margin-bottom:6px;padding-left:6px}
+#lst,#tdf,#tcr,#thm{height:calc(100% - 52px);overflow-y:auto;touch-action:pan-y}#tdf,#tcr,#thm{overflow-y:auto;touch-action:pan-y}#lst p{margin:0;color:var(--soft)}#lt{display:grid;grid-template-columns:1fr 1.15fr;gap:8px;align-items:center;margin-bottom:6px;padding-left:6px}
 #lst .tk{display:grid;grid-template-columns:28px 1.7fr 1fr 1fr;gap:9px;width:100%;text-align:left;align-items:center;margin-bottom:4px;font-variant-numeric:tabular-nums;font-weight:400;min-height:46px}#lst b{font-weight:500}
 #lst .tk span+span{text-align:right}
 .sy{width:28px;height:28px;flex:none;display:block;overflow:visible}
 #hd{display:grid;grid-template-columns:44px 1fr 62px 44px;gap:5px;align-items:center}
 #hd h2{margin:0;font-size:17px;font-weight:500;line-height:1.15;display:flex;gap:9px;align-items:center}#hd h2 small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
-#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 8px}#tabs button{padding:0;min-height:44px}#tabs .al{box-shadow:inset 0 -3px var(--H)}
+#tabs{display:grid;grid-template-columns:1.25fr 1fr 1.2fr .85fr .85fr;gap:4px;margin:0 0 8px}#tabs button{padding:0;min-height:44px;font-size:14px}#tabs .al{box-shadow:inset 0 -3px var(--H)}
 #ev{display:grid;grid-template-columns:104px 1fr;gap:10px;height:106px;margin-top:6px}#eo{width:104px;height:106px;border-radius:4px}
-#ev dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:1px 9px;font-size:14px;line-height:1.3;align-content:center}#ev dt{color:var(--soft)}#ev dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+#ev dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0 8px;font-size:13px;line-height:1.32;align-content:center}#ev dt{color:var(--soft)}#ev dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rw{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:7px}
 #cl button[data-c=H]{box-shadow:inset 0 -3px var(--H)}#cl button[data-c=N]{box-shadow:inset 0 -3px var(--N)}#cl button[data-c=F]{box-shadow:inset 0 -3px var(--F)}
 #cl [data-c=H].on{background:var(--H)}#cl [data-c=N].on{background:var(--N)}#cl [data-c=F].on{background:var(--F)}
@@ -56,6 +56,7 @@ button.on{background:var(--ink);color:#0a0c0f}
 #fr{display:grid;grid-template-columns:1fr 104px;gap:5px}#fr button{margin-top:6px;min-height:50px}#af{line-height:1.15;padding:0}.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 4px 7px;font-size:14px;color:var(--soft)}.bars b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}.bar{display:block;height:5px;background:#2a3039;border-radius:3px;overflow:hidden;margin-top:3px}.bar i{display:block;height:100%;background:var(--F)}
 #df{display:grid;grid-template-columns:1fr 1fr;gap:4px}#df button{text-align:left;min-height:58px;padding:5px 10px;line-height:1.2}#df b{display:flex;justify-content:space-between;font-weight:500}#df small{display:block;font-weight:400;font-size:13px;color:var(--soft);margin-top:2px}#df .on small{color:#3b3e44}
 #cx{width:100%;height:150px;display:block;margin-bottom:5px;touch-action:manipulation}#cr p{margin:0 4px 3px;font-size:14px;color:var(--soft)}#cr .ps{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:6px}.st{display:grid;grid-template-columns:1fr 44px 24px 44px;gap:4px;align-items:center;margin-bottom:4px}.st>b{text-align:center;font-weight:500;font-variant-numeric:tabular-nums}.st>button{padding:0;font-size:19px}.st .nm{text-align:left;padding:3px 10px;font-size:15px;line-height:1.2}.st .nm span{display:flex;justify-content:space-between;gap:8px}.st .nm em{font-style:normal;font-weight:400;font-size:13px;color:var(--soft);white-space:nowrap}.st .nm.pri{outline:2px solid var(--gold);outline-offset:-2px}.st .bad i{background:var(--H)}
+#md{margin:0 0 10px;color:var(--soft)}#sM button{min-height:50px;font-size:17px}#sT button{padding:0;font-size:14px}#hm p{margin:0 4px 6px;font-size:14px;color:#d2d3d1;font-variant-numeric:tabular-nums}.gl{display:grid;grid-template-columns:48px 1fr 48px;gap:10px;align-items:center;margin-bottom:8px}.gl button{font-size:20px;padding:0}.gl span{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.gl b{font-weight:500;white-space:nowrap}.gl em{font-style:normal;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}.gl .gb{display:block;position:relative;height:10px;background:#2a3039;border-radius:3px;margin-top:5px}.gb i{display:block;height:100%;background:var(--gold);border-radius:3px}.gb u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}#ho{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#ho button{padding:0;min-height:48px;font-size:14px}.ge{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-items:center;margin-top:6px;color:var(--soft);font-size:14px}.ge button{text-align:left;min-height:50px;line-height:1.2;color:var(--ink)}.ge button.on{color:#0a0c0f}.ge b{font-weight:500}.ge small{display:block;font-weight:400;font-size:13px;color:var(--soft)}.ge .on small{color:#3b3e44}.ge span b{color:var(--ink)}
 .go{background:var(--gold);color:#0a0c0f;width:100%;min-height:50px;font-size:18px;margin-top:7px}.go:disabled{background:#2a2820;color:#a89d7c}
 .scr{position:fixed;inset:0;z-index:5;background:var(--bg);overflow-y:auto;touch-action:pan-y;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .in{max-width:560px;margin:0 auto;padding:16px}
@@ -72,95 +73,106 @@ h1{font-size:46px;line-height:1;margin:0;font-weight:300;letter-spacing:-.02em}h
 #about p,#about li{font-size:16px;line-height:1.5}#about h3{margin:20px 0 4px;font-size:18px;font-weight:500}#about ul,#about ol{padding-left:20px;margin:6px 0}#about dl{display:grid;gap:12px;margin:8px 0}#about dt{font-weight:500;color:var(--gold);font-size:16px}#about dd{margin:0;font-size:16px;line-height:1.45}
 #cq section{margin:0 0 18px}#cq h3{font-size:17px;font-weight:500;margin:0 0 2px}#cq p{margin:3px 0;line-height:1.4}#cq .hd{color:var(--gold)}#cq .sp{display:grid;grid-template-columns:1fr 48px;gap:10px;border-top:1px solid #2a3039;padding:6px 0}#cq .sp b{font-weight:500}#cq .sp small{display:block;font-size:14px;color:var(--soft);line-height:1.35}#cq .sp i{font-style:normal;text-align:right;font-size:17px;font-variant-numeric:tabular-nums}#cq .dn i{color:var(--H)}#cq .up i{color:var(--N)}#cq details{border-top:1px solid #2a3039}#cq summary{padding:11px 0;cursor:pointer;line-height:1.35}#cq summary small{display:block;color:var(--soft);font-size:14px}
 @media(max-width:375px){#wd{font-size:13px}}
-@media(max-height:690px){#cx{height:128px}#pan{height:318px}#ev,#eo{height:98px}#hero{height:34vh}#wp button{min-height:52px;padding:1px 6px}#wd{margin-top:3px}.rw{margin-top:4px}#ev,#wp{margin-top:4px}#tabs{margin-bottom:5px}#tabs button,#fr button{min-height:40px}#fr button{margin-top:4px}#lst,#tdf,#tcr{height:calc(100% - 45px)}#time button{min-height:40px}}
+@media(max-height:690px){#cx{height:128px}#pan{height:318px}#ev,#eo{height:98px}#hero{height:34vh}#wp button{min-height:52px;padding:1px 6px}#wd{margin-top:3px}.rw{margin-top:4px}#ev,#wp{margin-top:4px}#tabs{margin-bottom:5px}#tabs button,#fr button{min-height:40px}#fr button{margin-top:4px}#lst,#tdf,#tcr,#thm{height:calc(100% - 45px)}#time button{min-height:40px}}
 </style>
 </head>
 <body>
 <div id="app">
-  <div id="top"><div><b id="tg"></b>Targets</div><div><b id="sc"></b>Score</div><div><b id="sd2"></b>Shield</div><div><b id="hu"></b>Hull</div><div><b id="pn"></b>Penalty</div><button id="mn" aria-label="Save and leave">≡</button></div>
+  <div id="top"><div><b id="tg"></b>Targets</div><div><b id="sc"></b>Score</div><div><b id="sd2"></b>Shield</div><div><b id="hu"></b>Hull</div><div><b id="pn"></b><span id="pl">Penalty</span></div><button id="mn" aria-label="Save and leave">≡</button></div>
   <div id="view"><canvas id="cv"></canvas><div id="cap" hidden></div>
     <div id="vt"><div class="sg"><button class="vb" id="v2">2D</button><button class="vb" id="v3">3D</button></div><div class="sg" id="cams"><button class="vb" data-m="side">Side</button><button class="vb" data-m="gun">Gun</button><button class="vb" data-m="target">Target</button></div></div>
     <div id="zm"><button class="vb" id="zi" aria-label="Zoom in">+</button><button class="vb" id="zo" aria-label="Zoom out">−</button></div>
     <div id="log"></div><div id="rp" hidden><input type="range" id="rs" min="0" max="1.3" step=".002" aria-label="Replay position"><button id="rx">Close</button></div>
   </div>
   <div id="time"><button data-s="0">Pause</button><button data-s="1">1×</button><button data-s="4">4×</button><button data-s="12">12×</button><button data-s="30">30×</button></div>
-  <div id="pan"><div id="tabs"><button data-t="id">Contacts</button><button data-t="wp">Ammo</button><button data-t="df">Defence</button><button data-t="cr">Crew</button></div><div id="lst"></div>
-    <div id="tdf" hidden><div class="bars" id="db"></div><div id="df"></div></div><div id="tcr" hidden><div id="cr"></div></div>
+  <div id="pan"><div id="tabs"><button data-t="id">Contacts</button><button data-t="wp">Ammo</button><button data-t="df">Defence</button><button data-t="cr">Crew</button><button data-t="hm">Helm</button></div><div id="lst"></div>
+    <div id="tdf" hidden><div class="bars" id="db"></div><div id="df"></div></div><div id="tcr" hidden><div id="cr"></div></div><div id="thm" hidden><div id="hm"></div></div>
     <div id="det" hidden>
       <div id="hd"><button id="pv" aria-label="Previous contact">‹</button><h2><svg class="sy" id="hs" viewBox="18 14 164 140"></svg><span id="hn"></span></h2><button id="all">List</button><button id="nx" aria-label="Next contact">›</button></div>
-      <div id="tid"><div id="ev"><canvas id="eo" width="208" height="212"></canvas><dl><dt>Range</dt><dd id="r1"></dd><dt>Speed</dt><dd id="r2"></dd><dt>Engine</dt><dd id="r3"></dd><dt>Hail</dt><dd id="r4"></dd><dt>State</dt><dd id="r5"></dd></dl></div>
+      <div id="tid"><div id="ev"><canvas id="eo" width="208" height="212"></canvas><dl><dt>Range</dt><dd id="r1"></dd><dt>Speed</dt><dd id="r2"></dd><dt>Engine</dt><dd id="r3"></dd><dt>Load</dt><dd id="r6"></dd><dt>Hail</dt><dd id="r4"></dd><dt>State</dt><dd id="r5"></dd></dl></div>
         <div class="rw"><button id="aS">Scan</button><button id="aH">Hail</button><button id="aT">Choose type</button></div>
-        <div class="rw" id="cl"><button data-c="H">Hostile</button><button data-c="N">Neutral</button><button data-c="F">Allied</button></div></div>
+        <div class="rw" id="fx" hidden><button id="aF"></button></div><div class="rw" id="cl"><button data-c="H">Hostile</button><button data-c="N">Neutral</button><button data-c="F">Allied</button></div></div>
       <div id="twp" hidden><div id="wp"></div><div id="wx"><div id="wd"></div><button id="wy">Details</button></div><div id="fr"><button class="go" id="fire">Fire</button><button id="af"></button></div></div>
     </div></div>
 </div>
 <div class="scr" id="home"><div id="hero"><canvas id="hc"></canvas><h1>Cone<br>of Fire</h1></div><div class="in">
-  <div class="seg" id="sF"></div><div class="seg" id="sT"></div><h2 id="sn"></h2><div id="sd"></div><ul id="ws"></ul>
+  <div class="seg" id="sM"></div><p id="md"></p><div class="seg" id="sF"></div><div class="seg" id="sT"></div><h2 id="sn"></h2><div id="sd"></div><ul id="ws"></ul>
   <button class="go" id="res" hidden></button><button class="go" id="go">Start mission</button><button class="wide" id="hlp">How to play</button><p id="car"></p></div></div>
 <div class="scr" id="ident" hidden><div class="in"><div class="stick"><h2 id="it"></h2><button id="ix">Close</button></div><div class="cards" id="ic"></div></div></div>
 <div class="scr" id="end" hidden><div class="in"><h1 id="et"></h1><p id="ep" style="font-size:17px"></p><table class="tb"><tbody id="eb"></tbody></table><button class="go" id="en"></button><button class="wide" id="eh">Change ship</button></div></div>
 <div class="scr" id="calc" hidden><div class="in"><div class="stick"><h2>Hit calculation</h2><button id="cz">Close</button></div><div id="cq"></div></div></div>
 <div class="scr" id="about" hidden><div class="in"><div class="stick"><h2>How to play</h2><button id="ax">Close</button></div>
-<ol><li>Tap a contact on the map or in the list.</li><li>Find out what it is: scan its shape, hail it, look at its engine.</li><li>Mark it hostile, neutral or allied. Choosing the exact type adds 50% to its points and makes the predictions correct.</li><li>Open Ammo, compare the cones, and fire. Or turn on Auto fire, and the guns pick their own ammo for every ship you marked hostile.</li><li>Watch the rounds arrive. Tap Replay on the result to see it again.</li></ol>
-<p>Destroy or shut down the target number of hostile ships to win. A neutral loss costs 35 penalty points and an allied loss 50. You lose at 100 penalty points, or when your hull is gone.</p>
+<p>There are two modes. In <b>Patrol</b> you identify each contact before you shoot. In <b>Fleet battle</b> there are no civilians, every ship is identified, and allied ships fight beside you. Steps 2 and 3 are only for Patrol.</p><ol><li>Tap a contact on the map or in the list.</li><li>Find out what it is: scan its shape, hail it, look at its engine.</li><li>Mark it hostile, neutral or allied. Choosing the exact type adds 50% to its points and makes the predictions correct.</li><li>Open Ammo, compare the cones, and fire. Or turn on Auto fire, and the guns pick their own ammo for every ship you marked hostile.</li><li>Watch the rounds arrive. Tap Replay on the result to see it again.</li></ol>
+<p>In a fleet battle you win when every enemy ship is out of the fight. The enemy arrives in two groups. Allied ships choose their own targets. Select an enemy and tap "Allies, attack this" to point them at it. In both modes:</p><p>Destroy or shut down the target number of hostile ships to win. A neutral loss costs 35 penalty points and an allied loss 50. You lose at 100 penalty points, or when your hull is gone.</p>
 <h3>Ammunition</h3><dl id="ad"></dl>
-<p>Shields take damage first, then armour reduces what reaches the hull. Ion rounds strip shields fastest. Auto fire never uses nuclear or antimatter warheads. While a warhead is flying, the Fire button becomes Detonate now.</p><h3>Hit calculation</h3><p>PH is the probability of a hit. Each shot starts from the weapon's base PH. Then distance, target size and angle, gun crew, track quality, sensors, jamming, deflection, gravity and target agility change it one after the other. Agility depends on the ship, its crew's skill, its load and its damage. Then the game rolls 1 to 100: at or under the final PH is a hit. Tap Details in the Ammo tab to see every step for your next shot, and Report on a result to see the roll and what decided it. Seekers and warheads are calculated again close to the target, so jamming it during their flight helps. Enemy shots at you follow the same kind of steps.</p><h3>Defence and jamming</h3><dl><dt>ECM</dt><dd>Jams the enemy's aim at you, and can break a torpedo's lock.</dd><dt>OECM</dt><dd>Offensive jamming of one chosen ship within 200 km. It cannot launch torpedoes, its aim, jamming and point defence drop, and its shield stops recharging.</dd><dt>ECCM</dt><dd>Protects your sensors and seekers from enemy jamming.</dd><dt>Interceptors, point defence, decoys</dt><dd>Interceptors reach 75 km, point defence 16 km. A decoy pulls torpedoes away from you.</dd></dl><p>All three jammers use power. If it runs out, they switch off.</p><h3>Crew and damage control</h3><p>Hits that get through damage a system, start fires and injure crew. The Crew tab shows your ship cut open. Tap a room to select it, then add or remove teams. Each small figure is a team of six. Damage control teams put out fires first, then repair. The room you select is repaired first. The medical bay returns the injured to work.</p><h3>Symbols</h3><p>Contacts use the NATO space-track frames: red peak for hostile, green square for neutral, blue dome for allied, yellow cloverleaf for unknown. Letters inside appear once you have scanned: FF frigate, DD destroyer, CG cruiser, F fighter, CIV civilian. Space has no official frames for warship classes, so those letters come from the naval set.</p><h3>Reading the cone</h3><p>Each line is a path a round could take. The gold rings show how wide the pattern gets. The grey wireframe is the target, drawn to the same scale as the rings. The dashed red circle shows how far it can dodge before the rounds arrive. If the gold lines fill the red circle, you will probably hit.</p>
-<h3>Tips</h3><ul><li>Union ships have mirror coating, so the lance is weak against them. League ships have heavy armour, so flak is useless. Compact ships shoot down seekers and jam your sensors.</li><li>Hostile ships sometimes claim to be civilian. Check that the scan and the engine agree with the answer.</li><li>About one allied ship in eight has a broken code and does not answer.</li><li>A longer track makes a better aim. A scan makes it better at once, but may warn the target.</li><li>Close the range before firing at anything that dodges.</li><li>Automatic classification hails every contact and marks it allied only on a valid allied code. The rest stays your decision.</li><li>Cruisers have the most hull and ammunition, so start with one for an easier game.</li></ul>
-<h3>How the physics works</h3><p>The ships and factions are invented. Rounds fly without drag at the speeds shown and fall toward the black hole by Newton's law, so slow rounds curve more. Ships steer with their engines and are not pulled. In the 3D firing view, distance along the flight is compressed. Everything sideways is to scale.</p></div></div>
+<p>Shields take damage first, then armour reduces what reaches the hull. Ion rounds strip shields fastest. Auto fire never uses nuclear or antimatter warheads. While a warhead is flying, the Fire button becomes Detonate now.</p><h3>Hit calculation</h3><p>PH is the probability of a hit. Each shot starts from the weapon's base PH. Then distance, target size and angle, gun crew, track quality, sensors, jamming, deflection, gravity and target agility change it one after the other. Agility depends on the G load the ship can hold, its crew's skill, its load and its damage. A target that is burning its engine is harder to lead. Ships near the target help to shoot down seekers and warheads. Then the game rolls 1 to 100: at or under the final PH is a hit. Tap Details in the Ammo tab to see every step for your next shot, and Report on a result to see the roll and what decided it. Seekers and warheads are calculated again close to the target, so jamming it during their flight helps. Enemy shots at you follow the same kind of steps.</p><h3>Defence and jamming</h3><dl><dt>ECM</dt><dd>Jams the enemy's aim at you, and can break a torpedo's lock.</dd><dt>OECM</dt><dd>Offensive jamming of one chosen ship within 2,000 km. It cannot launch torpedoes, its aim, jamming and point defence drop, and its shield stops recharging.</dd><dt>ECCM</dt><dd>Protects your sensors and seekers from enemy jamming.</dd><dt>Interceptors, point defence, decoys</dt><dd>Interceptors reach 750 km and are carried mostly by destroyers and cruisers. Point defence reaches 160 km, and every ship from frigate size up has it. A decoy pulls torpedoes away from you.</dd><dt>Defending each other</dt><dd>Ships within 200 km of each other fire their point defence at torpedoes aimed at a neighbour, and interceptors cover allies within 300 km. This works for you, your allies and the enemy.</dd></dl><p>Each burst has its own chance. A fast torpedo, one that crosses at a steep angle, or one that dodges hard is more difficult to stop, and your crew aims worse under G. On the map, dashed lines are interceptors, short bright lines are point defence, and a star is a kill. The dashed circle shows your point defence reach. The Defence tab zooms in so you can watch.</p><p>All three jammers use power. If it runs out, they switch off.</p><h3>Helm, speed and G load</h3><p>Nothing slows a ship down in space. The engine only changes your speed, so to brake, the ship turns round and burns the other way. The Helm tab gives the orders. Select a contact first to steer by it.</p><dl><dt>Close in</dt><dd>Approach to about 300 km, and brake in time.</dd><dt>Match speed</dt><dd>Keep the distance as it is.</dd><dt>Open range</dt><dd>Burn away from it.</dd><dt>Cross</dt><dd>Fly across its line of fire, which makes you harder to hit.</dd><dt>Hold place</dt><dd>Stop in the sector and resist the pull of the black hole.</dd><dt>Engine off</dt><dd>Keep the speed you have. The black hole will pull you in.</dd></dl><p>Thrust sets how many G the engine may use, for orders and for dodging. More G makes you harder to hit. The crew works normally up to 60% of its limit, 35% worse at the limit, and is injured above it. Union ships have inertial dampers and hold the most. League crews lie in fluid-filled couches. Compact crews have no protection. Uncrewed ships hold 11 to 13 G, but every station works at 80%. Every burn uses fuel.</p><h3>Crew and damage control</h3><p>Hits that get through damage a system, start fires and injure crew. The Crew tab shows your ship cut open. Tap a room to select it, then add or remove teams. Each small figure is a team of six. Damage control teams put out fires first, then repair. The room you select is repaired first. The medical bay returns the injured to work.</p><h3>Symbols</h3><p>Contacts use the NATO space-track frames: red peak for hostile, green square for neutral, blue dome for allied, yellow cloverleaf for unknown. Letters inside appear once you have scanned: FF frigate, DD destroyer, CG cruiser, UC uncrewed ship, F fighter, CIV civilian. Space has no official icons for warship classes, so those letters come from the naval set, except UC, which is this game's own.</p><h3>Reading the cone</h3><p>Each line is a path a round could take. The gold rings show how wide the pattern gets. The grey wireframe is the target, drawn to the same scale as the rings. The dashed red circle shows how far it can dodge before the rounds arrive. If the gold lines fill the red circle, you will probably hit.</p>
+<h3>Tips</h3><ul><li>Union ships have mirror coating, so the lance is weak against them. League ships have heavy armour, so flak is useless. Compact ships shoot down seekers and jam your sensors.</li><li>Hostile ships sometimes claim to be civilian. Check that the scan and the engine agree with the answer.</li><li>About one allied ship in eight has a broken code and does not answer.</li><li>A longer track makes a better aim. A scan makes it better at once, but may warn the target.</li><li>Close the range before firing at anything that dodges. Slugs work best inside 800 km.</li><li>Automatic classification hails every contact and marks it allied only on a valid allied code. The rest stays your decision.</li><li>Cruisers have the most hull and ammunition, so start with one for an easier game.</li></ul>
+<h3>How the physics works</h3><p>The ships and factions are invented. Rounds fly without drag at the speeds shown and fall toward the black hole by Newton's law, so slow rounds curve more. The black hole has the mass of the Moon and pulls warships too. Everything keeps its speed until an engine changes it, and your rounds keep the speed your ship had when it fired. G protection beyond today's limits is invented. In the 3D firing view, distance along the flight is compressed. Everything sideways is to scale.</p></div></div>
 <script>
 {
 // ---------- DATA: ammunition, factions, ships. Units: km, seconds, km/s unless a name says metres ----------
 // shm = multiplier against shields. R, life = blast radius and duration.
 // eff = share of damage that gets through no / light / heavy armour.
 const W = {
-  slug:  { b: 'Slugs', shm: 0.6, n: 'Rail slugs', v: 14, rng: 300, cnt: 3, rl: 6, dmg: 55, eff: [1, 1, .95], disp: .1, shape: 'needle',
+  slug:  { b: 'Slugs', shm: 0.6, n: 'Rail slugs', v: 300, rng: 1800, cnt: 3, rl: 6, dmg: 55, eff: [1, 1, .95], disp: .1, shape: 'needle',
     s: 'Tight and fast, goes through armour. A dodging target is hard to catch.', tip: 'Three solid slugs in a tight, fast cone. They pierce any armour, but a target that dodges is hard to catch far out.' },
-  flak:  { b: 'Flak', shm: 0.5, n: 'Flak', v: 7, rng: 70, cnt: 60, rl: 5, dmg: 7, eff: [1, .12, .03], prox: 9, shape: 'wide',
+  flak:  { b: 'Flak', shm: 0.5, n: 'Flak', v: 130, rng: 500, cnt: 60, rl: 5, dmg: 7, eff: [1, .12, .03], prox: 9, shape: 'wide',
     s: 'Sixty pellets for drones, fighters and torpedoes. Armour stops it.', tip: 'Sixty pellets in a wide cone. Made for drones, fighters and torpedoes. Armour stops it.' },
-  burst: { b: 'Burst', shm: 0.8, n: 'Burst shells', v: 9, rng: 170, cnt: 32, rl: 8, dmg: 17, eff: [1, .8, .35], prox: 3, disp: .15, shape: 'trumpet',
+  burst: { b: 'Burst', shm: 0.8, n: 'Burst shells', v: 220, rng: 1100, cnt: 32, rl: 8, dmg: 17, eff: [1, .8, .35], prox: 3, disp: .15, shape: 'trumpet',
     s: 'Opens into fragments just before the target. Good against dodgers.', tip: 'Two shells fly tight, then burst into fragments just before the target. A good answer to ships that dodge.' },
-  seek:  { b: 'Seekers', shm: 0.8, n: 'Seekers', v: 3.4, rng: 260, cnt: 6, rl: 10, dmg: 26, eff: [1, .8, .45], prox: 4, shape: 'swarm',
+  seek:  { b: 'Seekers', shm: 0.8, n: 'Seekers', v: 70, rng: 2200, cnt: 6, rl: 10, dmg: 26, eff: [1, .8, .45], prox: 4, shape: 'swarm',
     s: 'Guided, follows a dodge. Point defence can shoot them down.', tip: 'Six guided missiles spread out and close in from all sides. They follow a dodge, but point defence shoots them down.' },
-  lance: { b: 'Lance', shm: 1, n: 'Laser lance', v: 299792, rng: 80, cnt: 9, rl: 12, dmg: 85, eff: [1, .85, .65], shape: 'beam',
+  lance: { b: 'Lance', shm: 1, n: 'Laser lance', v: 299792, rng: 800, cnt: 9, rl: 12, dmg: 85, eff: [1, .85, .65], shape: 'beam',
     s: 'Instant, cannot be dodged. Weakens with distance and on mirror hulls.', tip: 'Arrives instantly, so nothing can dodge it. The beam widens and weakens with distance, and mirror coating reflects it.' },
-  ion:   { b: 'Ion', shm: 3, n: 'Ion round', v: 5, rng: 140, cnt: 1, rl: 9, dmg: 70, eff: [1, 1, .7], prox: 90, disp: .15, shape: 'sphere',
+  ion:   { b: 'Ion', shm: 3, n: 'Ion round', v: 140, rng: 1200, cnt: 1, rl: 9, dmg: 70, eff: [1, 1, .7], prox: 90, disp: .15, shape: 'sphere',
     s: 'Shuts a ship down and spares the crew. Low penalty if you were wrong.', tip: 'One slow round that shuts a ship down without killing the crew. Costs few points if you were wrong. Gravity bends it most.' },
-  nuke:  { b: 'Nuclear', shm: 1.4, n: 'Nuclear warhead', v: 4, rng: 280, cnt: 1, rl: 18, dmg: 420, eff: [1, .9, .75], R: 9, life: 7, shape: 'blast',
-    s: 'Blast of 9 km radius. Everything that enters it is hit, friends and your own ship included.', tip: 'A guided missile with a blast of 9 km radius that burns for 7 seconds. Anything inside it or flying into it is hit: enemies, friends, torpedoes and your own ship. Full shields and heavy armour can save a big ship at the edge.' },
-  anti:  { b: 'Antimatter', shm: 1.4, n: 'Antimatter warhead', v: 3.4, rng: 280, cnt: 1, rl: 30, dmg: 1200, eff: [1, 1, .9], R: 22, life: 11, shape: 'blast',
-    s: 'Blast of 22 km radius. Very little survives it. Check who else is near.', tip: 'The same idea with a blast of 22 km radius that lasts 11 seconds. Hardly anything survives it, so check who else is near before you fire.' }
+  nuke:  { b: 'Nuclear', shm: 1.4, n: 'Nuclear warhead', v: 75, rng: 2600, cnt: 1, rl: 18, dmg: 420, eff: [1, .9, .75], R: 45, life: 7, shape: 'blast',
+    s: 'Blast of 45 km radius. Everything that enters it is hit, friends and your own ship included.', tip: 'A guided missile with a blast of 45 km radius that burns for 7 seconds. Anything inside it or flying into it is hit: enemies, friends, torpedoes and your own ship. Full shields and heavy armour can save a big ship at the edge.' },
+  anti:  { b: 'Antimatter', shm: 1.4, n: 'Antimatter warhead', v: 65, rng: 2600, cnt: 1, rl: 30, dmg: 1200, eff: [1, 1, .9], R: 110, life: 11, shape: 'blast',
+    s: 'Blast of 110 km radius. Very little survives it. Check who else is near.', tip: 'The same idea with a blast of 110 km radius that lasts 11 seconds. Hardly anything survives it, so check who else is near before you fire.' }
 };
 const AMMO = Object.keys(W);
 
 const FAC = {
-  T: { n: 'Terran Union', a: 'Union', drive: 'blue helium-3 torch', trait: 'strong shields and mirror coating', foe: 'A' },
+  T: { n: 'Terran Union', a: 'Union', drive: 'blue helium-3 torch', trait: 'strong shields, mirror coating, best G protection', foe: 'A' },
   A: { n: 'Ares League', a: 'League', drive: 'violet antimatter glow', trait: 'heavy armour, weak shields', foe: 'B' },
-  B: { n: 'Belt Compact', a: 'Compact', drive: 'white steam plume', trait: 'strong point defence and jamming', foe: 'T' }
+  B: { n: 'Belt Compact', a: 'Compact', drive: 'white steam plume', trait: 'strong point defence and jamming, low G limits', foe: 'T' }
 };
-// Contact types. L metres, v km/s, a = dodge m/s², hp hull, sh shield, ecm jamming 0-1, ar armour 0-2, mir mirror coat, pd chance to shoot down each seeker
+// Contact types. L metres, v cruising speed in units of 10 km/s, hp hull, sh shield, ecm jamming 0-1, ar armour 0-2, mir mirror coat, pd chance to shoot down each seeker
 const T = {
-  Td: { f: 'T', c: 'drone',     n: 'Wasp',       L: 9,   v: 1.3, a: 7,  hp: 6, sh: 0,   ar: 0, pts: 10 },
-  Tf: { f: 'T', c: 'fighter',   n: 'Swift',      L: 24,  v: 1.0, a: 11, hp: 16, sh: 8,  ar: 0, pd: .15, pts: 20 },
-  Tg: { f: 'T', c: 'frigate',   n: 'Halcyon',    L: 120, v: .55, a: 3,  hp: 90, sh: 70, ecm: 0.2,  ar: 1, mir: 1, pd: .2, pts: 45 },
-  Ty: { f: 'T', c: 'destroyer', n: 'Meridian',   L: 190, v: .5,  a: 2.4, hp: 140, sh: 110, ecm: 0.3, ar: 1, mir: 1, pd: .3, pts: 60 },
-  Tc: { f: 'T', c: 'cruiser',   n: 'Concordia',  L: 310, v: .4,  a: 1.4, hp: 220, sh: 170, ecm: 0.4, ar: 1, mir: 1, pd: .35, pts: 90 },
-  Ad: { f: 'A', c: 'drone',     n: 'Dart',       L: 8,   v: 1.5, a: 6,  hp: 7, sh: 0,   ar: 0, pts: 10 },
-  Af: { f: 'A', c: 'fighter',   n: 'Kestrel',    L: 21,  v: 1.15, a: 10, hp: 18, sh: 0, ar: 0, pd: .15, pts: 20 },
-  Ag: { f: 'A', c: 'frigate',   n: 'Halberd',    L: 105, v: .6,  a: 2.6, hp: 95, sh: 25, ecm: 0.1, ar: 2, pd: .25, pts: 45 },
-  Ay: { f: 'A', c: 'destroyer', n: 'Warhammer',  L: 170, v: .52, a: 2,  hp: 150, sh: 40, ecm: 0.2, ar: 2, pd: .3, pts: 60 },
-  Ac: { f: 'A', c: 'cruiser',   n: 'Tharsis',    L: 280, v: .42, a: 1.2, hp: 240, sh: 65, ecm: 0.3, ar: 2, pd: .35, pts: 90 },
-  Bd: { f: 'B', c: 'drone',     n: 'Gnat',       L: 7,   v: 1.2, a: 9,  hp: 5, sh: 0,   ar: 0, pts: 10 },
-  Bf: { f: 'B', c: 'fighter',   n: 'Magpie',     L: 26,  v: .95, a: 13, hp: 15, sh: 4, ecm: 0.15,  ar: 0, pd: .15, pts: 20 },
-  Bg: { f: 'B', c: 'frigate',   n: 'Drover',     L: 115, v: .55, a: 3.6, hp: 80, sh: 40, ecm: 0.45, ar: 1, pd: .55, pts: 45 },
-  By: { f: 'B', c: 'destroyer', n: 'Longhaul',   L: 200, v: .48, a: 2.8, hp: 130, sh: 60, ecm: 0.6, ar: 1, pd: .65, pts: 60 },
-  Bc: { f: 'B', c: 'cruiser',   n: 'Vesta',      L: 300, v: .4,  a: 1.8, hp: 210, sh: 95, ecm: 0.75, ar: 1, pd: .75, pts: 90 },
-  Nh: { f: 'N', c: 'ice hauler', n: 'Glacier',   L: 340, v: .35, a: .4, hp: 200, sh: 0, ar: 1, drive: 'white steam plume' },
-  Nl: { f: 'N', c: 'liner',     n: 'Aurora',     L: 260, v: .5,  a: .6, hp: 140, sh: 40, ar: 0, drive: 'blue helium-3 torch' },
-  Nt: { f: 'N', c: 'ore tug',   n: 'Mule',       L: 70,  v: .3,  a: .8, hp: 60, sh: 0,  ar: 1, drive: 'orange chemical flame' },
-  Nc: { f: 'N', c: 'courier',   n: 'Sparrow',    L: 28,  v: 1.0, a: 2,  hp: 20, sh: 6,  ar: 0, drive: 'violet antimatter glow' },
-  Np: { f: 'N', c: 'survey probe', n: 'Lantern', L: 11,  v: .6,  a: .5, hp: 8, sh: 0,   ar: 0, drive: 'faint ion glow' }
+  Td: { f: 'T', c: 'drone',     n: 'Wasp',       L: 9,   v: 1.3, hp: 6, sh: 0,   ar: 0, pts: 10 },
+  Tf: { f: 'T', c: 'fighter',   n: 'Swift',      L: 24,  v: 1.0, hp: 16, sh: 8,  ar: 0, pd: .15, pts: 20 },
+  Tg: { f: 'T', c: 'frigate',   n: 'Halcyon',    L: 120, v: .55, hp: 90, sh: 70, ecm: 0.2,  ar: 1, mir: 1, pd: .2, pts: 45 },
+  Ty: { f: 'T', c: 'destroyer', n: 'Meridian',   L: 190, v: .5, hp: 140, sh: 110, ecm: 0.3, ar: 1, mir: 1, pd: .3, pts: 60 },
+  Tc: { f: 'T', c: 'cruiser',   n: 'Concordia',  L: 310, v: .4, hp: 220, sh: 170, ecm: 0.4, ar: 1, mir: 1, pd: .35, pts: 90 },
+  Tu: { f: 'T', c: 'uncrewed',  n: 'Sentinel',   L: 95,  v: .6, uc: 1, hp: 75, sh: 60, ecm: 0.2, ar: 1, mir: 1, pd: .2, pts: 40 },
+  Ad: { f: 'A', c: 'drone',     n: 'Dart',       L: 8,   v: 1.5, hp: 7, sh: 0,   ar: 0, pts: 10 },
+  Af: { f: 'A', c: 'fighter',   n: 'Kestrel',    L: 21,  v: 1.15, hp: 18, sh: 0, ar: 0, pd: .15, pts: 20 },
+  Ag: { f: 'A', c: 'frigate',   n: 'Halberd',    L: 105, v: .6, hp: 95, sh: 25, ecm: 0.1, ar: 2, pd: .25, pts: 45 },
+  Ay: { f: 'A', c: 'destroyer', n: 'Warhammer',  L: 170, v: .52, hp: 150, sh: 40, ecm: 0.2, ar: 2, pd: .3, pts: 60 },
+  Ac: { f: 'A', c: 'cruiser',   n: 'Tharsis',    L: 280, v: .42, hp: 240, sh: 65, ecm: 0.3, ar: 2, pd: .35, pts: 90 },
+  Au: { f: 'A', c: 'uncrewed',  n: 'Pilum',      L: 88,  v: .65, uc: 1, hp: 85, sh: 20, ecm: 0.1, ar: 2, pd: .2, pts: 40 },
+  Bd: { f: 'B', c: 'drone',     n: 'Gnat',       L: 7,   v: 1.2, hp: 5, sh: 0,   ar: 0, pts: 10 },
+  Bf: { f: 'B', c: 'fighter',   n: 'Magpie',     L: 26,  v: .95, hp: 15, sh: 4, ecm: 0.15,  ar: 0, pd: .15, pts: 20 },
+  Bg: { f: 'B', c: 'frigate',   n: 'Drover',     L: 115, v: .55, hp: 80, sh: 40, ecm: 0.45, ar: 1, pd: .55, pts: 45 },
+  By: { f: 'B', c: 'destroyer', n: 'Longhaul',   L: 200, v: .48, hp: 130, sh: 60, ecm: 0.6, ar: 1, pd: .65, pts: 60 },
+  Bc: { f: 'B', c: 'cruiser',   n: 'Vesta',      L: 300, v: .4, hp: 210, sh: 95, ecm: 0.75, ar: 1, pd: .75, pts: 90 },
+  Bu: { f: 'B', c: 'uncrewed',  n: 'Tumbleweed', L: 80,  v: .6, uc: 1, hp: 65, sh: 35, ecm: 0.4, ar: 1, pd: .4, pts: 40 },
+  Nh: { f: 'N', c: 'ice hauler', n: 'Glacier',   L: 340, v: .35, hp: 200, sh: 0, ar: 1, drive: 'white steam plume' },
+  Nl: { f: 'N', c: 'liner',     n: 'Aurora',     L: 260, v: .5, hp: 140, sh: 40, ar: 0, drive: 'blue helium-3 torch' },
+  Nt: { f: 'N', c: 'ore tug',   n: 'Mule',       L: 70,  v: .3, hp: 60, sh: 0,  ar: 1, drive: 'orange chemical flame' },
+  Nc: { f: 'N', c: 'courier',   n: 'Sparrow',    L: 28,  v: 1.0, hp: 20, sh: 6,  ar: 0, drive: 'violet antimatter glow' },
+  Np: { f: 'N', c: 'survey probe', n: 'Lantern', L: 11,  v: .6, hp: 8, sh: 0,   ar: 0, drive: 'faint ion glow' }
 };
-const TORP = { f: 'M', c: 'torpedo', n: 'Torpedo', L: 9, v: 2.3, a: 5, hp: 5, sh: 0, ar: 0, pts: 5, dmg: 16 };
+const TORP = { f: 'M', c: 'torpedo', n: 'Torpedo', L: 9, v: 4.5, g: 34, gm: 120, tr: 180, uc: 1, hp: 5, sh: 0, ar: 0, pts: 5, dmg: 42 };
+// Movement. g = G the ship can hold with its crew at work, gm = most its engine gives, tr = turn rate in degrees a second.
+// The Union has inertial dampers, the League fluid-filled couches, the Compact neither. Ships without a crew are limited only by their frame.
+const G0 = .00980665, SIDE = .35;                                              // 1 G in km/s²; share of the G load a ship can use to dodge sideways
+{ const gs = { T: { frigate: 6, destroyer: 5, cruiser: 4, fighter: 11 }, A: { frigate: 5, destroyer: 4.2, cruiser: 3.4, fighter: 10 }, B: { frigate: 3.6, destroyer: 3, cruiser: 2.5, fighter: 8 }, N: { 'ice hauler': .4, liner: .8, 'ore tug': 1.2, courier: 4, 'survey probe': .5 } }, tr = { frigate: 9, destroyer: 6.5, cruiser: 4.5, uncrewed: 16, fighter: 40, drone: 70 };
+  for (const k in T) { const D = T[k]; D.g = D.c === 'drone' ? 22 : D.c === 'uncrewed' ? { T: 12, A: 13, B: 11 }[D.f] : gs[D.f][D.c]; D.gm = D.uc || D.c === 'drone' ? D.g : D.f === 'N' ? D.g : D.g * (D.f === 'T' ? 1.35 : D.f === 'A' ? 1.6 : 1.8); D.gm = Math.round(D.gm * 2) / 2 || D.g; D.tr = tr[D.c] || 3; if (D.c === 'drone') D.uc = 1;
+    D.ic = D.f === 'N' ? 0 : D.c === 'cruiser' ? 16 : D.c === 'destroyer' ? 8 : 0; }                   // long-range interceptors, on bigger ships only
+  for (const D of [...Object.values(T), TORP]) D.a = D.g * SIDE * 9.80665; }                             // sideways dodge in m/s²
+const TECH = { T: 'inertial dampers', A: 'fluid-filled couches', B: 'no G protection' };
 const DEF = k => k === 'torp' ? TORP : T[k];
 const driveOf = k => T[k].drive || FAC[T[k].f].drive;
 const cap = s => s[0].toUpperCase() + s.slice(1);
@@ -168,15 +180,18 @@ const cap = s => s[0].toUpperCase() + s.slice(1);
 // Player ships: hull, shield, arm = share of damage the armour lets through, pd = point defence kills per second, ic = interceptors, dc = decoys, tm = crew teams of six
 const mk = (f, t, id, n, hp, sh, arm, pd, ic, dc, tm, w) => ({ id, f, t, n, hp, sh, arm, pd, ic, dc, tm, w, k: id });
 const SHIPS = [
-  mk('T', 'Frigate', 'Tg', 'Halcyon', 100, 80, .85, .22, 20, 8, 8, { slug: 40, flak: 40, lance: 150, ion: 20, nuke: 3, anti: 1 }),
+  mk('T', 'Frigate', 'Tg', 'Halcyon', 100, 80, .85, .22, 8, 8, 8, { slug: 40, flak: 40, lance: 150, ion: 20, nuke: 3, anti: 1 }),
   mk('T', 'Destroyer', 'Ty', 'Meridian', 150, 110, .8, .28, 28, 10, 10, { slug: 50, flak: 45, burst: 30, lance: 200, ion: 24, nuke: 4, anti: 2 }),
   mk('T', 'Cruiser', 'Tc', 'Concordia', 220, 160, .75, .32, 36, 12, 12, { slug: 70, flak: 50, burst: 40, seek: 20, lance: 250, ion: 30, nuke: 6, anti: 3 }),
-  mk('A', 'Frigate', 'Ag', 'Halberd', 115, 45, .65, .18, 16, 8, 8, { slug: 55, flak: 35, burst: 35, ion: 16, nuke: 4, anti: 1 }),
+  mk('T', 'Uncrewed', 'Tu', 'Sentinel', 90, 65, .85, .2, 6, 8, 6, { slug: 35, flak: 35, lance: 120, seek: 12, nuke: 3 }),
+  mk('A', 'Frigate', 'Ag', 'Halberd', 115, 45, .65, .18, 8, 8, 8, { slug: 55, flak: 35, burst: 35, ion: 16, nuke: 4, anti: 1 }),
   mk('A', 'Destroyer', 'Ay', 'Warhammer', 170, 60, .6, .22, 24, 10, 10, { slug: 80, flak: 40, burst: 45, lance: 100, ion: 18, nuke: 6, anti: 2 }),
   mk('A', 'Cruiser', 'Ac', 'Tharsis', 240, 90, .5, .26, 32, 12, 12, { slug: 100, flak: 45, burst: 60, seek: 18, lance: 130, ion: 22, nuke: 8, anti: 3 }),
-  mk('B', 'Frigate', 'Bg', 'Drover', 95, 60, .85, .3, 28, 12, 8, { slug: 30, flak: 45, seek: 28, ion: 26, nuke: 3, anti: 1 }),
+  mk('A', 'Uncrewed', 'Au', 'Pilum', 100, 30, .65, .18, 6, 8, 6, { slug: 45, flak: 30, burst: 30, seek: 10, nuke: 4 }),
+  mk('B', 'Frigate', 'Bg', 'Drover', 95, 60, .85, .3, 10, 12, 8, { slug: 30, flak: 45, seek: 28, ion: 26, nuke: 3, anti: 1 }),
   mk('B', 'Destroyer', 'By', 'Longhaul', 140, 80, .8, .36, 38, 14, 10, { slug: 40, flak: 50, burst: 24, seek: 36, ion: 30, nuke: 4, anti: 2 }),
-  mk('B', 'Cruiser', 'Bc', 'Vesta', 210, 120, .75, .4, 50, 16, 12, { slug: 50, flak: 55, burst: 35, seek: 50, lance: 80, ion: 36, nuke: 6, anti: 3 })
+  mk('B', 'Cruiser', 'Bc', 'Vesta', 210, 120, .75, .4, 50, 16, 12, { slug: 50, flak: 55, burst: 35, seek: 50, lance: 80, ion: 36, nuke: 6, anti: 3 }),
+  mk('B', 'Uncrewed', 'Bu', 'Tumbleweed', 80, 45, .85, .28, 8, 12, 6, { slug: 25, flak: 40, seek: 24, ion: 20, nuke: 3 })
 ];
 // Ship systems and crew stations. The reactor needs no team; repair and medical are not systems.
 const SYS = { guns: 'Guns', sensors: 'Sensors', shields: 'Shields', defence: 'Defence', reactor: 'Reactor' }, POSTS = { guns: 'Guns', sensors: 'Sensors', shields: 'Shields', defence: 'Defence', repair: 'Damage control', medical: 'Medical bay' };
@@ -205,18 +220,21 @@ function model(k) {
     Tg() { tube([[.5, .03], [.4, .06], [.1, .07], [-.3, .06]], 10); wheel(.12, .2); tube([[-.3, .09], [-.42, .09]], 10); bell(-.42, 0, 0, .06); for (let i = 0; i < 4; i++) fin(-.05, -.12, -.3, .07, .17, i * 1.571 + .785); },
     Ty() { tube([[.5, .03], [.42, .055], [.15, .06], [-.3, .055]], 10); wheel(.22, .15); wheel(0, .15); tube([[-.26, .08], [-.4, .085]], 10); q.forEach(s => bell(-.4, s * .05, 0, .045)); for (let i = 0; i < 4; i++) fin(-.1, -.16, -.32, .06, .19, i * 1.571); },
     Tc() { tube([[.5, .025], [.44, .05], [.1, .06], [-.3, .055]], 12); wheel(.27, .13); wheel(.1, .18, 24); wheel(-.07, .13); q.forEach(s => { tube([[.02, .025], [-.02, .035], [-.34, .035]], 8, s * .13); bell(-.34, s * .13, 0, .035); }); tube([[-.28, .07], [-.4, .07]], 10); bell(-.4, 0, 0, .055); for (const a of [.6, 2.54, -.6, -2.54]) fin(-.14, -.18, -.34, .06, .2, a); },
+    Tu() { tube([[.5, .04], [.3, .1], [-.2, .1], [-.4, .06]], 8); ring(.1, .16, 8); for (let i = 0; i < 4; i++) fin(-.02, -.2, -.4, .1, .3, i * 1.571 + .785); bell(-.4, 0, 0, .07); },
     // Ares League: flat armoured wedges
     Ad() { poly([[.5, 0, 0], [-.4, .2, 0], [-.5, 0, .05], [-.4, -.2, 0]]); l([.5, 0, 0], [-.35, 0, .12]); ml([-.4, .2, 0], [-.35, 0, .12]); l([-.35, 0, .12], [-.5, 0, .05]); l([.5, 0, 0], [-.35, 0, -.08]); ml([-.4, .2, 0], [-.35, 0, -.08]); },
     Af() { const n = [.5, 0, 0], a = [-.1, .14, 0], b = [-.45, .4, -.05], c = [-.3, .1, .07], d = [-.45, .08, 0]; ml(n, a); ml(a, b); ml(b, d); ml(n, c); ml(a, c); ml(c, d); l([-.3, .1, .07], [-.3, -.1, .07]); l([-.45, .08, 0], [-.45, -.08, 0]); ml(n, [-.35, .08, -.07]); ml([-.35, .08, -.07], d); ml(b, [-.2, .36, -.05]); },
     Ag() { wedge(.5, -.4, .2, .09, 3); bell(-.4, .08, 0, .05); bell(-.4, -.08, 0, .05); box(-.25, -.05, -.05, .05, .09, .14); },
     Ay() { wedge(.5, -.38, .17, .085, 4); q.forEach(s => { box(-.36, .02, s * .15, s * .23, -.04, .04); bell(-.36, s * .19, 0, .035); }); bell(-.38, 0, 0, .06); box(-.28, -.1, -.045, .045, .08, .15); l([-.15, 0, .15], [-.15, 0, .24]); },
     Ac() { wedge(.5, -.4, .19, .08, 5); wedge(.12, -.36, .11, .15, 2); q.forEach(s => { box(-.38, .1, s * .17, s * .25, -.045, .045); bell(-.38, s * .21, 0, .04); poly([[.1, s * .17, 0], [.24, s * .2, 0], [.1, s * .25, 0]]); }); bell(-.4, .06, 0, .05); bell(-.4, -.06, 0, .05); },
+    Au() { wedge(.5, -.36, .13, .1, 3); q.forEach(s => { fin(-.1, -.3, -.42, .1, .34, s > 0 ? .35 : Math.PI - .35); }); bell(-.36, 0, 0, .08); },
     // Belt Compact: trusses, spheres and bolted-on tanks
     Bd() { ball(.15, 0, 0, .2); truss(-.05, -.45, .07, 3); q.forEach(s => box(-.25, .05, s * .2, s * .42, -.01, .01)); },
     Bf() { ball(.3, 0, 0, .14); truss(.18, -.35, .07, 4); q.forEach(s => { ball(-.1, s * .2, 0, .1); l([-.1, s * .1, 0], [0, s * .05, 0]); bell(-.32, s * .16, 0, .06); l([-.32, s * .13, 0], [-.3, 0, 0]); }); },
     Bg() { ball(.38, 0, 0, .11); truss(.28, -.32, .05, 7); ball(.1, .13, 0, .08); ball(-.08, -.13, .02, .08); ball(-.1, .11, .06, .07); box(-.42, -.28, -.09, .09, -.07, .07); bell(-.42, 0, 0, .06); l([.38, 0, .1], [.44, 0, .26]); },
     By() { ball(.4, 0, 0, .085); truss(.32, -.36, .045, 10); for (const [x, y, z] of [[.18, .11, 0], [.18, -.11, 0], [0, .11, 0], [0, -.11, 0], [-.18, 0, .11]]) ball(x, y, z, .075); box(-.44, -.32, -.1, .1, -.05, .05); q.forEach(s => bell(-.44, s * .06, 0, .04)); box(.06, .2, -.03, .03, .05, .13); },
     Bc() { ball(.36, 0, 0, .13); truss(.24, -.36, .06, 9); wheel(.14, .2, 20); q.forEach(s => { ball(-.04, s * .15, 0, .09); ball(-.22, s * .15, 0, .09); truss(-.12, -.14, .04, 1); }); box(-.44, -.32, -.14, .14, -.06, .06); for (const s of [-1, 0, 1]) bell(-.44, s * .09, 0, .042); l([.36, .0, .13], [.3, 0, .3]); },
+    Bu() { box(.1, .42, -.12, .12, -.1, .1); truss(.1, -.34, .06, 5); q.forEach(s => { ball(-.08, s * .16, 0, .09); bell(-.34, s * .07, 0, .06); }); l([.42, 0, .1], [.56, 0, .2]); },
     // Civilians
     Nh() { ball(.44, 0, 0, .05); truss(.4, -.4, .025, 12); for (const x of [.22, 0, -.22]) for (let i = 0; i < 4; i++) { const a = i * 1.571 + .785; tube([[x + .08, .055], [x + .04, .075], [x - .06, .075], [x - .09, .055]], 8, Math.cos(a) * .11, Math.sin(a) * .11); } box(-.45, -.36, -.06, .06, -.06, .06); bell(-.45, 0, 0, .05); },
     Nl() { tube([[.5, .01], [.42, .06], [.25, .1], [-.2, .1], [-.36, .07], [-.42, .04]], 14, 0, 0, 1.25, .8); for (const x of [.15, .05, -.05, -.15]) ring(x, .1, 14, 0, 0, 1.25, .8); q.forEach(s => { fin(-.1, -.25, -.4, .11, .26, s > 0 ? 0 : Math.PI); }); bell(-.42, 0, 0, .04); },
@@ -244,12 +262,12 @@ const basis = d => { const u = nrm(cross(Math.abs(d[2]) > .95 ? [0, 1, 0] : [0, 
 const rdir = () => { const z = R(-1, 1), a = R(0, TAU), r = Math.sqrt(1 - z * z); return [Math.cos(a) * r, Math.sin(a) * r, z]; };
 let G = null, S = null; const hooks = { log() {}, slow() {}, snd() {}, res() {} };
 
-const ent = id => G.ents.find(e => e.id === id), dist = e => len(e.p);          // own ship holds station at the origin
+const ent = id => G.ents.find(e => e.id === id), dist = e => len(e.p);          // positions and speeds are relative to your own ship
 const flying = id => G.eng.some(g => g.tgt === id && !g.res);
 const say = (m, o = {}) => hooks.log({ m, ...o });
 
-// ---- gravity of the micro black hole: only unpowered rounds fall
-function pull(p) { const d = sub(G.bh.p, p), r2 = dot(d, d) + 9; return mul(d, G.bh.gm / (r2 * Math.sqrt(r2))); }
+// ---- gravity of the micro black hole: rounds and warships fall, by Newton's law
+function pull(p) { const d = sub(G.bh.p, p), r2 = dot(d, d) + 400; return mul(d, G.bh.gm / (r2 * Math.sqrt(r2))); }
 const NP = 48;
 // Fire-control solution: launch direction and flight time that bring a round to the predicted target position
 function solve(k, p0, v0) {
@@ -270,17 +288,17 @@ const onPath = (n, s) => { const x = clamp(s, 0, 9) * NP, i = Math.min(NP - 1, x
 // ---------- HIT CALCULATION ----------
 // Every shot goes through a chain of steps. Each step adds an aiming error in metres (unguided rounds) or a factor (guided ones) and
 // gives the probability of a hit so far. The last value is the final PH. A roll of 1 to 100 at or under it is a hit.
-const jammed = e => G.ew.oecm && G.ew.tgt === e.id && dist(e) < 200;           // our offensive jammer is on this ship
+const jammed = e => G.ew.oecm && G.ew.tgt === e.id && dist(e) < 2000;           // our offensive jammer is on this ship
 const jamRaw = e => e.k === 'torp' || e.sd !== 'H' ? 0 : T[e.k].ecm || 0, jam = e => jammed(e) ? 0 : jamRaw(e) * (G.ew.eccm ? .2 : 1);
 const pdOf = (e, D) => (D.pd || 0) * (jammed(e) ? .35 : 1);
-const PRO = { Novice: .6, Cadet: .8, Regular: 1, Veteran: 1.15, Ace: 1.3 };
+const PRO = { Automatic: .8, Novice: .6, Cadet: .8, Regular: 1, Veteran: 1.15, Ace: 1.3 };
 const BASE = { slug: .97, flak: .96, burst: .95, seek: .92, lance: .98, ion: .94, nuke: .96, anti: .94 };
 function wander(a, T) { return a / 1000 / 1.73 * Math.min(T * T / 2, Math.sqrt(2.2 * T) * T / 1.73); }
 // What the player knows about a contact, or the truth
 function facts(e, truth) {
   if (e.k === 'torp') return { D: TORP, k: 'torp', pro: 'Regular', hp: 1, load: 0, sh: 0, aware: 1, note: '' };
-  const k = truth ? e.k : e.typ || (e.scan ? e.k : ''), D = T[k] || { L: 80, a: 3, hp: 90, sh: 40, ar: 1, pd: .2, c: 'frigate', f: '' }, sc = truth || e.scan, same = k === e.k;
-  return { D, k: k || 'Tg', pro: sc ? e.pro || 'Regular' : 'Regular', hp: sc && same ? clamp(e.hp / D.hp, 0, 1) : 1, load: sc ? e.load || 0 : 0, sh: sc && same ? e.sh : D.sh, ion: sc && same ? (e.ion || 0) : 0, aware: truth ? e.alert : D.f !== 'N', note: k ? '' : 'type unknown, frigate assumed' };
+  const k = truth ? e.k : e.typ || (e.scan ? e.k : ''), D = T[k] || { L: 80, a: 17, g: 5, hp: 90, sh: 40, ar: 1, pd: .2, c: 'frigate', f: '' }, sc = truth || e.scan, same = k === e.k;
+  return { D, k: k || 'Tg', pro: sc ? e.pro || 'Regular' : D.uc ? 'Automatic' : 'Regular', hp: sc && same ? clamp(e.hp / D.hp, 0, 1) : 1, load: sc ? e.load || 0 : 0, sh: sc && same ? e.sh : D.sh, ion: sc && same ? (e.ion || 0) : 0, aware: truth ? e.alert : D.f !== 'N', note: k ? '' : 'type unknown, frigate assumed' };
 }
 const erf = x => { const t = 1 / (1 + .47047 * x); return 1 - (.3480242 * t - .0958798 * t * t + .7478556 * t * t * t) * Math.exp(-x * x); };
 const pc = v => Math.round(v * 100) + '%', m0 = v => Math.round(v).toLocaleString('en') + ' m', x2 = v => '×' + v.toFixed(2);
@@ -289,10 +307,10 @@ function calc(k, e, F, s) {
   const w = W[k], D = F.D, L = D.L, T = s.T, d = len(s.n[NP]), rel = nrm(sub(sub(s.n[NP], s.n[NP - 1]), mul(e.v, T / NP))), f = nrm(e.f), B = basis(rel), X = basis(f), dm = model(F.k).d, prox = w.prox || 0;
   const half = u => [0, 1, 2].reduce((a, i) => a + Math.abs(dot(X[i], u)) * dm[i] * L / 2 * (i ? .8 : .95), 0) * .85, ua = nrm(sub(f, mul(rel, dot(f, rel)))), fa = len(sub(f, mul(rel, dot(f, rel)))), u = fa > .1 ? ua : B[1], hw = half(u) + prox, hh = half(cross(rel, u)) + prox;
   const aspect = Math.round(Math.acos(clamp(Math.abs(dot(f, rel)), 0, 1)) * 57.3), sen = eff('sensors'), gun = eff('guns'), O = { T, d, rel, half: [hw, hh], steps: [], w: k }, add_ = (id, label, det, v) => O.steps.push([id, label, det, v]);
-  const crewTxt = pc(G.cr.fit / G.cr.n) + ' of crew fit', los = nrm(e.p), cross_ = len(sub(e.v, mul(los, dot(e.v, los)))), rate = -dot(e.v, los);
+  const crewTxt = S.uc ? 'automatic, no gunners' : pc(G.cr.fit / G.cr.n) + ' of crew fit' + (gFac() < .995 ? ', G load ' + G.me.felt.toFixed(1) + ' ' + x2(gFac()) : ''), los = nrm(e.p), cross_ = len(sub(e.v, mul(los, dot(e.v, los)))), rate = -dot(e.v, los);
   // target agility, in m/s², corrected like an aircraft's: crew skill, load, damage, jamming
   const mP = PRO[F.pro], mL = 1 - F.load, mH = .4 + .6 * F.hp, mJ = jammed(e) ? .8 : 1, a = e.off ? 0 : D.a * mP * mL * mH * mJ;
-  const aTxt = 'nominal ' + D.a.toFixed(1) + ' m/s², ' + F.pro + ' crew ' + x2(mP) + (F.load ? ', load ' + pc(F.load) + ' ' + x2(mL) : '') + (F.hp < .995 ? ', hull ' + pc(F.hp) + ' ' + x2(mH) : '') + (mJ < 1 ? ', our OECM ×0.80' : '') + ', final ' + a.toFixed(1) + ' m/s²';
+  const G1 = v => (v / 9.80665).toFixed(1) + ' G', aTxt = 'drive ' + D.g + ' G, ' + G1(D.a) + ' sideways, ' + F.pro + (D.uc ? ' pilot ' : ' crew ') + x2(mP) + (F.load ? ', load ' + pc(F.load) + ' ' + x2(mL) : '') + (F.hp < .995 ? ', hull ' + pc(F.hp) + ' ' + x2(mH) : '') + (mJ < 1 ? ', our OECM ×0.80' : '') + ', final ' + G1(a);
   const base = BASE[k]; add_('base', 'Base PH', w.n + ' in perfect conditions', base);
   if (k === 'seek' || w.R) { // guided: factors
     let p = base; const st = (id, lab, det, q) => { p *= q; add_(id, lab, det + ', ' + x2(q), p); }, r = d / w.rng;
@@ -301,24 +319,26 @@ function calc(k, e, F, s) {
       st('size', 'Target size', Math.round(L) + ' m seen at ' + aspect + '°', clamp(.82 + Math.sqrt(hw * hh) / 60, .82, 1));
       const te = trackErr(e) * Math.min(T, 25) * 1000 / Math.max(.4, sen); st('track', 'Track quality', trackTxt(e) + ', sensors at ' + pc(sen), 1 - Math.min(.25, te / 900));
       if (jamRaw(e)) st('jam', 'Enemy jamming', jamTxt(e), 1 - jam(e) * .6);
-      st('cross', 'Deflection', 'crossing at ' + Math.round(cross_ * 1000) + ' m/s, ' + (rate > 0 ? 'closing' : 'opening') + ' at ' + Math.round(Math.abs(rate) * 1000) + ' m/s', 1 - .12 * clamp(cross_ / 1.2, 0, 1) - (rate < 0 ? .05 : 0));
-      st('agile', 'Target agility', F.aware ? aTxt + ' against 40 m/s² for the missile' : 'not aware, holds its course', F.aware ? 1 / (1 + (a / 17) ** 2) : 1);
+      st('cross', 'Deflection', 'crossing at ' + spd(cross_) + ', ' + (rate > 0 ? 'closing' : 'opening') + ' at ' + spd(Math.abs(rate)), 1 - .12 * clamp(cross_ / 14, 0, 1) - (rate < 0 ? .05 : 0));
+      st('agile', 'Target agility', F.aware ? aTxt + ' against ' + (w.R ? 40 : 60) + ' G for the missile' : 'not aware, holds its course', F.aware ? 1 / (1 + (a / 75) ** 2) : 1);
     }
     if (D.pd) st('pd', 'Point defence', 'stops ' + pc(D.pd) + ' of missiles' + (jammed(e) ? ', our OECM ×0.35' : '') + (w.R ? ', one fast warhead ×0.50' : ''), 1 - pdOf(e, D) * (w.R ? .5 : 1));
+    const cv_ = coverOf(e); if (cv_.n) st('esc', 'Escorts', cv_.n + (cv_.n > 1 ? ' ships' : ' ship') + ' within ' + ADJ + ' km help to defend it' + (w.R ? ', fast warhead ×0.50' : ''), 1 - cv_.p * (w.R ? .5 : 1));
     O.ph = clamp(p, .01, .98); O.steps[O.steps.length - 1][3] = O.ph; O.sg = .004; O.err = .004; O.dod = 0; O.share = 0; return O;
   }
   // unguided: aiming errors, in metres, added as squares
-  const V = [], er = (id, lab, det, m) => V.push([id, lab, det, m]), disp = { slug: 3 + .1 * d, ion: 3 + .15 * d, lance: 1 + .1 * d, flak: 5 + .3 * d, burst: 5 + .22 * d }[k], ge = Math.max(.35, gun), at0 = trackErr(e) * T * 1000;
+  const V = [], er = (id, lab, det, m) => V.push([id, lab, det, m]), disp = { slug: 3 + .01 * d, ion: 3 + .015 * d, lance: 1 + .01 * d, flak: 5 + .03 * d, burst: 5 + .022 * d }[k], ge = Math.max(.35, gun), at0 = trackErr(e) * T * 1000;
   er('dist', 'Distance', Math.round(d) + ' km, ' + (k === 'lance' ? 'beam jitter ' : T.toFixed(1) + ' s flight, dispersion ') + m0(disp), disp);
   er('gun', 'Gun crew', 'guns at ' + pc(gun) + ', ' + crewTxt, disp * (1 / ge - 1));
   if (k !== 'lance') { er('track', 'Track quality', trackTxt(e) + ', error ' + m0(at0), at0); er('sens', 'Sensors', 'station at ' + pc(sen), at0 * (1 / Math.max(.4, sen) - 1)); }
   else er('track', 'Track quality', trackTxt(e), e.scan ? 1 : 12 / (1 + e.trk / 4) + 2);
   if (jamRaw(e)) er('jam', 'Enemy jamming', jamTxt(e), jam(e) * (k === 'lance' ? 25 : 8 + at0 * 4));
-  er('cross', 'Deflection', 'crossing at ' + Math.round(cross_ * 1000) + ' m/s, ' + (rate > 0 ? 'closing' : 'opening') + ' at ' + Math.round(Math.abs(rate) * 1000) + ' m/s', k === 'lance' ? 0 : cross_ * 14);
+  er('cross', 'Deflection', 'crossing at ' + spd(cross_) + ', ' + (rate > 0 ? 'closing' : 'opening') + ' at ' + spd(Math.abs(rate)), k === 'lance' ? 0 : cross_ * 1.3);
   if (k !== 'lance') { let bend = 0; const c0 = nrm(s.n[NP]); for (const p of s.n) bend = Math.max(bend, len(sub(p, mul(c0, dot(p, c0))))); er('grav', 'Gravity', 'black hole bends the path by ' + (bend < 1 ? m0(bend * 1000) : bend.toFixed(1) + ' km'), bend * 4); }
-  const dod = k === 'lance' || !F.aware ? 0 : wander(a, T) * 1000; er('agile', 'Target agility', k === 'lance' ? 'light arrives before it can move' : F.aware ? aTxt + ', ' + T.toFixed(1) + ' s to dodge, up to ' + m0(dod * 1.7) : 'not aware, holds its course', dod);
+  if (e.ac && k !== 'lance') { const g_ = len(e.ac), tw = len(sub(e.ac, mul(rel, dot(e.ac, rel)))); if (g_ > G0 * .2) er('thr', 'Target thrust', 'burning at ' + (g_ / G0).toFixed(1) + ' G, ' + Math.round(Math.asin(clamp(tw / g_, 0, 1)) * 57.3) + '° off the line of fire', tw * T * T / 2 * 1000 * .12); }
+  const dod = k === 'lance' || !F.aware ? 0 : wander(a, T) * 1000; er('agile', 'Target agility', k === 'lance' ? 'light arrives before it can move' : F.aware ? aTxt + ', ' + T.toFixed(1) + ' s to dodge, about ' + m0(dod) : 'not aware, holds its course', dod);
   let v = 0; const tot = V.reduce((q, z) => q + (z[0] === 'gun' ? 2 * disp * z[3] + z[3] * z[3] : z[0] === 'sens' ? 2 * at0 * z[3] + z[3] * z[3] : z[3] * z[3]), 0), err = Math.sqrt(Math.max(.01, tot));
-  const fan = k === 'flak' || k === 'burst', sg = fan ? spreadKm(k, err / 1000, L) : { slug: disp, ion: disp, lance: 2 + d * .1 }[k] / 1000, rp = sg * 1900;
+  const fan = k === 'flak' || k === 'burst', sg = fan ? spreadKm(k, err / 1000, L) : { slug: disp, ion: disp, lance: 2 + d * .01 }[k] / 1000, rp = sg * 1900;
   const P = (h1, h2) => { const s0 = Math.sqrt(Math.max(.01, v)); return base * (fan ? 1 - Math.exp(-((rp + (h1 + h2) / 2) ** 2) / (2 * v + .01)) : erf(h1 / (1.414 * s0)) * erf(h2 / (1.414 * s0))); };
   const ref = [60 + prox, 16 + prox];
   V.forEach(([id, lab, det, m], i) => { v += id === 'gun' ? 2 * disp * m + m * m : id === 'sens' ? 2 * at0 * m + m * m : m * m; add_(id, lab, det, P(...(i ? [hw, hh] : ref))); if (!i) add_('size', 'Target size', Math.round(L) + ' m ' + (F.note ? '(' + F.note + ') ' : '') + 'seen at ' + aspect + '°, ' + Math.round(hw * 2) + ' by ' + Math.round(hh * 2) + ' m' + (prox ? ' with the fuse radius' : ''), P(hw, hh)); });
@@ -326,7 +346,8 @@ function calc(k, e, F, s) {
   if (fan) { O.n = k === 'flak' ? 60 : 16; O.q = clamp(hw * hh * 3.14 / (6.283 * (sg * 1000) ** 2) * .62, .001, .85); O.exp = Math.max(1, O.n * O.q); O.steps.push(['dens', 'Pattern', m0(rp * 2) + ' wide, about ' + O.exp.toFixed(O.exp < 5 ? 1 : 0) + ' of ' + O.n + (k === 'flak' ? ' pellets' : ' fragments') + ' strike if it covers the target', O.ph]); }
   return O;
 }
-const trackErr = e => (e.scan ? .4 : 6 / (1 + e.trk / 4) + .5) / 1000;
+const trackErr = e => (e.scan ? 1 : 15 / (1 + e.trk / 4) + 1.2) / 1000;
+const spd = v => v < 1 ? Math.round(v * 1000) + ' m/s' : v.toFixed(1) + ' km/s';
 const trackTxt = e => 'tracked for ' + Math.round(e.trk) + ' s, ' + (e.scan ? 'scanned' : 'not scanned');
 const jamTxt = e => 'strength ' + pc(jamRaw(e)) + (jammed(e) ? ', silenced by our OECM' : G.ew.eccm ? ', our ECCM ×0.20' : ', our ECCM is off');
 const UNITS = { slug: 3, flak: 1, burst: 2, seek: 6, lance: 1, ion: 1, nuke: 1, anti: 1 };
@@ -372,10 +393,13 @@ function place(g, e, c) {
   if (!guided || !g.now) { // the target's own path away from where fire control expected it
     if (guided) E = at(Math.min(.09, wander(D.a, Math.min(g.T, 12))), A); g.eps = []; const lz = !e.alert || k === 'lance', wg = Math.min(.06, dodge * .5), ph = R(0, 6); for (let i = 0; i <= NP * .7 + 1; i++) { const s = i * 2 / NP, q = s > 1 ? 1 + (s - 1) * (lz ? 1 : 1.8) : lz ? s : clamp((s - .12) / .88, 0, 1) ** 1.8; let v = mul(E, q); if (!lz && s < 1) v = add(v, at(1, A + 1.4), Math.sin(s * 8 + ph) * wg * s * (1 - s) * 2); g.eps.push(v); } }
 }
-const powerAt = (k, d) => k === 'lance' ? 1 / (1 + (d / 45) ** 2) : 1;
+const powerAt = (k, d) => k === 'lance' ? 1 / (1 + (d / 450) ** 2) : 1;
 // Shields take the damage first; what is left goes through the armour. Returns shield left and hull damage.
 function through2(k, D, d, raw, sh) { const w = W[k], a = raw * w.dmg * powerAt(k, d), s = a * w.shm; if (s <= sh) return [sh - s, 0]; return [0, a * (1 - sh / (s || 1)) * w.eff[D.ar || 0] * (k === 'lance' && D.mir ? .2 : 1)]; }
 const face = e => nrm(e.f);
+// Neighbours that help to shoot down guided weapons aimed at e
+const ADJ = 200, sides = e => e.sd === 'F' ? 'F' : e.sd;
+function coverOf(e) { let q = 1, n = 0; if (e.k !== 'torp') for (const o of G.ents) { if (o === e || o.dead || o.sd !== e.sd || o.k === 'torp' || !T[o.k].pd || T[o.k].L < 60 || jammed(o) || len(sub(o.p, e.p)) > ADJ) continue; n++; q *= 1 - .3 * T[o.k].pd - (T[o.k].ic ? .06 : 0); } return { n, p: Math.min(.5, 1 - q) }; }
 function aim(k, e) { const w = W[k], d = dist(e), s = d <= w.rng ? solve(k, e.p, e.v) : null; return s || { no: d > w.rng ? 'Too far' : 'No path' }; }
 // Everything the player sees before firing: flight time, pattern, chances
 function plan(k, e, n = 36, truth) {
@@ -394,18 +418,24 @@ function canFire(k, e) {
 }
 function fire(k, e) {
   if (canFire(k, e) || G.over) return null; if (e.k !== 'torp' && e.sd !== 'N' && k !== 'lance') e.alert = 1; const g = plan(k, e, 0, 1); if (g.no) return null; G.w[k]--; G.rl[k] = G.t + W[k].rl / Math.max(.3, eff('guns')); G.stat.shots++;
-  g.id = G.id++; g.pre = 0; g.t0 = G.t; g.num = e.num; g.name = e.typ ? T[e.typ].n : ''; g.res = ''; g.r = g.r.slice(0, W[k].cnt); place(g, e, g.c);
+  g.id = G.id++; g.pre = 0; g.t0 = G.t; g.mp = G.me.p; g.mv = G.me.v; e.trg = G.t; g.num = e.num; g.name = e.typ ? T[e.typ].n : ''; g.res = ''; g.r = g.r.slice(0, W[k].cnt); place(g, e, g.c);
   G.eng.push(g); while (G.eng.length > 14) G.eng.shift(); hooks.snd(k); return g;
 }
 // Guided weapons are calculated again near the target, with the jamming and defences of that moment
 function relock(g, e) { g.lock = 1; if (W[g.w].R && !g.un) return; const s = { T: g.T, n: g.n }; g.now = (G.t - g.t0) / g.T; for (const r of g.r) { r.x = 0; r.j = 0; } place(g, e, calc(g.w, e, facts(e, 1), s)); }
 const epsAt = (g, s) => { const x = clamp(s, 0, 1.6) * NP / 2, i = Math.min(g.eps.length - 1, x | 0), j = Math.min(g.eps.length - 1, i + 1); return add(g.eps[i], sub(g.eps[j], g.eps[i]), x - i); };
+// Rounds keep the speed your ship had when it fired. Near the end they bend toward where the target really is.
+function livePath(g) {
+  const e = ent(g.tgt), at = u => sub(add(add(g.mp, g.mv, u * g.T), onPath(g.n, u)), G.me.p), s = Math.min(1, (G.t - g.t0) / g.T); if (e && !g.res) { const nom = sub(add(add(add(g.mp, g.mv, s * g.T), g.p0), g.v0, s * g.T), G.me.p), c = sub(e.p, nom); g.cor = c; }
+  return u => add(at(u), g.cor || [0, 0, 0], Math.min(1, u) ** 2);
+}
+const livePos = (g, s) => livePath(g)(s);
 function report(o) { G.rp.unshift({ t: G.t, ...o }); if (G.rp.length > 30) G.rp.pop(); }
 const slim = c => c.steps.map(s => [s[1], s[2], Math.round(s[3] * 100)]);
 function file(g, e, out, dmg) { report({ g: g.id, title: W[g.w].n + ' at T-' + g.num + ', ' + DEF(e.k).n + ' ' + DEF(e.k).c, st: slim(g.c), ph: Math.round(g.c.ph * 100), ro: g.un.map(u => [u.r, u.ok ? 1 : 0, u.ok ? '' : u.why[1], u.h || 0]), out, dmg }); }
 function resolve(g) {
   const e = ent(g.tgt), k = g.w, w = W[k]; if (!e || e.dead) { g.res = 'gone'; g.tr = G.t; hooks.res(g); return; }
-  if (w.R) { g.tr = G.t; if (g.r[0].x) { g.res = 'miss'; g.best = 0; g.dud = g.un[0].why[0] !== 'pd'; file(g, e, g.dud ? 'Warhead failed' : 'Shot down', []); hooks.res(g); } else { file(g, e, 'Detonated', ['Damage falls from ' + w.dmg + ' at the centre to ' + Math.round(w.dmg * .35) + ' at the edge, ' + w.R + ' km out']); detonate(g, e.p, 1); } return; }
+  if (w.R) { g.tr = G.t; if (g.r[0].x) { g.res = 'miss'; g.best = 0; g.dud = g.un[0].why[0] !== 'pd'; file(g, e, g.dud ? 'Warhead failed' : 'Shot down', []); hooks.res(g); } else { file(g, e, 'Detonated', ['Damage falls from ' + w.dmg + ' at the centre to ' + Math.round(w.dmg * .35) + ' at the edge, ' + w.R + ' km out']); detonate(g, e.p, 1, e); } return; }
   const eps = epsAt(g, 1), D = DEF(e.k), rel = g.c.rel; let hits = 0, near = 0, best = 1e9;
   for (const r of g.r) {
     if (r.x) continue; let m = sub(off(g, r, 1, eps), eps); m = sub(m, mul(rel, dot(m, rel))); r.m = m; const q = len(m) * 1000; if (q < best) { best = q; g.bi = g.r.indexOf(r); }
@@ -423,11 +453,11 @@ function resolve(g) {
 function credit(e, g, f) {
   const D = DEF(e.k), who = 'T-' + e.num; g.kill = f; g.tk = G.t;
   if (e.k === 'torp') { G.score += 5; return; }
-  if (e.sd === 'H') { G.kills++; const ok = e.typ === e.k; if (ok) G.stat.id++; G.score += Math.round(D.pts * (ok ? 1.5 : 1) * (f === 'ion' ? 1.25 : 1)); }
-  else { const p = f === 'ion' ? 10 : e.sd === 'F' ? 50 : 35; G.pen += p; G.score -= p; G.stat[e.sd === 'F' ? 'ff' : 'nk']++; say(who + ' was ' + (e.sd === 'F' ? 'allied' : 'neutral') + ', a ' + D.n + '. Penalty ' + p, { hot: 1 }); }
+  if (e.sd === 'H') { G.kills++; const ok = e.typ === e.k; if (ok && !G.fl) G.stat.id++; G.score += Math.round(D.pts * (ok ? 1.5 : 1) * (f === 'ion' ? 1.25 : 1)); }
+  else { if (e.sd === 'F' && G.fl) G.al--; const p = f === 'ion' ? 10 : e.sd === 'F' ? 50 : 35; G.pen += p; G.score -= p; G.stat[e.sd === 'F' ? 'ff' : 'nk']++; say(who + ' was ' + (e.sd === 'F' ? 'allied' : 'neutral') + ', a ' + D.n + '. Penalty ' + p, { hot: 1 }); }
 }
 // ---- blast weapons: an expanding sphere that hits everything inside it once, and everything that flies into it later
-function detonate(g, p, s) { const w = W[g.w]; g.res = 'blast'; g.bs = s; g.tr = G.t; g.bk = []; G.bl.push({ g: g.id, k: g.w, p, t: G.t, R: w.R, L: w.life, hit: [] }); hooks.snd('blast'); blasts(); G.stat.hits++; hooks.res(g); }
+function detonate(g, p, s, e) { const w = W[g.w]; g.res = 'blast'; g.bs = s; g.tr = G.t; g.bk = []; G.bl.push({ g: g.id, k: g.w, p, v: e ? e.v : mul(G.me.v, -1), t: G.t, R: w.R, L: w.life, hit: [] }); hooks.snd('blast'); blasts(); G.stat.hits++; hooks.res(g); }
 const blastR = (b, t) => b.R * Math.sqrt(clamp((t - b.t + .15) / 2.2, 0, 1));
 function blasts() {
   for (const b of G.bl) { const r = blastR(b, G.t), w = W[b.k], g = G.eng.find(q => q.id === b.g) || { bk: [] };
@@ -436,7 +466,7 @@ function blasts() {
   G.bl = G.bl.filter(b => G.t < b.t + b.L);
 }
 const armed = () => G.eng.find(g => !g.res && W[g.w].R && !(g.r[0].x && (G.t - g.t0) / g.T > g.r[0].x));
-function blowNow() { const g = armed(); if (!g) return; const s = clamp((G.t - g.t0) / g.T, 0, 1), e = ent(g.tgt); if (e) file(g, e, 'Detonated by hand', []); detonate(g, add(onPath(g.n, s), e ? epsAt(g, s) : [0, 0, 0], s * s), s); }
+function blowNow() { const g = armed(); if (!g) return; const s = clamp((G.t - g.t0) / g.T, 0, 1), e = ent(g.tgt); if (e) file(g, e, 'Detonated by hand', []); detonate(g, livePos(g, s), s, e); }
 const inBlast = (k, e, T0) => { const c = add(e.p, e.v, T0); return G.ents.filter(q => q.id !== e.id && !q.dead && len(sub(add(q.p, q.v, T0), c)) < W[k].R); };
 function kill(e, g) { e.dead = G.t; credit(e, g, 'kill'); check(); }
 function disable(e, g) { if (e.off) return; e.off = 1; e.dead = G.t; credit(e, g, 'ion'); check(); }
@@ -444,14 +474,16 @@ function hurt(d, m) {
   if (G.over) return; G.hitT = G.t; hooks.snd('boom', 1.3); G.shake = G.t; if (d <= G.sh) { G.sh -= d; say(m + ', shield held', { hot: 1 }); return; }
   d = (d - G.sh) * S.arm; G.sh = 0; G.hp -= d; let t = m + ', hull down ' + Math.max(1, Math.round(d / S.hp * 100)) + '%';
   if (Math.random() < .75) { const k = pick(Object.keys(SYS)), y = G.sy[k]; y.h = Math.max(0, y.h - R(12, 25) - d * 1.2); if (Math.random() < .45) y.f = Math.min(3, y.f + 1); t += '. ' + SYS[k] + (y.f ? ' on fire' : ' damaged'); }
-  const c = Math.min(G.cr.fit, Math.round(R(0, 1.6) + d / S.hp * 14)), dead = Math.round(c * .25); G.cr.fit -= c; G.cr.hurt += c - dead; G.cr.dead += dead; say(t, { hot: 1 }); check();
+  const c = S.uc ? 0 : Math.min(G.cr.fit, Math.round(R(0, 1.6) + d / S.hp * 14)), dead = Math.round(c * .25); G.cr.fit -= c; G.cr.hurt += c - dead; G.cr.dead += dead; say(t, { hot: 1 }); check();
 }
 // ---- own ship: systems, crew, power
-const eff = k => { const y = G.sy[k].h / 100, c = k === 'reactor' ? 1 : .55 + .225 * Math.min(4, G.tm[k]); return Math.max(.1, y) * c * (.4 + .6 * G.cr.fit / G.cr.n); };
+const eff = k => { const y = G.sy[k].h / 100, c = k === 'reactor' ? 1 : .55 + .225 * Math.min(4, G.tm[k]); return Math.max(.1, y) * c * (S.uc ? .8 : (.4 + .6 * G.cr.fit / G.cr.n) * (k === 'reactor' ? 1 : gFac())); };
+// Under G the crew works less well: no loss up to 60% of what the ship can hold, 35% loss at that limit, then it gets bad fast
+const gFac = () => { const q = G.me.felt / T[S.k].g; return S.uc || q <= .6 ? 1 : q <= 1 ? 1 - .35 * (q - .6) / .4 : Math.max(.2, .65 - (q - 1) * 1.1); };
 const freeTeams = () => S.tm - Object.values(G.tm).reduce((a, b) => a + b, 0);
 function station(a) { // presets: teams are handed out in this order until none are left
   const o = Object.fromEntries(Object.keys(POSTS).map(k => [k, 0])), L = { attack: 'guns sensors guns defence shields repair guns sensors guns repair defence sensors', defend: 'defence shields defence guns sensors shields defence repair shields guns repair medical', repair: 'repair medical repair defence repair shields guns sensors repair medical shields defence' }[a].split(' ');
-  for (let i = 0; i < S.tm; i++) o[L[i]]++; G.tm = o;
+  for (let i = 0; i < S.tm; i++) o[S.uc && L[i] === 'medical' ? 'repair' : L[i]]++; G.tm = o;
 }
 function team(k, d) { if (d > 0 && freeTeams() < 1) return; G.tm[k] = clamp(G.tm[k] + d, 0, 6); }
 const POWER = { ecm: 1.1, oecm: 1.4, eccm: .9 };
@@ -461,95 +493,205 @@ function ship(dt) {
   if (G.sh < S.sh && G.t - G.hitT > 6) { const q = Math.min(S.sh - G.sh, S.sh * .0045 * eff('shields') * dt); G.sh += q; G.pw -= .5 * dt; }
   if (G.pw <= 0) { G.pw = 0; if (w.ecm || w.oecm || w.eccm) { w.ecm = w.oecm = w.eccm = 0; say('Out of power, jammers off', { hot: 1 }); } } G.pw = Math.min(100, G.pw);
   let work = G.tm.repair * f * dt; const ks = Object.keys(SYS), burn = ks.filter(k => G.sy[k].f > 0);
-  for (const k of burn) { const y = G.sy[k]; y.h = Math.max(0, y.h - .5 * y.f * dt); G.hp -= .06 * y.f * dt; if (Math.random() < .004 * y.f * dt && G.cr.fit > 1) { G.cr.fit--; G.cr.hurt++; } }
+  for (const k of burn) { const y = G.sy[k]; y.h = Math.max(0, y.h - .5 * y.f * dt); G.hp -= .06 * y.f * dt; if (Math.random() < .004 * y.f * dt && G.cr.fit > 1 && !S.uc) { G.cr.fit--; G.cr.hurt++; } }
   if (burn.length && work) { const k = burn.includes(G.pri) ? G.pri : burn[0]; G.sy[k].f = Math.max(0, G.sy[k].f - work * .09); if (!G.sy[k].f) say('Fire out: ' + SYS[k], { good: 1 }); check(); }
   else if (work) { const bad = ks.filter(k => G.sy[k].h < 100), k = G.pri && G.sy[G.pri].h < 100 ? G.pri : bad.sort((a, b) => G.sy[a].h - G.sy[b].h)[0]; if (k) G.sy[k].h = Math.min(100, G.sy[k].h + work * .55); else if (G.hp < S.hp * .8) G.hp += work * .05; }
   if (G.cr.hurt > 0 && G.tm.medical) { G.cr.h += G.tm.medical * .035 * dt; if (G.cr.h >= 1) { G.cr.h = 0; G.cr.hurt--; G.cr.fit++; } }
-  // interceptors, launched one at a time at torpedoes, and at drones marked hostile
-  if (G.au.ic && G.ic > 0 && G.t > G.icT) { const e = G.ents.filter(e => !e.dead && !e.lost && (e.k === 'torp' && dist(e) < 75 || e.cls === 'H' && e.k !== 'torp' && T[e.k].c === 'drone' && dist(e) < 45) && !G.it.some(i => i.e === e.id)).sort((a, b) => dist(a) - dist(b))[0]; if (e) { G.ic--; G.icT = G.t + 1.2; G.it.push({ e: e.id, t: G.t, T: dist(e) / 7 }); hooks.snd('pd'); } }
-  for (const i of G.it) if (G.t >= i.t + i.T) { i.x = 1; const e = ent(i.e); if (e && !e.dead) { const D = DEF(e.k), a = 1 / (1 + (D.a / 14) ** 2), st = [['Base PH', 'Interceptor', 78]], p1 = .78 * clamp(eff('defence'), .2, 1.2), p = clamp(p1 * a, .05, .92), r = roll(), ok = r <= Math.round(p * 100); st.push(['Defence crew', 'station at ' + pc(eff('defence')), Math.round(p1 * 100)], ['Target agility', D.a + ' m/s² against 45 m/s², ' + x2(a), Math.round(p * 100)]); report({ title: 'Interceptor at T-' + e.num + (e.k === 'torp' ? ', torpedo' : ', ' + D.c), st, ph: Math.round(p * 100), ro: [[r, ok ? 1 : 0, '', 0]], out: ok ? 'Destroyed' : 'Missed', dmg: [] }); if (ok) downed(e, 'Interceptor'); } }
-  G.it = G.it.filter(i => !i.x); G.dk = G.dk.filter(d => G.t < d.t + 25);
+  G.dk = G.dk.filter(d => G.t < d.t + 25);
   // automatic classification: hail everything, believe only a valid allied code
-  if (G.au.cls) for (const e of G.ents) if (!e.dead && e.k !== 'torp') { if (!e.hail && e.trk > 4) hail(e); else if (e.cls === 'U' && e.hail && G.t > e.hail && e.say === 'F') { classify(e, 'F'); say('T-' + e.num + ' sent a valid allied code'); } }
-  if (G.au.fire && G.t > G.afT && !G.over) { G.afT = G.t + 1.5; autoFire(); }
+  if (G.au.cls && !G.fl) for (const e of G.ents) if (!e.dead && e.k !== 'torp') { if (!e.hail && e.trk > 4) hail(e); else if (e.cls === 'U' && e.hail && G.t > e.hail && e.say === 'F') { classify(e, 'F'); say('T-' + e.num + ' sent a valid allied code'); } }
+  if (G.au.fire && G.t > G.afT && !G.over) { G.afT = G.t + (G.fl ? 4 : 2); autoFire(); }
 }
-function downed(e, who) { e.hp = 0; e.dead = G.t; G.pdf.push({ p: e.p, t: G.t }); if (e.k !== 'torp') { if (e.sd === 'H') { G.kills++; G.score += T[e.k].pts; check(); } else credit(e, {}, 'kill'); } else G.score += 5; say(who + ' got ' + (e.k === 'torp' ? 'a torpedo' : 'T-' + e.num), { good: 1 }); hooks.snd('pd'); }
 // Automatic fire: only at tracks marked hostile, never with blast weapons
 function autoFire() {
-  for (const e of G.ents.filter(e => !e.dead && !e.lost && e.cls === 'H' && !flying(e.id)).sort((a, b) => dist(a) - dist(b)).slice(0, 4)) { let b = '', q = .16; for (const k in S.w) { if (W[k].R || canFire(k, e) || e.k === 'torp' && !['flak', 'lance'].includes(k)) continue; const o = odds(k, e); if (o.no) continue; const v = (o.dm + o.sd * .5) * (o.hit > .3 ? 1 : .4) * (G.w[k] < S.w[k] * .15 ? .6 : 1); if (v > q) { q = v; b = k; } } if (b) { const g = fire(b, e); if (g) g.auto = 1; return; } }
+  for (const e of G.ents.filter(e => !e.dead && !e.lost && e.cls === 'H' && !flying(e.id)).sort((a, b) => dist(a) - dist(b)).slice(0, 4)) { if (e.k === 'torp' && e.tg) continue; let b = '', q = .16; for (const k in S.w) { if (W[k].R || canFire(k, e) || e.k === 'torp' && !['flak', 'lance'].includes(k)) continue; const o = odds(k, e); if (o.no) continue; const v = (o.dm + o.sd * .5) * (o.hit > .3 ? 1 : .4) * (G.w[k] < S.w[k] * .15 ? .6 : 1); if (v > q) { q = v; b = k; } } if (b) { const g = fire(b, e); if (g) g.auto = 1; return; } }
 }
-function decoy() { if (!G.dc || G.over) return; G.dc--; const d = rdir(); G.dk.push({ t: G.t, d }); let n = 0; for (const e of G.ents) if (e.k === 'torp' && !e.dead && !e.lost && dist(e) < 130 && Math.random() < .6) { e.lost = 1; e.v = mul(nrm(sub(mul(d, 14), e.p)), T_TORP); n++; } say(n ? n + (n > 1 ? ' torpedoes' : ' torpedo') + ' followed the decoy' : 'Decoy out, nothing followed it', { good: n > 0 }); hooks.snd('ion'); }
-const T_TORP = TORP.v;
+function decoy() { if (!G.dc || G.over) return; G.dc--; const d = rdir(); G.dk.push({ t: G.t, d }); let n = 0; for (const e of G.ents) if (e.k === 'torp' && e.sd === 'H' && !e.tg && !e.dead && !e.lost && dist(e) < 1300 && Math.random() < .6) { e.lost = 1; e.v = mul(nrm(sub(mul(d, 140), e.p)), T_TORP); n++; } say(n ? n + (n > 1 ? ' torpedoes' : ' torpedo') + ' followed the decoy' : 'Decoy out, nothing followed it', { good: n > 0 }); hooks.snd('ion'); }
+const T_TORP = 45;
 function boost() { if (G.pw < 35 || G.sh >= S.sh || G.sy.shields.h < 15) return; G.pw -= 35; G.sh = Math.min(S.sh, G.sh + S.sh * .3); hooks.snd('tick'); }
 function check() { if (G.over) return; if (G.hp <= 0) { G.hp = 0; G.over = 'lost'; } else if (G.pen >= 100) G.over = 'court'; else if (G.kills >= G.goal) G.over = 'win'; if (G.over) { G.overT = G.t; hooks.slow(); } }
 
 // ---- mission and contacts
-function newGame(id, level) {
-  S = SHIPS.find(s => s.id === id); const a = R(0, TAU);
-  G = { v: 2, sh: S.sh, hitT: -99, pw: 100, ic: S.ic, icT: 0, it: [], dc: S.dc, dk: [], bl: [], afT: 0, rp: [], ew: { ecm: 0, oecm: 0, eccm: 0, tgt: 0 }, au: { fire: 0, cls: 1, pd: 1, ic: 1 }, sy: Object.fromEntries(Object.keys(SYS).map(k => [k, { h: 100, f: 0 }])), cr: { n: S.tm * 6, fit: S.tm * 6, hurt: 0, dead: 0, h: 0 }, tm: {}, pri: '', ship: id, lv: level, t: 0, id: 1, num: 20 + (Math.random() * 60 | 0), score: 0, pen: 0, kills: 0, goal: 4 + level, hp: S.hp, w: { ...S.w }, rl: {}, ents: [], eng: [], inc: [], pdf: [], sec: pick(SECTORS), over: '', spawnT: 35, stat: { shots: 0, hits: 0, id: 0, ff: 0, nk: 0 },
-    bh: { p: [Math.cos(a) * R(65, 95), Math.sin(a) * R(65, 95), R(-12, 12)], gm: 230 } };
-  G.tm = { guns: 2, sensors: 1, shields: 1, defence: 2, repair: S.tm - 6 - (S.tm > 8 ? 1 : 0), medical: S.tm > 8 ? 1 : 0 };
+const fleetOf = f => Object.keys(T).filter(k => T[k].f === f && T[k].L >= 60);
+function newGame(id, level, fleet) {
+  S = SHIPS.find(s => s.id === id); S.uc = T[S.k].uc || 0; const a = R(0, TAU), D = T[S.k];
+  G = { v: 3, fl: fleet ? 1 : 0, foc: 0, al: 0, an: 0, sh: S.sh, hitT: -99, pw: 100, ic: S.ic, icT: 0, pdT: 0, slT: -99, it: [], df: [], dc: S.dc, dk: [], bl: [], afT: 0, rp: [], ew: { ecm: 0, oecm: 0, eccm: 0, tgt: 0 }, au: { fire: 0, cls: 1, pd: 1, ic: 1 }, sy: Object.fromEntries(Object.keys(SYS).map(k => [k, { h: 100, f: 0 }])), cr: { n: S.tm * 6, fit: S.tm * 6, hurt: 0, dead: 0, h: 0, g: 0 }, tm: {}, pri: '', ship: id, lv: level, t: 0, id: 1, num: 20 + (Math.random() * 60 | 0), score: 0, pen: 0, kills: 0, goal: 4 + level, hp: S.hp, w: { ...S.w }, rl: {}, ents: [], eng: [], inc: [], sec: pick(SECTORS), over: '', spawnT: 35, stat: { shots: 0, hits: 0, id: 0, ff: 0, nk: 0 },
+    // own motion: p and v in the sector, f nose direction, set = G asked for, ord = order, ev = evade when shot at, dv = fuel left in km/s of speed change
+    me: { p: [0, 0, 0], v: [0, 0, 0], f: [0, 1, 0], set: Math.round(D.g * (S.uc ? 1.4 : 1.2)) / 2, ord: 'stop', nav: 0, ev: 1, dod: 0, lat: .1, g: 0, felt: 0, dv: 120, dv0: 120, a: [0, 0, 0] },
+    bh: { p: [Math.cos(a) * R(950, 1300), Math.sin(a) * R(950, 1300), R(-120, 120)], gm: 4900 } };
+  G.tm = { guns: 2, sensors: 1, shields: 1, defence: 2, repair: S.tm - 6 - (S.tm > 8 ? 1 : 0), medical: S.tm > 8 ? 1 : 0 }; if (S.uc) { G.tm.guns = 1; G.tm.repair = 1; }
+  if (fleet) return fleetStart(level), G;
   spawn('H', .62, 'frigate'); spawn('N', .7); spawn('F', .8); if (level > 2 && S.hp > 130) spawn('H'); return G;
 }
-function restore(g) { G = g; if (!G.rp) { G.rp = []; G.eng = []; } S = SHIPS.find(s => s.id === g.ship); }
+function restore(g) { if (g.v !== 3) throw Error('old save'); G = g; S = SHIPS.find(s => s.id === g.ship); S.uc = T[S.k].uc || 0; }
+// Fleet battle: both sides known from the start. The enemy fleet grows with the level and arrives in two groups.
+function fleetStart(level) {
+  const foe = FAC[S.f].foe, na = Math.min(6, 3 + (level >> 1)), a = R(0, TAU), dir = [Math.cos(a), Math.sin(a), 0]; G.me.f = dir; G.me.set = T[S.k].g * .6; const val = k => T[k].pts;
+  const L = [S.f + 'g', S.f + 'y', S.f + 'u', S.f + 'g', S.f + 'c', S.f + 'y'].slice(0, na); G.al = G.an = na;
+  L.forEach((k, i) => { const w = (i + 1.7) / 1.0 * 2.4, r = R(70, 130), of = [Math.cos(w) * r, Math.sin(w) * r, R(-40, 40)]; unit(k, 'F', of, [0, 0, 0], { f: dir, of }); });
+  let left = (val(S.k) * 1.2 + L.reduce((n, k) => n + val(k), 0)) * (1 + .1 * Math.min(level, 10)), two = left * .38; G.goal = 0; G.next = [];
+  const group = (sum, min) => { const o = []; if (sum > 190) { o.push(foe + (level > 2 || sum > 260 ? 'c' : 'y')); sum -= val(o[0]); } while (sum > 0 || o.length < min) { const k = foe + pick(sum > 60 ? 'yggu' : 'gguf'); o.push(k); sum -= val(k); if (o.length > 8) break; } return o; };
+  const A = group(left - two, 2), B = group(two, 2); G.goal = A.length + B.length; G.next = B; G.nextT = 420; squad(A, mul(dir, R(2300, 2700)), mul(dir, -3)); G.spawnT = 1e9;
+}
+function unit(k, sd, p, v, o = {}) {
+  const D = T[k], e = { id: G.id++, num: G.num++, k, sd, p, v, f: nrm(o.f || mul(p, -1)), hp: D.hp, sh: D.sh, hitT: -99, cls: sd, typ: k, trk: 30, scan: 1, born: G.t, cd: R(4, 14), alert: 1, say: '', hail: 1, tg: 0, tgT: 0, pdT: 0, ic: D.ic, icT: 0, ac: [0, 0, 0], pro: proOf(D, sd), load: R(0, .2), nm: pick(NAMES), ...o };
+  G.ents.push(e); return e;
+}
+const proOf = (D, sd) => D.uc ? 'Automatic' : sd === 'N' ? pick(['Novice', 'Cadet', 'Regular']) : Object.keys(PRO)[1 + clamp(Math.round(1.6 + Math.min(G.lv, 8) * .12 + gauss() * .9), 0, 4)];
+function squad(L, c, v) { let ld = 0; L.forEach((k, i) => { const w = i * 2.4, r = i ? R(80, 150) : 0, of = [Math.cos(w) * r, Math.sin(w) * r, R(-40, 40) * (i ? 1 : 0)], e = unit(k, 'H', add(c, of), v, { ld, of }); if (!i) ld = e.id; }); }
 function spawn(sd, far = 1, cls) {
   const foe = FAC[S.f].foe; let pool = Object.keys(T).filter(k => T[k].f === (sd === 'N' ? 'N' : sd === 'F' ? S.f : foe) && (!cls || T[k].c === cls));
-  if (sd !== 'N' && !cls) { const big = G.lv < 2 ? .1 : .3; pool = pool.filter(k => { const c = T[k].c; return c === 'cruiser' ? Math.random() < big : c === 'destroyer' ? Math.random() < .25 + big : c === 'drone' ? sd === 'H' && G.lv > 1 : true; }); if (!pool.length) pool = [foe + 'g'].map(k => sd === 'F' ? S.f + 'g' : k); }
-  const k = pick(pool), D = T[k], a = R(0, TAU), d = 290 * far * R(.85, 1.1), p = [Math.cos(a) * d, Math.sin(a) * d, R(-.22, .22) * d], n = D.c === 'drone' ? 2 : 1;
+  if (sd !== 'N' && !cls) { const big = G.lv < 2 ? .1 : .3; pool = pool.filter(k => { const c = T[k].c; return c === 'cruiser' ? Math.random() < big : c === 'destroyer' || c === 'uncrewed' ? Math.random() < .25 + big : c === 'drone' ? sd === 'H' && G.lv > 1 : true; }); if (!pool.length) pool = [foe + 'g'].map(k => sd === 'F' ? S.f + 'g' : k); }
+  const k = pick(pool), D = T[k], a = R(0, TAU), d = 2900 * far * R(.85, 1.1), p = [Math.cos(a) * d, Math.sin(a) * d, R(-.22, .22) * d], n = D.c === 'drone' ? 2 : 1;
   for (let i = 0; i < n; i++) {
-    const q = add(p, rdir(), i ? 5 : 0), aim = sd === 'H' ? mul(rdir(), 12) : mul(rdir(), R(50, 130)), v = mul(nrm(sub(aim, q)), D.v * R(.85, 1.1));
-    const e = { id: G.id++, num: G.num++, k, sd, p: q, v, f: nrm(v), hp: D.hp, sh: D.sh, hitT: -99, cls: 'U', typ: '', trk: 0, scan: 0, born: G.t, cd: R(6, 14), pro: sd === 'N' ? pick(['Novice', 'Cadet', 'Regular']) : Object.keys(PRO)[clamp(Math.round(1.6 + Math.min(G.lv, 8) * .12 + gauss() * .9), 0, 4)], load: D.f === 'N' ? R(.2, .5) : R(0, .22), nm: pick(NAMES) };
+    const q = add(p, rdir(), i ? 50 : 0), aim = sd === 'H' ? mul(rdir(), 120) : mul(rdir(), R(500, 1300)), v = add(mul(nrm(sub(aim, q)), D.v * 10 * R(.85, 1.1)), G.me.v, sd === 'H' ? 0 : -.6), r = Math.random();
     // what it answers when hailed
-    const r = Math.random(); e.say = sd === 'F' ? (r < .87 ? 'F' : '') : sd === 'N' ? (r < .85 ? 'N' : '') : D.L > 60 && r < .35 ? 'N' : '';
-    G.ents.push(e);
+    unit(k, sd, q, v, { f: v, cls: 'U', typ: '', trk: 0, scan: 0, alert: 0, hail: 0, cd: R(6, 14), load: D.f === 'N' ? R(.2, .5) : R(0, .22), say: sd === 'F' ? (r < .87 ? 'F' : '') : sd === 'N' ? (r < .85 ? 'N' : '') : D.L > 60 && r < .35 ? 'N' : '' });
   }
-  say('New contact, ' + Math.round(d) + ' km'); hooks.snd('ping');
+  say('New contact, ' + Math.round(d).toLocaleString('en') + ' km'); hooks.snd('ping');
 }
-function hail(e) { if (!e.hail) { e.hail = G.t + 3 + dist(e) / 80; } }
-function scan(e) { if (!e.scan && !e.scT && dist(e) <= 220) { e.scT = G.t + 4 * (1 + 2 * jam(e)) / Math.max(.4, eff('sensors')); e.scL = e.scT - G.t; if (e.sd === 'H' && Math.random() < .5) e.alert = 1; } }
+function hail(e) { if (!e.hail) { e.hail = G.t + 3 + dist(e) / 800; } }
+function scan(e) { if (!e.scan && !e.scT && dist(e) <= 2200) { e.scT = G.t + 4 * (1 + 2 * jam(e)) / Math.max(.4, eff('sensors')); e.scL = e.scT - G.t; if (e.sd === 'H' && Math.random() < .5) e.alert = 1; } }
 const hailTxt = e => !e.hail ? 'Not hailed' : G.t < e.hail ? 'Waiting' : e.say === 'F' ? 'Valid allied code' : e.say === 'N' ? 'Claims to be civilian' : 'No answer';
 function classify(e, c, typ) { e.cls = c; e.typ = typ || (c === 'U' || e.typ && sideOf(e.typ) !== c ? '' : e.typ); }
 const sideOf = k => T[k].f === 'N' ? 'N' : T[k].f === S.f ? 'F' : 'H';
 
-function shoot(e, w, dmg) { // enemy guns, same kind of chain; G.inc holds rounds on their way to the player
-  const d = dist(e), beam = w === 'beam', st = []; let p = 1; const x = (l, t, q) => { p *= q; st.push([l, t + (st.length ? ', ' + x2(q) : ''), Math.round(clamp(p, .01, .95) * 100)]); }, ow = eff('defence'), pro = e.pro || 'Regular', ev = { Frigate: .32, Destroyer: .2, Cruiser: .1 }[S.t] * clamp(eff('reactor'), .2, 1);
-  x('Base PH', beam ? 'Fighter beam' : 'Enemy slugs', beam ? .9 : .88); x('Distance', Math.round(d) + ' km', 1 / (1 + (d / (beam ? 45 : 72)) ** 1.6)); x('Enemy gunners', pro, PRO[pro] ** .7); if (e.hp < DEF(e.k).hp) x('Enemy damage', 'hull ' + pc(e.hp / DEF(e.k).hp), .6 + .4 * e.hp / DEF(e.k).hp);
-  x('Your size', T[S.k].L + ' m', clamp(.8 + T[S.k].L / 900, .8, 1.15)); x('Your ECM', G.ew.ecm ? 'on, defence station at ' + pc(ow) : 'off', G.ew.ecm ? 1 - .5 * Math.min(1.2, ow) : 1); if (jammed(e)) x('Your OECM', 'jamming its fire control', .45); if (!beam) x('Your evasion', S.t + ', reactor at ' + pc(eff('reactor')), 1 - ev);
-  p = clamp(p, .01, .95); const r = roll(), hit = r <= Math.round(p * 100);
-  G.inc.push({ p: e.p, t0: G.t, T: Math.max(.5, d / (beam ? 1e5 : 13)), hit, dmg, w, who: e.num, j: mul(rdir(), hit ? 0 : 1 + (r / 100 - p) * 6), rp: { title: 'T-' + e.num + ' at you, ' + (beam ? 'beam' : 'slugs'), st, ph: Math.round(p * 100), ro: [[r, hit ? 1 : 0, '', 0]], out: hit ? 'You were hit' : 'Missed you', dmg: hit ? ['Damage ' + dmg + ' before your shield and armour'] : [], foe: 1 } });
-  if (!beam) { say('T-' + e.num + ' is firing on you', { hot: 1, id: e.id }); hooks.slow(); }
+// ---------- MOVEMENT. No drag: an engine changes speed, and only turning round and burning the other way slows a ship down ----------
+const posOf = id => id ? ent(id)?.p : [0, 0, 0], velOf = id => id ? ent(id)?.v : [0, 0, 0];
+function turn(f, d, m) { const c = clamp(dot(f, d), -1, 1), a = Math.acos(c); if (a <= m) return d; let u = sub(d, mul(f, c)); u = len(u) < 1e-4 ? basis(f)[1] : nrm(u); return nrm(add(mul(f, Math.cos(m)), u, Math.sin(m))); }
+// Fastest speed toward a point that still leaves room to flip and brake
+const runIn = (d, a) => Math.min(24, d * .12, Math.sqrt(.9 * a * Math.max(0, d)));
+// Turn the nose toward the speed change wanted, then burn. Returns the acceleration in km/s²
+function burn(o, dv, a, tr, dt) { const l = len(dv); if (l < .015 || a <= 0) return [0, 0, 0]; const d = mul(dv, 1 / l); o.f = turn(o.f, d, tr / 57.3 * dt); return dot(o.f, d) > .9 ? mul(o.f, Math.min(a, l / 1.5)) : [0, 0, 0]; }
+const ORD = { close: 'Close in', match: 'Match speed', open: 'Open range', cross: 'Cross', stop: 'Hold place', coast: 'Engine off' };
+const navT = () => { const e = G.me.nav && ent(G.me.nav); return e && !e.dead ? e : null; };
+function order(o, id) { const M = G.me, e = id && ent(id); M.ord = o; if (e && !e.dead && e.k !== 'torp') M.nav = id; else if (!navT()) { const q = G.ents.filter(e => !e.dead && e.k !== 'torp' && (e.cls === 'H' || !G.fl)).sort((a, b) => (a.cls === 'H' ? 0 : 1) - (b.cls === 'H' ? 0 : 1) || dist(a) - dist(b))[0]; M.nav = q ? q.id : 0; } }
+const threat = () => G.inc.some(i => !i.tg && !i.done) || G.ents.some(e => e.k === 'torp' && e.sd === 'H' && !e.tg && !e.dead && !e.lost && dist(e) < 1500);
+function helm(dt) {
+  const M = G.me, D = T[S.k], e = navT(), eng = .4 + .6 * G.sy.reactor.h / 100, lim = Math.min(M.set, D.gm) * eng, a = M.dv > 0 && !G.over ? lim * G0 : 0; let dv = null;
+  if (M.ord === 'stop') dv = mul(M.v, -1);
+  else if (M.ord !== 'coast' && e) { const d = dist(e), u = nrm(e.p); if (M.ord === 'match') dv = e.v; if (M.ord === 'open') dv = add(e.v, u, -30); if (M.ord === 'cross') dv = add(e.v, nrm(cross(u, [0, 0, 1])), 6); if (M.ord === 'close') dv = add(e.v, u, d > 320 ? runIn(d - 300, Math.max(a, .001)) : 0); }
+  else if (M.ord !== 'coast' && M.nav) { M.ord = 'stop'; M.nav = 0; }
+  const w = a && dv ? burn(M, dv, a, D.tr, dt) : [0, 0, 0], th = len(w) / G0, dod = M.ev && a > 0 && threat(); M.dod = dod ? 1 : 0; M.lat = dod ? lim * SIDE : .1; M.g = Math.max(th, dod ? lim * .85 : 0); M.dv = Math.max(0, M.dv - M.g * G0 * dt); if (a && !M.dv) say('Fuel gone. Your ship keeps its speed', { hot: 1 });
+  M.felt += (M.g - M.felt) * Math.min(1, dt * 1.2); M.a = w;
+  if (!S.uc && M.felt > D.g * 1.03 && G.cr.fit > 1) { G.cr.g += (M.felt / D.g - 1) * .5 * dt; if (G.cr.g >= 1) { G.cr.g = 0; G.cr.fit--; G.cr.hurt++; if (!G.gT || G.t - G.gT > 25) { G.gT = G.t; say(M.felt.toFixed(1) + ' G is too much, crew injured', { hot: 1 }); } } }
+  const ac = add(w, pull([0, 0, 0])); M.v = add(M.v, ac, dt); M.p = add(M.p, M.v, dt); G.bh.p = add(G.bh.p, M.v, -dt); for (const q of G.ents) q.v = add(q.v, ac, -dt); for (const b of G.bl) b.v = add(b.v, ac, -dt);
+  const hb = len(G.bh.p); if (hb < 380 && dot(M.v, G.bh.p) > 0 && M.ord === 'coast' && G.t - (G.bT || -99) > 60) { G.bT = G.t; say('Falling toward the black hole, use the engine', { hot: 1 }); hooks.slow(); }
+  if (hb < 25 && !G.over) { G.sh = 0; G.hp = 0; say('You fell into the black hole', { hot: 1 }); check(); }
+}
+
+// ---------- GUNFIRE BETWEEN SHIPS. tg 0 is your own ship ----------
+const alive = (e, sd) => !e.dead && !e.off && e.sd === sd;
+function shoot(e, w, dmg, tg = 0) {
+  const o = tg ? ent(tg) : null, p0 = posOf(tg), v0 = velOf(tg); if (!p0) return; const r = sub(p0, e.p), d = len(r), u = nrm(r), beam = w === 'beam', D = o ? T[o.k] : T[S.k], TT = beam ? 0 : d / 300, st = []; let p = 1;
+  const x = (l, t, q) => { p *= q; st.push([l, t + (st.length ? ', ' + x2(q) : ''), Math.round(clamp(p, .01, .95) * 100)]); }, pro = e.pro || 'Regular', rv = sub(e.v, v0), cr = len(sub(rv, mul(u, dot(rv, u)))), f = o ? o.f : G.me.f, si = Math.sqrt(Math.max(0, 1 - dot(f, u) ** 2)), L = D.L * (.22 + .78 * si), who = o ? 'Target' : 'Your';
+  x('Base PH', beam ? 'Fighter beam' : 'Slugs', beam ? .9 : .88); x('Distance', Math.round(d) + ' km', 1 / (1 + (d / (beam ? 450 : 1250)) ** 2)); x('Gunners', pro, PRO[pro] ** .7); if (e.hp < T[e.k].hp) x('Shooter damaged', 'hull ' + pc(e.hp / T[e.k].hp), .6 + .4 * e.hp / T[e.k].hp);
+  x(who + ' size and angle', Math.round(D.L) + ' m seen at ' + Math.round(Math.asin(si) * 57.3) + '°', clamp(.62 + L / 420, .6, 1.15)); x(who + ' speed', 'crossing at ' + spd(cr), 1 - (beam ? .06 : .25) * clamp(cr / 14, 0, 1));
+  if (o) { if (D.ecm) x('Target ECM', 'strength ' + pc(D.ecm), 1 - .4 * D.ecm); } else x('Your ECM', G.ew.ecm ? 'on, defence station at ' + pc(eff('defence')) : 'off', G.ew.ecm ? 1 - .5 * Math.min(1.2, eff('defence')) : 1);
+  if (jammed(e)) x('Your OECM', 'jamming its fire control', .45);
+  if (!beam) { const lat = o ? D.g * SIDE * (PRO[o.pro] || 1) * .8 : G.me.lat, off_ = wander(lat * 9.80665, TT) * 1000; x(who + ' G load', (o ? '' : G.me.dod ? 'evading at ' + G.me.g.toFixed(1) + ' G, ' : 'not evading, ') + lat.toFixed(1) + ' G sideways for ' + TT.toFixed(1) + ' s moves it ' + m0(off_), 1 / (1 + (off_ / (35 + L * .3)) ** 2)); }
+  p = clamp(p, .01, .95); const ro = roll(), hit = ro <= Math.round(p * 100);
+  G.inc.push({ e: e.id, p: e.p, tg, sd: e.sd, t0: G.t, T: Math.max(.5, TT), hit, dmg, w, j: mul(rdir(), hit ? 0 : 1 + (ro / 100 - p) * 6), rp: tg ? null : { title: 'T-' + e.num + ' at you, ' + (beam ? 'beam' : 'slugs'), st, ph: Math.round(p * 100), ro: [[ro, hit ? 1 : 0, '', 0]], out: hit ? 'You were hit' : 'Missed you', dmg: hit ? ['Damage ' + dmg + ' before your shield and armour'] : [], foe: 1 } });
+  if (!beam && !tg) { if (G.t - G.slT > (G.fl ? 45 : 8)) { G.slT = G.t; say('T-' + e.num + ' is firing on you', { hot: 1, id: e.id }); hooks.slow(); } }
+}
+function struck(o, dmg) { // damage between other ships
+  const D = DEF(o.k); o.hitT = G.t; o.alert = 1; if (dmg <= o.sh) { o.sh -= dmg; return; } o.hp -= (dmg - o.sh) * [1, .8, .6][D.ar || 0]; o.sh = 0; if (o.hp <= 0) lost(o);
+}
+function lost(o) { // destroyed by someone else than you
+  if (o.dead) return; o.hp = 0; o.dead = G.t; const D = DEF(o.k); if (o.k === 'torp') return;
+  if (o.sd === 'H') { G.kills++; G.score += Math.round(D.pts * .3); say('Allies destroyed T-' + o.num + ', ' + D.n, { good: 1 }); } else if (o.sd === 'F') { if (G.fl) G.al--; say('Allied ' + D.n + ' T-' + o.num + ' was destroyed', { hot: 1 }); } check();
+}
+
+// ---------- SHORT-RANGE DEFENCES AND INTERCEPTORS, for every ship of both sides. id 0 is your own ship ----------
+const PDR = 160, ICR = 750;
+function guards() { const L = []; if (!G.over) L.push({ id: 0, sd: 'F', p: [0, 0, 0], pd: G.au.pd ? S.pd * 1.15 : 0, q: eff('defence'), ic: G.au.ic ? G.ic : 0 }); for (const e of G.ents) if (!e.dead && e.k !== 'torp' && T[e.k].pd && T[e.k].L >= 60) L.push({ id: e.id, e, sd: e.sd, p: e.p, pd: T[e.k].pd * .85 * (jammed(e) ? .35 : 1), q: PRO[e.pro] * .85, ic: jammed(e) ? 0 : e.ic || 0 }); return L; }
+// Chance of one burst (pd) or one interceptor against a torpedo, drone or fighter
+function guardCalc(g, e, long) {
+  const D = DEF(e.k), r = sub(e.p, g.p), d = len(r), u = nrm(r), v = sub(e.v, velOf(g.id) || [0, 0, 0]), c = -dot(v, u), cr = len(add(v, u, c)), sp = len(v), an = sp > .1 ? Math.asin(clamp(cr / sp, 0, 1)) : 0, st = []; let p = 1; const x = (l, t, q) => { p *= q; st.push([l, t + (st.length ? ', ' + x2(q) : ''), Math.round(clamp(p, .02, .94) * 100)]); };
+  x('Base PH', long ? 'Interceptor' : 'Point defence burst', long ? .8 : clamp(g.pd * 1.1, 0, .9)); x('Defence crew', g.id ? 'station at ' + pc(g.q) : 'station at ' + pc(g.q) + (gFac() < .995 ? ', your G load ' + G.me.felt.toFixed(1) + ' ' + x2(gFac()) : ''), clamp(g.q, .2, 1.15)); if (!long) x('Distance', Math.round(d) + ' km', 1 - .45 * clamp(d / PDR, 0, 1));
+  x('Target speed', spd(sp), 1 / (1 + (sp / (long ? 110 : 85)) ** 2)); x('Crossing angle', Math.round(an * 57.3) + '°', 1 - (long ? .3 : .5) * Math.sin(an) ** 2); x('Target G load', (D.g * SIDE).toFixed(1) + ' G sideways against ' + (long ? '100 G' : 'fast turrets'), 1 / (1 + (D.g * SIDE / (long ? 32 : 26)) ** 2)); if (e.k !== 'torp') x('Target size', D.L + ' m', 1); return { p: clamp(p, .02, .94), st };
+}
+function guard() {
+  const inb = G.ents.filter(e => !e.dead && !e.lost && (e.k === 'torp' || T[e.k].L < 60 && e.sd !== 'N')); if (!inb.length && !G.it.length) return; const gs = guards();
+  for (const g of gs) {
+    if (G.t < (g.e ? g.e.pdT : G.pdT) && G.t < (g.e ? g.e.icT : G.icT)) continue; let best = null, bs = 1e9, far = null, fs = 1e9;
+    for (const e of inb) { if (e.dead || e.sd === g.sd || g.sd === 'N' || !g.id && e.cls !== 'H') continue; const d = len(sub(e.p, g.p)); if (d > ICR) continue; const own = (e.tg || 0) === g.id && (e.sd === 'H' || e.tg), tp = own ? g.p : posOf(e.tg); if (!tp) continue; const near = own ? 0 : len(sub(tp, g.p));
+      if (d < PDR && near < ADJ && d + (own ? 0 : 120) < bs) { bs = d + (own ? 0 : 120); best = e; }
+      if (g.ic > 0 && (e.k === 'torp' || T[e.k].c === 'drone' && d < 450) && near < 300 && d > 60 && d + near < fs && G.it.filter(i => i.e === e.id && i.sd === g.sd).length < 1) { fs = d + near; far = e; } }
+    if (best && g.pd && G.t >= (g.e ? g.e.pdT : G.pdT)) { if (g.e) g.e.pdT = G.t + .6; else G.pdT = G.t + .6; const c = guardCalc(g, best, 0), ro = roll(), ok = ro <= Math.round(c.p * 100); G.df.push({ f: g.id, sd: g.sd, e: best.id, p: best.p, t: G.t, ok }); if (!g.id) hooks.snd('pd'); if (ok) downed(best, g, 'Point defence', c, ro); }
+    if (far && G.t >= (g.e ? g.e.icT : G.icT)) { if (g.e) { g.e.icT = G.t + 2; g.e.ic--; } else { G.icT = G.t + 1.2; G.ic--; hooks.snd('pd'); } const d = len(sub(far.p, g.p)); G.it.push({ f: g.id, sd: g.sd, e: far.id, p: g.p, t: G.t, T: Math.max(.6, d / (70 + Math.max(0, -dot(sub(far.v, velOf(g.id)), nrm(sub(far.p, g.p)))))) }); }
+  }
+  for (const i of G.it) if (G.t >= i.t + i.T && !i.x) { i.x = 1; const e = ent(i.e), g = gs.find(g => g.id === i.f); if (e && !e.dead && g) { const c = guardCalc(g, e, 1), ro = roll(), ok = ro <= Math.round(c.p * 100); G.df.push({ f: -1, sd: i.sd, e: e.id, p: e.p, t: G.t, ok }); if (ok) downed(e, g, 'Interceptor', c, ro); else if (!g.id) defRep(e, 'Interceptor', c, ro, 0); } }
+  G.it = G.it.filter(i => !i.x);
+}
+function defRep(e, who, c, ro, ok) { report({ title: who + ' at T-' + e.num + (e.k === 'torp' ? ', torpedo' : ', ' + T[e.k].c), st: c.st, ph: Math.round(c.p * 100), ro: [[ro, ok, '', 0]], out: ok ? 'Destroyed' : 'Missed', dmg: [] }); }
+function downed(e, g, who, c, ro) {
+  if (g.id) { if (e.sd === 'H' && e.k === 'torp' && !e.tg) { if (G.t - (G.aT || -99) > 12) { G.aT = G.t; say('T-' + g.e.num + ' stopped a torpedo for you', { good: 1 }); } } lost(e); return; }
+  defRep(e, who, c, ro, 1); e.hp = 0; e.dead = G.t; if (e.k !== 'torp') { if (e.sd === 'H') { G.kills++; G.score += T[e.k].pts; check(); } else credit(e, {}, 'kill'); } else G.score += 5; if (!e.tg || G.t - (G.aT || -99) > 12) { if (e.tg) G.aT = G.t; say(e.tg ? 'You stopped a torpedo for T-' + ent(e.tg)?.num : who + ' got ' + (e.k === 'torp' ? 'a torpedo' : 'T-' + e.num), { good: 1 }); }
+}
+function arrive(e) { // torpedo reaches its target: last chance to dodge
+  const o = e.tg ? ent(e.tg) : null, D = o ? T[o.k] : T[S.k], v = sub(e.v, velOf(e.tg) || [0, 0, 0]), sp = len(v), f = o ? o.f : G.me.f, si = Math.sqrt(Math.max(0, 1 - dot(f, nrm(v)) ** 2)), lat = o ? D.g * SIDE * .8 : G.me.lat, st = []; let p = 1; const x = (l, t, q) => { p *= q; st.push([l, t + (st.length ? ', ' + x2(q) : ''), Math.round(p * 100)]); };
+  x('Base PH', 'Torpedo that got through', .95); x('Your size and angle', D.L + ' m seen at ' + Math.round(Math.asin(si) * 57.3) + '°', clamp(.8 + D.L * (.25 + .75 * si) / 900, .8, 1.03)); x('Torpedo speed', spd(sp), 1 - .12 * clamp(sp / 60, 0, 1)); x('Your G load', (o ? '' : G.me.dod ? 'evading, ' : 'not evading, ') + lat.toFixed(1) + ' G sideways against 40 G', 1 / (1 + (lat / 6.5) ** 2)); if (!o) x('Your ECM', G.ew.ecm ? 'on' : 'off', G.ew.ecm ? .85 : 1);
+  const ro = roll(), hit = ro <= Math.round(p * 100); e.dead = G.t; e.gone = 1; if (o) { if (hit) struck(o, 40); return; }
+  report({ title: 'Torpedo T-' + e.num + ' at you', st, ph: Math.round(p * 100), ro: [[ro, hit ? 1 : 0, '', 0]], out: hit ? 'You were hit' : 'You dodged it', dmg: hit ? ['Damage ' + TORP.dmg + ' before your shield and armour'] : [], foe: 1 }); if (hit) hurt(TORP.dmg, 'Torpedo hit'); else { say('You dodged a torpedo', { good: 1 }); hooks.snd('pass'); }
+}
+
+// ---------- OTHER SHIPS ----------
+function aimAt(e) { // which ship to attack
+  if (e.sd === 'H' && !G.fl) { e.tg = 0; e.go = 1; return; } const L = G.ents.filter(o => alive(o, e.sd === 'H' ? 'F' : 'H') && o.k !== 'torp').map(o => [o.id, len(sub(o.p, e.p)) * R(.7, 1.4) * (e.sd === 'F' && o.id === G.foc ? .25 : 1)]);
+  if (e.sd === 'H' && !G.over) { const on = G.ents.filter(o => alive(o, 'H') && o.go && !o.tg && o !== e).length; L.push([0, dist(e) * R(.7, 1.4) * (on > 1 + G.lv / 4 ? 2.2 : 1)]); }
+  L.sort((a, b) => a[1] - b[1]); e.go = L.length ? 1 : 0; e.tg = L.length ? L[0][0] : 0; e.tgT = G.t + R(18, 35);
 }
 function think(e, dt) {
-  const D = DEF(e.k), d = dist(e), mine = flying(e.id); e.trk += dt * eff('sensors'); if (e.sh < D.sh && G.t - e.hitT > 10 && !jammed(e)) e.sh = Math.min(D.sh, e.sh + D.sh * .008 * dt);
+  const D = DEF(e.k), d = dist(e); e.trk += dt * eff('sensors'); if (e.sh < D.sh && G.t - e.hitT > 10 && !jammed(e)) e.sh = Math.min(D.sh, e.sh + D.sh * .008 * dt);
   if (e.scT && G.t >= e.scT) { e.scan = 1; e.scT = 0; hooks.snd('tick'); }
-  let want = null;
-  if (e.k === 'torp') { if (e.lost) { if (G.t - e.born > 120) e.gone = 1; } else { want = mul(nrm(e.p), -D.v); if (G.ew.ecm && d < 120 && Math.random() < .013 * eff('defence') * dt) { e.lost = 1; e.v = add(e.v, rdir(), .7); say('ECM broke the lock of T-' + e.num, { good: 1 }); want = null; } } if (d < 1.2) { e.dead = G.t; e.gone = 1; hurt(D.dmg * 2.6, 'Torpedo hit'); return; } }
-  else if (e.sd === 'H') {
-    const c = D.c, hot = !e.say || d < 130 || e.alert; e.cd -= dt;
-    if (c === 'drone') { want = mul(nrm(e.p), -D.v); if (d < 1.2) { e.dead = G.t; e.gone = 1; hurt(26, 'Drone rammed you'); return; } }
-    else if (c === 'fighter') { if (d < 14 && !e.out) e.out = G.t; if (e.out && G.t - e.out > 55) e.out = 0; want = mul(nrm(e.out ? add(e.p, [e.p[1], -e.p[0], 0], .8) : mul(e.p, -1)), D.v); if (d < 45 && e.cd <= 0) { e.cd = R(5, 8); shoot(e, 'beam', 10); } }
-    else { const hold = c === 'frigate' ? 75 : c === 'destroyer' ? 95 : 115, side = nrm([-e.p[1], e.p[0], 0]); want = mul(nrm(add(mul(side, .8), nrm(e.p), clamp((hold - d) / 40, -1.5, 1))), D.v);
-      if (hot && e.cd <= 0 && d < hold + 95) { if (!jammed(e) && (c === 'frigate' ? G.lv > 1 && Math.random() < .3 : Math.random() < (c === 'cruiser' ? .7 : .5))) { e.cd = R(24, 36); const n = (c === 'cruiser' ? 3 : c === 'destroyer' ? 2 : 1) + (Math.random() < G.lv * .1 ? 1 : 0); for (let i = 0; i < n; i++) torpedo(e, i); } else { e.cd = R(11, 18); shoot(e, 'slug', c === 'frigate' ? 20 : c === 'destroyer' ? 28 : 38); } } }
+  let want = null, lim = D.g; const torp = e.k === 'torp', fights = e.sd === 'H' || e.sd === 'F' && G.fl;
+  if (torp) {
+    const tp = posOf(e.tg), o = e.tg && ent(e.tg); if (!e.lost && (!tp || o && o.dead)) e.lost = 1;
+    if (e.lost) { if (G.t - e.born > 120) e.gone = 1; } else {
+      const r = sub(tp, e.p), q = len(r), tv = velOf(e.tg); if (!e.tg && e.sd === 'H' && G.ew.ecm && d < 1200 && Math.random() < .013 * eff('defence') * dt) { e.lost = 1; e.v = add(e.v, rdir(), 6); say('ECM broke the lock of T-' + e.num, { good: 1 }); return; }
+      const w = add(tv, r, 45 / q), z = sub(w, e.v), l = len(z), a = 120 * G0; e.ac = mul(z, Math.min(a, l / .3) / (l || 1)); e.f = nrm(add(e.f, nrm(sub(e.v, tv)), dt * 2)); if (q < 4 + len(sub(e.v, tv)) * dt) return arrive(e); if (G.t - e.born > 260) e.lost = 1;
+    }
+    e.v = add(e.v, e.lost ? [0, 0, 0] : e.ac, dt); e.p = add(e.p, e.v, dt); return;
   }
-  const a = D.a / 1000;
-  if (mine) { /* shots inbound: it stops steering; its dodge is part of the hit calculation */ }
-  else if (want) { const q = sub(want, e.v), l = len(q), m = Math.min(l, a * (e.k === 'torp' ? 40 : 2.5) * dt); if (l > 1e-6) e.v = add(e.v, q, m / l); }
-  e.p = add(e.p, e.v, dt); e.f = nrm(add(e.f, nrm(e.v), dt * .6));
-  // own point defence works alone, close in, on torpedoes and on drones and fighters you marked hostile
-  if (d < 16 && G.au.pd && !G.over && !e.lost && (e.k === 'torp' || e.cls === 'H' && D.L < 30)) { if (Math.random() < S.pd * (e.k === 'torp' ? .55 : 1) * eff('defence') * dt) downed(e, 'Point defence'); }
-  if (d > 370 && dot(e.p, e.v) > 0) e.gone = 1;
+  if (fights) {
+    const c = D.c; e.cd -= dt; if (G.t > e.tgT || e.tg && (!ent(e.tg) || ent(e.tg).dead)) aimAt(e);
+    const tp = posOf(e.tg) || [0, 0, 0], tv = velOf(e.tg) || [0, 0, 0], r = sub(tp, e.p), q = len(r), u = nrm(r), a = lim * G0, hot = G.fl || !e.say || d < 1300 || e.alert, L = e.ld && ent(e.ld);
+    if (!e.go) want = e.v;
+    else if (c === 'drone') { want = add(tv, u, 16); if (q < 6 + len(sub(e.v, tv)) * dt) { e.dead = G.t; e.gone = 1; if (e.tg) struck(ent(e.tg), 26); else hurt(26, 'Drone rammed you'); if (e.sd === 'H') { G.kills++; check(); } return; } }
+    else if (c === 'fighter') { if (q < 140 && !e.out) e.out = G.t; if (e.out && G.t - e.out > 45) e.out = 0; want = add(tv, nrm(e.out ? add(mul(u, -1), [u[1], -u[0], 0], .8) : u), 11); if (q < 450 && e.cd <= 0) { e.cd = R(5, 8); shoot(e, 'beam', 10, e.tg); } }
+    else {
+      const hold = c === 'frigate' || c === 'uncrewed' ? 500 : c === 'destroyer' ? 700 : 900, side = nrm([-u[1], u[0], 0]);
+      if (e.of && (e.sd === 'F' || L && !L.dead)) { const lp = L ? L.p : [0, 0, 0], lv = L ? L.v : [0, 0, 0], g = sub(add(lp, e.of), e.p), l = len(g); want = l < 6 ? lv : add(lv, g, runIn(l, a) / l); } // hold its place in the formation
+      else { const over = q - hold; want = add(add(tv, u, Math.sign(over) * runIn(Math.abs(over), a) * (over < 0 ? .5 : 1)), side, 3.5); }
+      if (hot && e.cd <= 0 && q < 2400) { const far = q > hold + 950;
+        const all = (G.fl ? .85 : 1) * (D.uc ? .85 : 1); if (!jammed(e) && G.t - (e.tT || -99) > (G.fl ? 44 : 28) && (far || c === 'frigate' || c === 'uncrewed' ? (G.lv > 1 || G.fl) && Math.random() < .3 : Math.random() < (c === 'cruiser' ? .75 : .6))) { e.tT = G.t; e.cd = R(20, 32); const n = (c === 'cruiser' ? 4 : c === 'destroyer' ? 3 : 2) - (G.fl || G.lv > 1 ? 0 : 1) + (Math.random() < G.lv * .08 ? 1 : 0); for (let i = 0; i < n; i++) torpedo(e, i); }
+        else if (far) e.cd = R(3, 9); else { e.cd = R(9, 15); shoot(e, 'slug', (c === 'frigate' || c === 'uncrewed' ? 20 : c === 'destroyer' ? 28 : 38) * all, e.tg); } }
+    }
+    const b = sub(G.bh.p, e.p), bl = len(b); if (bl < 260) want = add(want, b, -8 / bl); // stay clear of the black hole
+  }
+  const dv = want ? sub(want, e.v) : null, l = dv ? len(dv) : 0; e.ac = dv ? burn(e, dv, lim * G0 * (l > .4 ? 1 : .5) * (.5 + .5 * e.hp / D.hp), D.tr, dt) : [0, 0, 0];
+  if (e.sd !== 'N') e.v = add(add(e.v, e.ac, dt), pull(e.p), dt); e.p = add(e.p, e.v, dt); if (!dv) e.f = nrm(e.f);
+  if (!G.fl && d > 4200 && dot(e.p, e.v) > 0) e.gone = 1;
 }
-function torpedo(e, i) { const p = add(e.p, rdir(), 1), v = add(mul(nrm(p), -1.2), rdir(), .35); G.ents.push({ id: G.id++, num: G.num++, k: 'torp', sd: 'H', p, v, f: nrm(v), hp: 5, cls: 'H', typ: '', trk: 3, scan: 1, alert: 1, cd: 0, wa: [0, 0, 0], wt: 0, born: G.t }); if (!i) { say('Torpedo launched at you', { hot: 1, id: G.id - 1 }); hooks.snd('alarm'); hooks.slow(); } }
+function torpedo(e, i) {
+  const tp = posOf(e.tg); if (!tp) return; const u = nrm(sub(tp, e.p)), v = add(add(e.v, u, 4), rdir(), 2.5), my = !e.tg && e.sd === 'H'; G.ents.push({ id: G.id++, num: G.num++, k: 'torp', sd: e.sd, tg: e.tg, p: add(e.p, rdir(), 3), v, f: nrm(u), hp: 5, sh: 0, cls: e.sd, typ: '', trk: 3, scan: 1, alert: 1, cd: 0, ac: [0, 0, 0], born: G.t });
+  if (!i && my) { say('Torpedo launched at you', { hot: 1, id: G.id - 1 }); if (G.t - G.slT > (G.fl ? 25 : 5)) { G.slT = G.t; hooks.slow(); hooks.snd('alarm'); } }
+}
 function step(dt) {
-  G.t += dt; if (!G.over) ship(dt); if (G.bl.length) blasts(); for (const e of G.ents) if (!e.dead) think(e, dt); else e.p = add(e.p, e.v, dt);
+  G.t += dt; helm(dt); if (!G.over) ship(dt); for (const b of G.bl) b.p = add(b.p, b.v, dt); if (G.bl.length) blasts(); for (const e of G.ents) if (!e.dead) think(e, dt); else e.p = add(e.p, e.v, dt); guard();
   for (const g of G.eng) if (!g.res) {
-    const s = (G.t - g.t0) / g.T, e = ent(g.tgt);
-    if (!g.res && !g.lock && s >= .7 && e && !e.dead && (g.w === 'seek' || W[g.w].R)) relock(g, e);
-    if (!g.res && s >= 1) resolve(g);
+    const s = (G.t - g.t0) / g.T, e = ent(g.tgt), gd = g.w === 'seek' || W[g.w].R;
+    if (!g.lock && s >= .7 && e && !e.dead && gd) relock(g, e);
+    if (gd && s > .8 && s < 1 && e && !e.dead && G.t > (g.dfT || 0) && T[e.k]?.pd) { // its short-range defences, and its neighbours', fire at the missiles
+      g.dfT = G.t + .25; const by = [e, ...G.ents.filter(o => o !== e && !o.dead && o.sd === e.sd && o.k !== 'torp' && T[o.k].pd && T[o.k].L >= 60 && len(sub(o.p, e.p)) < ADJ)], o = pick(by), x = g.r.find(r => r.x && !r.xd && s >= r.x); if (x) x.xd = 1; G.df.push({ f: o.id, sd: o.sd, g: g.id, p: livePos(g, s), t: G.t, ok: !!x });
+    }
+    if (s >= 1) resolve(g);
   }
-  for (const i of G.inc) if (!i.done && G.t >= i.t0 + i.T) { i.done = 1; if (i.rp) report(i.rp); if (i.hit) hurt(i.dmg, i.w === 'beam' ? 'Fighter beam hit' : 'Slug hit'); else if (i.w !== 'beam') say('Slugs passed ' + Math.round(len(i.j) * 40) + ' m away'); }
-  G.inc = G.inc.filter(i => G.t < i.t0 + i.T + 2); G.pdf = G.pdf.filter(i => G.t < i.t + 1.5);
+  for (const i of G.inc) { const q = ent(i.e); if (q) i.p = q.p; if (i.done || G.t < i.t0 + i.T) continue; i.done = 1; if (i.tg) { const o = ent(i.tg); if (o && !o.dead && i.hit) struck(o, i.dmg); continue; } if (i.rp) report(i.rp); if (i.hit) hurt(i.dmg, i.w === 'beam' ? 'Fighter beam hit' : 'Slug hit'); else if (i.w !== 'beam' && !G.fl) say('Slugs passed ' + Math.round(len(i.j) * 40) + ' m away'); }
+  G.inc = G.inc.filter(i => G.t < i.t0 + i.T + 1); G.df = G.df.filter(i => G.t < i.t + 1.4);
   G.ents = G.ents.filter(e => !e.gone && !(e.dead && G.t - e.dead > 12));
+  if (G.fl) { if (G.next.length && !G.over && (G.t > G.nextT || G.kills >= (G.goal - G.next.length) * .6)) { const a = R(0, TAU); squad(G.next, [Math.cos(a) * 2400, Math.sin(a) * 2400, R(-200, 200)], [0, 0, 0]); say('Second enemy group, ' + G.next.length + ' ships', { hot: 1 }); hooks.snd('alarm'); hooks.slow(); G.next = []; } return; }
   if (G.spawnT > 25 && !G.ents.some(e => e.sd === 'H' && !e.dead)) G.spawnT = 25;
   if ((G.spawnT -= dt) <= 0 && !G.over) {
     const h = G.ents.filter(e => e.sd === 'H' && !e.dead && e.k !== 'torp').length, n = G.ents.filter(e => !e.dead && e.k !== 'torp').length; G.spawnT = h ? R(38, 62) - Math.min(18, G.lv * 2) : R(12, 25);
@@ -557,7 +699,7 @@ function step(dt) {
   }
 }
 const DT = .05;
-function advance(sec) { while (sec > 1e-6) { const dt = Math.min(sec, G.eng.some(g => !g.res) || G.inc.length || G.bl.length ? DT : .1); step(dt); sec -= dt; } }
+function advance(sec) { while (sec > 1e-6) { const dt = Math.min(sec, G.eng.some(g => !g.res) || G.inc.length || G.bl.length || G.ents.some(e => e.k === 'torp' && !e.dead) ? DT : .1); step(dt); sec -= dt; } }
 // ---------- DRAWING: thin lines on black, all on a 2D canvas ----------
 const CC = { H: '#ff8080', N: '#aaffaa', F: '#80e0ff', U: '#ffff80' };
 const GOLD = [226, 190, 84], PALE = [226, 229, 232], mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
@@ -615,6 +757,11 @@ function cone(c, w, h, g, s, o = {}) {
       c.strokeStyle = rgba(col, al * .7); c.lineWidth = 1; for (const sh of live ? [1, .72] : [1]) { for (let k = 0; k < 6; k++) { const B = basis([Math.cos(k * .524), Math.sin(k * .524), 0]); c.beginPath(); for (let i = 0; i < 32; i++) { const A = i / 32 * TAU, D = (i + 1) / 32 * TAU, r = rr * sh; seg(c, add(add(z, B[1], Math.cos(A) * r), B[2], Math.sin(A) * r), add(add(z, B[1], Math.cos(D) * r), B[2], Math.sin(D) * r)); } c.stroke(); } for (const v of [-.6, 0, .6]) { const r = rr * sh * Math.sqrt(1 - v * v); c.beginPath(); for (let i = 0; i < 32; i++) { const A = i / 32 * TAU, D = (i + 1) / 32 * TAU; seg(c, [z[0] + Math.cos(A) * r, z[1] + Math.sin(A) * r, z[2] + v * rr * sh], [z[0] + Math.cos(D) * r, z[1] + Math.sin(D) * r, z[2] + v * rr * sh]); } c.stroke(); } } }
     if (te && !o.clip) { const dT = g.pre ? g.T : 0; for (const e of G.ents) { if (e.id === te.id || e.dead) continue; const v = sub(add(e.p, e.v, dT), add(te.p, te.v, dT)); if (len(v) > wR * 1.9) continue; const q = P(add(tp, V(v), Km)); if (q) { sym(c, q[0], q[1], e, 6); c.font = '13px ' + FONT; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = CC[e.cls]; c.fillText(e.num, q[0] + 14, q[1]); } } }
   }
+  // short-range defences of the target and its neighbours, firing at guided weapons
+  if (te && !o.hero && !te.dead && (g.w === 'seek' || wR) && T[te.k]?.pd) {
+    const near = G.ents.filter(e => e !== te && !e.dead && e.sd === te.sd && e.k !== 'torp' && T[e.k].pd && T[e.k].L >= 60 && len(sub(e.p, te.p)) < ADJ).slice(0, 3).map(e => { const v = V(sub(e.p, te.p)), q = add(tp, nrm(v), 2.6); if (!wR) { const z = P(q); if (z) { sym(c, z[0], z[1], e, 6); c.fillStyle = CC[e.cls]; c.font = '13px ' + FONT; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(e.num, z[0] + 13, z[1]); } } return q; });
+    if (!g.pre && s > .76 && s < 1.01) { const live = g.r.filter(r => !(r.x && s > r.x + .01) && s < 1), src = [tp, ...near]; live.forEach((r, i) => src.forEach((a, j) => { if ((i + j) % src.length && src.length > 1) return; tracer(c, a, pt(r, s), G.t * 5 + i * .37 + j * .21, te.sd === 'F' ? CC.F : '#ffb46b'); })); }
+  }
   if (g.w === 'ion' && (g.pre || s >= 1)) { const u = g.pre ? 1 : clamp((s - 1) * g.T * 1.5, 0, 1), r = .09 * Km * u, z = g.pre ? at(1, [0, 0, 0]) : pt(g.r[0], 1); c.strokeStyle = `rgba(120,190,255,${g.pre ? .4 : Math.max(.12, .8 - (s - 1) * g.T * .15)})`; c.lineWidth = 1; for (let k = 0; k < 5; k++) { const B = basis([Math.cos(k * .63), Math.sin(k * .63), 0]); c.beginPath(); for (let i = 0; i < 28; i++) { const a = i / 28 * TAU, b = (i + 1) / 28 * TAU; seg(c, add(add(z, B[1], Math.cos(a) * r), B[2], Math.sin(a) * r), add(add(z, B[1], Math.cos(b) * r), B[2], Math.sin(b) * r)); } c.stroke(); } }
   // muzzle
   const mz = P([0, 0, 0]); if (mz) { const gl = c.createRadialGradient(mz[0], mz[1], 0, mz[0], mz[1], 20); gl.addColorStop(0, 'rgba(225,232,240,.5)'); gl.addColorStop(1, 'rgba(225,232,240,0)'); c.fillStyle = gl; c.fillRect(mz[0] - 20, mz[1] - 20, 40, 40); dotAt(c, [0, 0, 0], 5, '#e6ebf0'); }
@@ -625,11 +772,13 @@ function cone(c, w, h, g, s, o = {}) {
   if (!g.pre && s >= 1 && g.res && g.res !== 'hit' && g.res !== 'gone' && g.res !== 'blast' && g.bi !== undefined) { const r = g.r[g.bi], e1 = E(1), a = P(at(1, e1)), b = P(at(1, add(e1, lim(r.m)))); if (a && b) { c.strokeStyle = '#fff'; c.lineWidth = 1.2; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); c.setLineDash([]); c.beginPath(); c.arc(b[0], b[1], 6, 0, TAU); c.stroke(); c.fillStyle = '#fff'; c.textAlign = 'left'; c.fillText(metres(g.best), clamp(b[0] + 11, 6, w - 62), clamp(b[1], 100, h - 34)); } }
   const q = P(tp); if (q && m !== 'gun' && !(g.kill && s >= 1)) { c.fillStyle = CC[o.cls || 'U']; c.textAlign = 'center'; c.fillText(o.label || '', clamp(q[0], 34, w - 34), clamp(q[1] + clamp(size * .3 * Math.min(w, h * 1.25) * 1.5 / q[2], 12, 90) + 12, 100, h - 34)); }
 }
+// A stream of tracer rounds between two points of the 3D view
+function tracer(c, a, b, ph, col) { c.strokeStyle = col; c.lineWidth = 1.5; c.beginPath(); for (let i = 0; i < 7; i++) { const u = (i / 7 + ph) % 1, d = sub(b, a); seg(c, add(a, d, u), add(a, d, Math.min(1, u + .06))); } c.stroke(); c.lineWidth = 1; }
 const metres = v => v < 1000 ? Math.round(v) + ' m' : (v / 1000).toFixed(1) + ' km';
 
 // ---- contact symbols: NATO APP-6 / MIL-STD-2525 space-track frames and icons, geometry from the milsymbol library (MIT licence, Copyright (c) 2017 Måns Beckman - www.spatialillusions.com)
 const FR = { F: ['M155,150C155,50 115,30 100,30 85,30 45,50 45,150', 'M100,30C90,30 80,35 68.65625,50l62.6875,0C120,35 110,30 100,30'], H: ['M45,150L45,70 100,20 155,70 155,150', 'M67,50L100,20 133,50z'], N: ['M45,150L45,30 155,30 155,150', 'M45,50l0,-20 110,0 0,20z'], U: ['M65,150c-55,0 -50,-90 0,-90 0,-50 70,-50 70,0 50,0 55,90 0,90', 'M100,22.5C85,22.5 70,31.669 66,50L134,50C130,31.669 115,22.5 100,22.5z'] };
-const IC = { torpedo: 'm87,135v-11l6,-5V65l7,-10 7,10v54l6,5v11l-13,-10z', drone: 'm60,84 40,20 40,-20 0,8 -40,25 -40,-25z', fighter: 'F', frigate: 'FF', destroyer: 'DD', cruiser: 'CG' };
+const IC = { torpedo: 'm87,135v-11l6,-5V65l7,-10 7,10v54l6,5v11l-13,-10z', drone: 'm60,84 40,20 40,-20 0,8 -40,25 -40,-25z', fighter: 'F', frigate: 'FF', destroyer: 'DD', cruiser: 'CG', uncrewed: 'UC' };
 const FP = {}; const p2d = d => FP[d] || (FP[d] = new Path2D(d));
 const iconOf = e => { const k = e.k === 'torp' ? 'torp' : e.typ || (e.scan ? e.k : ''); return !k ? '' : DEF(k).f === 'N' ? 'CIV' : IC[DEF(k).c]; };
 function sym(c, x, y, e, r = 7) {
@@ -637,48 +786,72 @@ function sym(c, x, y, e, r = 7) {
   if (i.length > 5) { c.fill(p2d(i)); } else if (i) { c.font = 'bold ' + (i === 'CIV' ? 44 : 56) + 'px Arial,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(i, 100, 106); } c.restore();
 }
 function symSvg(e) { const f = FR[e.cls], i = iconOf(e); return `<g stroke="${CC[e.cls]}" stroke-width="8" stroke-linejoin="round"><path d="${f[0]}" fill="${CC[e.cls]}"/><path d="${f[1]}"/></g>` + (i.length > 5 ? `<path d="${i}"/>` : i ? `<text x="100" y="124" text-anchor="middle" font-size="${i === 'CIV' ? 44 : 56}" font-weight="bold" font-family="Arial,sans-serif">${i}</text>` : ''); }
+// Symbols that would cover each other are moved apart; a thin line leads back to the real position
+function spread(L, w, h, fix) {
+  for (let n = 0; n < 14; n++) for (let i = 0; i < L.length; i++) { const a = L[i]; for (let j = i + 1; j < L.length + fix.length; j++) { const f = j >= L.length, b = f ? fix[j - L.length] : L[j]; let dx = a.x - b.x, dy = a.y - b.y; if (!dx && !dy) dx = 1 + i; const nx = f ? 24 : 38, q = Math.hypot(dx / nx, dy / 21); if (q >= 1) continue; const m = (1 - q) * .5 * (f ? 1 : .55), l = Math.hypot(dx, dy); a.x += dx / l * nx * m; a.y += dy / l * 24 * m; if (!f) { b.x -= dx / l * nx * m; b.y -= dy / l * 24 * m; } } a.x = clamp(a.x, 14, w - 38); a.y = clamp(a.y, 62, h - 14); }
+}
 let spots = [];                                                                 // tappable contacts [id, x, y]
 function map2(c, w, h, range, sel, ammo) {
-  const X = w / 2, Y = h / 2, k = Math.min(w, h) / 2 / range, U = p => [X + p[0] * k, Y - p[1] * k], st = [10, 20, 50, 100, 200].find(v => range / v <= 3.6) || 200; spots = [];
-  paper(c, w, h, st * k); c.font = '13px ' + FONT; c.textBaseline = 'middle'; c.lineWidth = 1;
-  for (let r = st; r * k < Math.hypot(X, Y); r += st) { c.strokeStyle = 'rgba(226,229,232,.17)'; c.beginPath(); c.arc(X, Y, r * k, 0, TAU); c.stroke(); if (Y - r * k > 62) { c.fillStyle = '#8b93a0'; c.textAlign = 'left'; c.fillText(r + ' km', X + 5, Y - r * k + 10); } }
+  const X = w / 2, Y = h / 2, k = Math.min(w, h) / 2 / range, U = p => [X + p[0] * k, Y - p[1] * k], st = [20, 50, 100, 200, 500, 1000].find(v => range / v <= 3.6) || 2000; spots = [];
+  paper(c, w, h, st * k, -G.me.p[0] * k % (st * k), G.me.p[1] * k % (st * k)); c.font = '13px ' + FONT; c.textBaseline = 'middle'; c.lineWidth = 1;
+  for (let r = st; r * k < Math.hypot(X, Y); r += st) { c.strokeStyle = 'rgba(226,229,232,.17)'; c.beginPath(); c.arc(X, Y, r * k, 0, TAU); c.stroke(); if (Y - r * k > 62) { c.fillStyle = '#8b93a0'; c.textAlign = 'left'; c.fillText(r.toLocaleString('en') + ' km', X + 5, Y - r * k + 10); } }
   if (ammo && W[ammo]) { c.strokeStyle = rgba(GOLD, .6); c.setLineDash([4, 6]); c.beginPath(); c.arc(X, Y, W[ammo].rng * k, 0, TAU); c.stroke(); c.setLineDash([]); }
-  const b = U(G.bh.p); for (let i = 1; i < 6; i++) { c.strokeStyle = `rgba(150,170,205,${.5 / i})`; c.beginPath(); c.arc(b[0], b[1], i * i * 1.6 * Math.max(.6, k), 0, TAU); c.stroke(); } c.fillStyle = '#93a1b8'; c.beginPath(); c.arc(b[0], b[1], 2, 0, TAU); c.fill(); c.textAlign = 'center'; c.fillText('Black hole', b[0], b[1] + 16);
-  for (const g of G.eng) { const s = (G.t - g.t0) / g.T, fade = g.res ? 1 - (G.t - g.tr) / 4 : 1; if (fade <= 0) continue; for (let j = 0; j < NP; j += 2) { const a = U(g.n[j]), q = U(g.n[j + 2]); c.strokeStyle = heat(j / NP, (j / NP < s ? .85 : .25) * fade); c.lineWidth = 1.4; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(q[0], q[1]); c.stroke(); } if (s < 1.05) { const q = U(onPath(g.n, s)); c.fillStyle = '#fff3cf'; c.beginPath(); c.arc(q[0], q[1], 3, 0, TAU); c.fill(); } }
+  const b = U(G.bh.p); for (let i = 1; i < 6; i++) { c.strokeStyle = `rgba(150,170,205,${.5 / i})`; c.beginPath(); c.arc(b[0], b[1], i * i * 1.6 * Math.max(.6, k * 6), 0, TAU); c.stroke(); } c.fillStyle = '#93a1b8'; c.beginPath(); c.arc(b[0], b[1], 2, 0, TAU); c.fill(); c.textAlign = 'center'; c.fillText('Black hole', b[0], b[1] + 16);
+  for (const g of G.eng) { const s = (G.t - g.t0) / g.T, fade = g.res ? 1 - (G.t - g.tr) / 4 : 1; if (fade <= 0) continue; const at = livePath(g); for (let j = 0; j < NP; j += 4) { const a = U(at(j / NP)), q = U(at((j + 4) / NP)); c.strokeStyle = heat(j / NP, (j / NP < s ? .85 : .25) * fade); c.lineWidth = 1.4; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(q[0], q[1]); c.stroke(); } if (s < 1.05) { const q = U(at(s)); c.fillStyle = '#fff3cf'; c.beginPath(); c.arc(q[0], q[1], 3, 0, TAU); c.fill(); } }
   for (const bl of G.bl) { const q = U(bl.p), al = 1 - (G.t - bl.t) / bl.L, col = bl.k === 'anti' ? [205, 170, 255] : [255, 214, 120]; c.beginPath(); c.arc(q[0], q[1], blastR(bl, G.t) * k, 0, TAU); c.fillStyle = rgba(col, .1 + al * .4); c.fill(); c.strokeStyle = rgba(col, .4 + al * .6); c.stroke(); }
-  for (const i of G.it) { const e = ent(i.e); if (!e) continue; const q = U(mul(e.p, clamp((G.t - i.t) / i.T, 0, 1))); c.strokeStyle = 'rgba(128,224,255,.6)'; c.beginPath(); c.moveTo(X, Y); c.lineTo(q[0], q[1]); c.stroke(); c.fillStyle = CC.F; c.beginPath(); c.arc(q[0], q[1], 2, 0, TAU); c.fill(); }
-  for (const d of G.dk) { const q = U(mul(d.d, Math.min(14, 2 + (G.t - d.t) * 2))); c.strokeStyle = CC.F; c.setLineDash([2, 3]); c.beginPath(); c.arc(q[0], q[1], 7, 0, TAU); c.stroke(); c.setLineDash([]); }
+  // interceptors on their way, then short-range fire: tracers toward the target and a flash when it is destroyed
+  for (const i of G.it) { const p = icPos(i); if (!p) continue; const a = U(posOf(i.f) || i.p), q = U(p); c.strokeStyle = i.sd === 'F' ? 'rgba(128,224,255,.5)' : 'rgba(255,128,128,.5)'; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(q[0], q[1]); c.stroke(); c.setLineDash([]); c.fillStyle = CC[i.sd]; c.beginPath(); c.arc(q[0], q[1], 2.5, 0, TAU); c.fill(); }
+  if (range < 900) { c.strokeStyle = 'rgba(128,224,255,.3)'; c.setLineDash([2, 5]); c.beginPath(); c.arc(X, Y, PDR * k, 0, TAU); c.stroke(); c.setLineDash([]); }
+  for (const f of G.df) { const q = U(f.p), a = G.t - f.t, o = f.f >= 0 && posOf(f.f); if (o && a < .55) { const z = U(o), n = Math.hypot(q[0] - z[0], q[1] - z[1]), col = f.sd === 'F' ? '#ffe08a' : '#ffb46b'; c.strokeStyle = col; c.lineWidth = 1.6; c.beginPath(); const m = clamp(Math.round(n / 14), 2, 7); for (let i = 0; i < m; i++) { const u = (i / m + a * 3) % 1, u2 = Math.min(1, u + .4 / m); c.moveTo(z[0] + (q[0] - z[0]) * u, z[1] + (q[1] - z[1]) * u); c.lineTo(z[0] + (q[0] - z[0]) * u2, z[1] + (q[1] - z[1]) * u2); } c.stroke(); c.lineWidth = 1; } if (f.ok) flash(c, q[0], q[1], a); }
+  for (const d of G.dk) { const q = U(mul(d.d, Math.min(140, 20 + (G.t - d.t) * 20))); c.strokeStyle = CC.F; c.setLineDash([2, 3]); c.beginPath(); c.arc(q[0], q[1], 7, 0, TAU); c.stroke(); c.setLineDash([]); }
   if (G.ew.oecm && ent(G.ew.tgt)) { const q = U(ent(G.ew.tgt).p), a = Math.atan2(q[1] - Y, q[0] - X); c.fillStyle = 'rgba(128,224,255,.13)'; c.beginPath(); c.moveTo(X, Y); c.lineTo(X + Math.cos(a - .07) * 900, Y + Math.sin(a - .07) * 900); c.lineTo(X + Math.cos(a + .07) * 900, Y + Math.sin(a + .07) * 900); c.fill(); }
   if (G.sh > 1) { c.strokeStyle = `rgba(128,224,255,${.2 + G.sh / S.sh * .6})`; c.lineWidth = 1.5; c.beginPath(); c.arc(X, Y, 14, 0, TAU * G.sh / S.sh); c.stroke(); c.lineWidth = 1; }
-  for (const i of G.inc) { const s = (G.t - i.t0) / i.T, a = U(i.p), q = U(mul(i.p, Math.max(0, 1 - s))); c.strokeStyle = 'rgba(255,107,87,.55)'; c.lineWidth = 1; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(q[0], q[1]); c.stroke(); c.fillStyle = CC.H; c.beginPath(); c.arc(q[0], q[1], 2.5, 0, TAU); c.fill(); }
-  for (const i of G.pdf) { const q = U(i.p); c.strokeStyle = 'rgba(226,190,84,.9)'; c.beginPath(); c.moveTo(X, Y); c.lineTo(q[0], q[1]); c.stroke(); }
-  c.save(); c.translate(X, Y); c.fillStyle = '#e6ebf0'; c.beginPath(); c.moveTo(0, -9); c.lineTo(5, 7); c.lineTo(0, 4); c.lineTo(-5, 7); c.fill(); c.restore();
+  for (const i of G.inc) { const s = (G.t - i.t0) / i.T, to = posOf(i.tg); if (!to || s > 1) continue; const a = U(i.p), z = U(add(to, i.j, 8)), q = [a[0] + (z[0] - a[0]) * s, a[1] + (z[1] - a[1]) * s]; c.strokeStyle = i.sd === 'F' ? 'rgba(128,224,255,.4)' : 'rgba(255,107,87,.55)'; c.lineWidth = 1; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(q[0], q[1]); c.stroke(); c.fillStyle = CC[i.sd]; c.beginPath(); c.arc(q[0], q[1], 2.5, 0, TAU); c.fill(); }
+  { const v = mul(G.me.v, 40 * k), l = len(v); if (l > 3) { const q = l > 60 ? 60 / l : 1; c.strokeStyle = 'rgba(230,235,240,.6)'; c.beginPath(); c.moveTo(X, Y); c.lineTo(X + v[0] * q, Y - v[1] * q); c.stroke(); } }
+  c.save(); c.translate(X, Y); c.rotate(Math.atan2(G.me.f[0], G.me.f[1])); if (len(G.me.a) > 1e-3) { c.strokeStyle = 'rgba(180,215,255,.9)'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, 7); c.lineTo(0, 10 + Math.min(16, G.me.g * 2.2)); c.stroke(); c.lineWidth = 1; } c.fillStyle = '#e6ebf0'; c.beginPath(); c.moveTo(0, -9); c.lineTo(5, 7); c.lineTo(0, 4); c.lineTo(-5, 7); c.fill(); c.restore();
+  const LS = [];
   for (const e of G.ents) {
     let [x, y] = U(e.p); if (e.dead) { c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x - 6, y - 6); c.lineTo(x + 6, y + 6); c.moveTo(x + 6, y - 6); c.lineTo(x - 6, y + 6); c.stroke(); continue; }
+    if (e.k === 'torp' && (e.tg || e.sd === 'F' || range > 500)) { const f = Math.atan2(e.f[0], e.f[1]); if (x < 4 || x > w - 4 || y < 4 || y > h - 4) continue; c.save(); c.translate(x, y); c.rotate(f); c.fillStyle = CC[e.sd]; c.strokeStyle = CC[e.sd]; c.beginPath(); c.moveTo(0, -5); c.lineTo(3, 4); c.lineTo(-3, 4); c.fill(); if (!e.tg && e.sd === 'H') { c.beginPath(); c.arc(0, 0, 8, 0, TAU); c.stroke(); } c.restore(); if (!e.tg && e.sd === 'H') spots.push([e.id, x, y]); continue; }
     const out = x < 14 || x > w - 14 || y < 62 || y > h - 14 || x > w - 110 && y > h - 60; if (out) { const q = Math.min((w / 2 - 18) / Math.abs(x - X || 1), (y < Y ? Y - 66 : h - 66 - Y) / Math.abs(y - Y || 1)); x = X + (x - X) * q; y = Y + (y - Y) * q; } else { c.strokeStyle = CC[e.cls]; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x, y); const v = mul(e.v, 40 * k), l = len(v), q = l < 14 ? 14 / (l || 1) : l > 46 ? 46 / l : 1; c.lineTo(x + v[0] * q, y - v[1] * q); c.stroke(); }
-    if (sel === e.id) { c.strokeStyle = '#fff'; c.lineWidth = 1.3; c.beginPath(); c.arc(x, y, 20, 0, TAU); c.stroke(); }
-    c.globalAlpha = out ? .65 : 1; sym(c, x, y, e, out ? 6 : 7.5); c.fillStyle = CC[e.cls]; c.textAlign = x > w - 52 ? 'right' : 'left'; c.fillText(e.num, x + (x > w - 52 ? -17 : 17), y + 1); c.globalAlpha = 1; spots.push([e.id, x, y]);
+    if (!out && e.ac && len(e.ac) > .004) { c.fillStyle = 'rgba(180,215,255,.9)'; c.beginPath(); c.arc(x - e.f[0] * 6, y + e.f[1] * 6, 2.4, 0, TAU); c.fill(); }
+    LS.push({ e, x, y, x0: x, y0: y, out });
+  }
+  spread(LS, w, h, [{ x: X, y: Y }]);
+  for (const { e, x, y, x0, y0, out } of LS) {
+    if (Math.hypot(x - x0, y - y0) > 7 && !out) { c.strokeStyle = CC[e.cls]; c.globalAlpha = .6; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y); c.lineTo(x0, y0); c.stroke(); c.globalAlpha = 1; c.fillStyle = CC[e.cls]; c.beginPath(); c.arc(x0, y0, 2, 0, TAU); c.fill(); }
+    if (sel === e.id) { c.strokeStyle = '#fff'; c.lineWidth = 1.3; c.beginPath(); c.arc(x, y, 16, 0, TAU); c.stroke(); }
+    c.globalAlpha = out ? .65 : 1; sym(c, x, y, e, G.fl || out ? 6 : 7.5); c.fillStyle = CC[e.cls]; c.textAlign = 'left'; c.fillText(e.num, x + (G.fl ? 13 : 16), y + 1); c.globalAlpha = 1; spots.push([e.id, x, y]);
   }
 }
+const icPos = i => { const e = ent(i.e), a = posOf(i.f) || i.p; return e ? add(a, sub(e.p, a), clamp((G.t - i.t) / i.T, 0, 1)) : null; };
+function flash(c, x, y, a) { if (a > 1.2) return; const r = 4 + a * 14, al = 1 - a / 1.2; c.strokeStyle = `rgba(255,240,200,${al})`; c.lineWidth = 1.5; c.beginPath(); for (let i = 0; i < 8; i++) { const q = i * .785 + .3; c.moveTo(x + Math.cos(q) * r * .4, y + Math.sin(q) * r * .4); c.lineTo(x + Math.cos(q) * r, y + Math.sin(q) * r); } c.stroke(); c.lineWidth = 1; }
 // Whole sector in 3D: a sheet bent by the black hole, contacts on stems
 function sector(c, w, h, range, sel, orb) {
   const k = 5 / range; spots = []; lens(w, h, { yaw: .5 + orb.a, el: .5 + orb.e, d: 13.5 * orb.z, c: [0, 0, 0], y: .55 }); c.fillStyle = '#0a0c0f'; c.fillRect(0, 0, w, h);
-  const b = G.bh.p, sag = (x, y) => -2.4 / (1 + ((x - b[0] * k) ** 2 + (y - b[1] * k) ** 2) * 2.2); c.lineWidth = 1;
-  for (let i = -8; i <= 8; i++) for (const ax of [0, 1]) { const u = i * .85; c.strokeStyle = i ? 'rgba(150,160,178,.2)' : 'rgba(190,200,215,.32)'; c.beginPath(); let on = 0; for (let j = -34; j <= 34; j++) { const v = j * .2, x = ax ? u : v, y = ax ? v : u, p = P([x, y, sag(x, y)]); if (!p) { on = 0; continue; } on ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); on = 1; } c.stroke(); }
+  const b = G.bh.p, sag = (x, y) => -2.4 / (1 + ((x - b[0] * k) ** 2 + (y - b[1] * k) ** 2) * 2.2); c.lineWidth = 1; const mo = [0, 1].map(j => { const q = G.me.p[1 - j] * k % 1.7; return q < 0 ? q + 1.7 : q; });
+  for (let i = -8; i <= 9; i++) for (const ax of [0, 1]) { const u = i * .85 - mo[ax ? 1 : 0]; c.strokeStyle = 'rgba(150,160,178,.22)'; c.beginPath(); let on = 0; for (let j = -34; j <= 34; j++) { const v = j * .2, x = ax ? u : v, y = ax ? v : u, p = P([x, y, sag(x, y)]); if (!p) { on = 0; continue; } on ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); on = 1; } c.stroke(); }
   c.font = '13px ' + FONT; c.textBaseline = 'middle'; const bq = P([b[0] * k, b[1] * k, -2.4]); if (bq) { c.fillStyle = '#93a1b8'; c.textAlign = 'center'; c.fillText('Black hole', bq[0], bq[1] + 12); }
-  const Z = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]; c.lineWidth = 1; wire(c, S.k, [0, 0, 0], .9, Z, 'rgba(230,235,240,.85)');
-  for (const g of G.eng) { const s = (G.t - g.t0) / g.T, fade = g.res ? 1 - (G.t - g.tr) / 4 : 1; if (fade <= 0) continue; for (let j = 0; j < NP; j += 2) { c.strokeStyle = heat(j / NP, (j / NP < s ? .9 : .25) * fade); c.lineWidth = 1.4; c.beginPath(); seg(c, mul(g.n[j], k), mul(g.n[j + 2], k)); c.stroke(); } if (s < 1.05) dotAt(c, mul(onPath(g.n, s), k), 3, '#fff3cf'); }
+  const Z = basis(G.me.f); c.lineWidth = 1; if (len(G.me.a) > 1e-3) { c.strokeStyle = 'rgba(180,215,255,.9)'; c.lineWidth = 2.5; c.beginPath(); seg(c, mul(Z[0], -.42), mul(Z[0], -.5 - Math.min(.6, G.me.g * .08))); c.stroke(); c.lineWidth = 1; } wire(c, S.k, [0, 0, 0], .9, Z, 'rgba(230,235,240,.85)');
+  for (const g of G.eng) { const s = (G.t - g.t0) / g.T, fade = g.res ? 1 - (G.t - g.tr) / 4 : 1; if (fade <= 0) continue; const at = livePath(g); for (let j = 0; j < NP; j += 4) { c.strokeStyle = heat(j / NP, (j / NP < s ? .9 : .25) * fade); c.lineWidth = 1.4; c.beginPath(); seg(c, mul(at(j / NP), k), mul(at((j + 4) / NP), k)); c.stroke(); } if (s < 1.05) dotAt(c, mul(at(s), k), 3, '#fff3cf'); }
   for (const bl of G.bl) { const q = P(mul(bl.p, k)); if (!q) continue; const al = 1 - (G.t - bl.t) / bl.L, r = blastR(bl, G.t) * k * Math.min(w, h * 1.25) * 1.5 / q[2], col = bl.k === 'anti' ? [205, 170, 255] : [255, 214, 120], gd = c.createRadialGradient(q[0], q[1], 0, q[0], q[1], r); gd.addColorStop(0, rgba([255, 255, 255], al)); gd.addColorStop(1, rgba(col, .08)); c.fillStyle = gd; c.beginPath(); c.arc(q[0], q[1], r, 0, TAU); c.fill(); }
-  for (const i of G.inc) { const s = Math.max(0, 1 - (G.t - i.t0) / i.T); c.strokeStyle = 'rgba(255,107,87,.6)'; c.beginPath(); seg(c, mul(i.p, k), mul(i.p, k * s)); c.stroke(); dotAt(c, mul(i.p, k * s), 2.5, CC.H); }
-  for (const e of G.ents) { const p = mul(e.p, k), q = P(p); if (!q) continue; if (q[0] < -20 || q[0] > w + 20) continue; c.strokeStyle = CC[e.cls] + '55'; c.lineWidth = 1; c.beginPath(); seg(c, p, [p[0], p[1], sag(p[0], p[1])]); c.stroke();
-    if (e.scan || e.dead) wire(c, e.k, p, e.k === 'torp' ? .25 : .35 + Math.log10(DEF(e.k).L) * .16, basis(e.f), e.dead ? 'rgba(158,172,196,.3)' : CC[e.cls], e.dead ? (G.t - e.dead) * .15 : 0); if (e.dead) continue;
-    spots.push([e.id, q[0], q[1]]); if (sel === e.id) { c.strokeStyle = '#fff'; c.beginPath(); c.arc(q[0], q[1], 19, 0, TAU); c.stroke(); } sym(c, q[0], q[1] - (e.scan ? 24 : 0), e, 6); c.fillStyle = CC[e.cls]; c.textAlign = 'left'; c.fillText(e.num, q[0] + 14, q[1] - (e.scan ? 24 : 0)); }
+  for (const i of G.inc) { const s = (G.t - i.t0) / i.T, to = posOf(i.tg); if (!to || s > 1) continue; const z = add(i.p, sub(add(to, i.j, 8), i.p), s); c.strokeStyle = i.sd === 'F' ? 'rgba(128,224,255,.4)' : 'rgba(255,107,87,.6)'; c.beginPath(); seg(c, mul(i.p, k), mul(z, k)); c.stroke(); dotAt(c, mul(z, k), 2.5, CC[i.sd]); }
+  for (const i of G.it) { const p = icPos(i); if (!p) continue; c.strokeStyle = i.sd === 'F' ? 'rgba(128,224,255,.55)' : 'rgba(255,128,128,.55)'; c.setLineDash([5, 4]); c.beginPath(); seg(c, mul(posOf(i.f) || i.p, k), mul(p, k)); c.stroke(); c.setLineDash([]); dotAt(c, mul(p, k), 2.5, CC[i.sd]); }
+  if (range < 900) { c.strokeStyle = 'rgba(128,224,255,.28)'; const r = PDR * k; for (const B of [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map(basis)) { c.beginPath(); for (let i = 0; i < 40; i++) { const a = i / 40 * TAU, b = (i + .6) / 40 * TAU; seg(c, add(mul(B[1], Math.cos(a) * r), B[2], Math.sin(a) * r), add(mul(B[1], Math.cos(b) * r), B[2], Math.sin(b) * r)); } c.stroke(); } }
+  for (const f of G.df) { const a = G.t - f.t, o = f.f >= 0 && posOf(f.f); if (o && a < .55) tracer(c, mul(o, k), mul(f.p, k), a * 3, f.sd === 'F' ? '#ffe08a' : '#ffb46b'); if (f.ok) { const q = P(mul(f.p, k)); if (q) flash(c, q[0], q[1], a); } }
+  const LS = [];
+  for (const e of G.ents) { const p = mul(e.p, k), q = P(p); if (!q) continue; if (q[0] < -20 || q[0] > w + 20) continue; if (e.k === 'torp') { if (e.dead) continue; c.strokeStyle = CC[e.sd]; c.lineWidth = 2; c.beginPath(); seg(c, p, add(p, e.f, -.16)); c.stroke(); dotAt(c, p, 2.2, '#fff'); if (!e.tg && e.sd === 'H') { c.lineWidth = 1; c.beginPath(); c.arc(q[0], q[1], sel === e.id ? 15 : 8, 0, TAU); c.stroke(); spots.push([e.id, q[0], q[1]]); } continue; } c.strokeStyle = CC[e.cls] + '55'; c.lineWidth = 1; c.beginPath(); seg(c, p, [p[0], p[1], sag(p[0], p[1])]); c.stroke();
+    if (e.scan || e.dead) wire(c, e.k, p, e.k === 'torp' ? .25 : G.fl ? .2 + Math.log10(DEF(e.k).L) * .13 : .35 + Math.log10(DEF(e.k).L) * .16, basis(e.f), e.dead ? 'rgba(158,172,196,.3)' : CC[e.cls], e.dead ? (G.t - e.dead) * .15 : 0); if (e.dead) continue;
+    const y0 = q[1] - (e.scan ? 24 : 0); LS.push({ e, x: q[0], y: y0, x0: q[0], y0 });
+  }
+  const o0 = P([0, 0, 0]); spread(LS, w, h, o0 ? [{ x: o0[0], y: o0[1] }] : []);
+  for (const { e, x, y, x0, y0 } of LS) { if (Math.hypot(x - x0, y - y0) > 7) { c.strokeStyle = CC[e.cls] + '99'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y); c.lineTo(x0, y0 + (e.scan ? 20 : 0)); c.stroke(); } if (sel === e.id) { c.strokeStyle = '#fff'; c.beginPath(); c.arc(x, y, 16, 0, TAU); c.stroke(); } sym(c, x, y, e, 6); c.fillStyle = CC[e.cls]; c.textAlign = 'left'; c.fillText(e.num, x + 13, y); spots.push([e.id, x, y]); }
 }
 // Laser scan: a cloud of points on the real shape. Far away it is thinner and noisier.
 function cloud(cv, e, t) {
   const c = cv.getContext('2d'), w = cv.width, h = cv.height; c.fillStyle = '#0a0c0f'; c.fillRect(0, 0, w, h); const d = dist(e);
-  if (!e.scan) { c.fillStyle = '#a9afb8'; c.font = '26px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle'; if (e.scT) { const u = clamp(1 - (e.scT - G.t) / (e.scL || 4), 0, 1); c.fillText('Scanning', w / 2, h / 2 - 10); c.fillStyle = rgba(GOLD, 1); c.fillRect(30, h / 2 + 16, (w - 60) * u, 4); } else c.fillText(d > 220 ? 'Beyond 220 km' : 'Not scanned', w / 2, h / 2); return; }
-  const m = model(e.k), q = clamp(1.25 - d / 200, .22, 1), n = Math.round(1700 * q), nz = .004 + d / 260 * .03; lens(w, h, { yaw: .5 + Math.sin(t * .35) * .5, el: .42, d: 3.1, c: [0, 0, 0], f: 2.3 }); if (!m.c) { const L = m.e.map(g => len(sub(g[0], g[1]))); let s = 0; m.c = L.map(v => s += v); }
+  if (!e.scan) { c.fillStyle = '#a9afb8'; c.font = '26px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle'; if (e.scT) { const u = clamp(1 - (e.scT - G.t) / (e.scL || 4), 0, 1); c.fillText('Scanning', w / 2, h / 2 - 10); c.fillStyle = rgba(GOLD, 1); c.fillRect(30, h / 2 + 16, (w - 60) * u, 4); } else c.fillText(d > 2200 ? 'Beyond 2,200 km' : 'Not scanned', w / 2, h / 2); return; }
+  const m = model(e.k), q = clamp(1.25 - d / 2000, .22, 1), n = Math.round(1700 * q), nz = .004 + d / 2600 * .03; lens(w, h, { yaw: .5 + Math.sin(t * .35) * .5, el: .42, d: 3.1, c: [0, 0, 0], f: 2.3 }); if (!m.c) { const L = m.e.map(g => len(sub(g[0], g[1]))); let s = 0; m.c = L.map(v => s += v); }
   const tot = m.c[m.c.length - 1]; let r = 7; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) rnd();
   for (let i = 0; i < n; i++) { const u = rnd() * tot; let a = 0, b = m.c.length - 1; while (a < b) { const k = (a + b) >> 1; m.c[k] < u ? a = k + 1 : b = k; } const g = m.e[a], f = rnd(), p = P([0, 1, 2].map(j => g[0][j] + (g[1][j] - g[0][j]) * f + (rnd() - .5) * nz * 2)); if (!p) continue; c.fillStyle = i % 3 ? 'rgba(200,212,228,.62)' : 'rgba(232,206,120,.8)'; c.fillRect(p[0], p[1], 2, 2); }
 }
@@ -710,14 +883,14 @@ function cutaway(c, w, h, pick_, t) {
     if (k === 'guns') for (const q of [-1, 1]) { c.moveTo(x0, my + q * 3 + (y1 - y0) * .22); c.lineTo(x1, my + q * 3 + (y1 - y0) * .22); }
     if (k === 'sensors') for (const q of [.2, .34, .48]) { const a = (y1 - y0) * q; c.moveTo(mx_ + a * .7, my - a * .7); c.arc(mx_, my, a, -.8, .8); }
     if (k === 'shields') for (let i = 1; i < 6; i++) { c.moveTo(x0 + (x1 - x0) * i / 6, y1); c.lineTo(x0 + (x1 - x0) * i / 6, y1 - 7); }
-    if (k === 'medical' && low) { c.moveTo(x1 - 14, y0 + 10); c.lineTo(x1 - 6, y0 + 10); c.moveTo(x1 - 10, y0 + 6); c.lineTo(x1 - 10, y0 + 14); }
+    if (k === 'medical' && low && !S.uc) { c.moveTo(x1 - 14, y0 + 10); c.lineTo(x1 - 6, y0 + 10); c.moveTo(x1 - 10, y0 + 6); c.lineTo(x1 - 10, y0 + 14); }
     c.stroke();
     // crew: one figure per team
-    const n = G.tm[k] || 0, st = Math.min(11, (x1 - x0 - 12) / Math.max(1, n)); c.fillStyle = '#ffe3a1'; for (let i = 0; i < n; i++) { const x = mx_ + (i - (n - 1) / 2) * st, b = Math.sin(t * 2 + i * 2) > .6 ? 1 : 0; c.beginPath(); c.arc(x, fl - 10 - b, 2.4, 0, TAU); c.fill(); c.fillRect(x - 2.2, fl - 7 - b, 4.4, 6.5); }
+    const n = S.uc && k === 'medical' ? 0 : G.tm[k] || 0, st = Math.min(11, (x1 - x0 - 12) / Math.max(1, n)); c.fillStyle = S.uc ? '#9fd8ff' : '#ffe3a1'; for (let i = 0; i < n; i++) { const x = mx_ + (i - (n - 1) / 2) * st, b = Math.sin(t * 2 + i * 2) > .6 ? 1 : 0; if (S.uc) c.fillRect(x - 3.4, fl - 11 - b, 6.8, 4); else { c.beginPath(); c.arc(x, fl - 10 - b, 2.4, 0, TAU); c.fill(); } c.fillRect(x - 2.2, fl - 7 - b, 4.4, 6.5); }
     if (y && y.f) for (let i = 0; i < Math.ceil(y.f) * 3; i++) { const x = x0 + (x1 - x0) * (.15 + (i * .37 % .72)), a = 9 + 5 * Math.sin(t * 11 + i * 2.3), b = fl; for (const [z, cl] of [[1, '#ff7a2e'], [.55, '#ffd95e']]) { c.fillStyle = cl; c.beginPath(); c.moveTo(x - 5 * z, b); c.quadraticCurveTo(x - 4 * z, b - a * z, x, b - a * 1.7 * z); c.quadraticCurveTo(x + 4 * z, b - a * z, x + 5 * z, b); c.fill(); } }
     c.restore(); c.strokeStyle = pick_ === k ? rgba(GOLD, 1) : 'rgba(170,190,210,.55)'; c.lineWidth = pick_ === k ? 3 : 1; shape(r); c.stroke();
-    c.fillStyle = '#eef0ee'; c.font = '500 13px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle'; const ty = low ? y0 + 8 : my - 14, nm = { repair: 'Repair', medical: 'Medical' }[k] || SYS[k], pc = y ? Math.round(y.h) + '%' : ''; c.shadowColor = '#000'; c.shadowBlur = 3; c.fillText(low && pc ? nm + ' ' + pc : nm, mx_, ty); if (pc && !low) { c.font = '13px ' + FONT; c.fillText(pc, mx_, my - 1); } c.restore();
-    roomsXY.push([k, x0, y0, x1, y1]);
+    c.fillStyle = '#eef0ee'; c.font = '500 13px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle'; const ty = low ? y0 + 8 : my - 14, nm = { repair: 'Repair', medical: S.uc ? 'Cargo' : 'Medical' }[k] || SYS[k], pc = y ? Math.round(y.h) + '%' : ''; c.shadowColor = '#000'; c.shadowBlur = 3; c.fillText(low && pc ? nm + ' ' + pc : nm, mx_, ty); if (pc && !low) { c.font = '13px ' + FONT; c.fillText(pc, mx_, my - 1); } c.restore();
+    if (!S.uc || k !== 'medical') roomsXY.push([k, x0, y0, x1, y1]);
   }
   // armour belt, thicker on armoured ships, with breaches as the hull goes down
   c.strokeStyle = '#c3cad3'; c.lineWidth = 1.5 + (1 - S.arm) * 7; if (Q.hull) { hull(); c.stroke(); }
@@ -726,10 +899,10 @@ function cutaway(c, w, h, pick_, t) {
 // ---------- INTERFACE ----------
 const $ = i => document.getElementById(i), txt = (n, s) => { if (n.textContent !== s) n.textContent = s; };
 const store = { get(k) { try { return JSON.parse(localStorage.getItem('cof.' + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('cof.' + k, JSON.stringify(v)); } catch {} }, del(k) { try { localStorage.removeItem('cof.' + k); } catch {} } };
-const career = Object.assign({ wins: 0, lost: 0, best: 0, ids: 0, ship: 'Tg' }, store.get('career') || {}); if (!SHIPS.some(s => s.id === career.ship)) career.ship = 'Tg';
+const career = Object.assign({ wins: 0, lost: 0, best: 0, ids: 0, ship: 'Tg', fw: 0, fl: 0, fb: 0, mode: 0 }, store.get('career') || {}); if (!SHIPS.some(s => s.id === career.ship)) career.ship = 'Tg';
 const cv = $('cv'), cx = cv.getContext('2d'), DPR = Math.min(2, devicePixelRatio || 1), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-let speed = 0, before = 1, sel = 0, view = '2', cam = 'side', tab = 'id', ammo = 'slug', range = 190, orb = { a: 0, e: 0, z: 1 }, clip = null, sheet = false, running = false, prev = null, last = 0, pT = 0;
-const label = e => 'T-' + e.num, sideN = { H: 'Hostile', N: 'Neutral', F: 'Allied', U: 'Unknown' }, kms = v => v < 1 ? Math.round(v * 1000) + ' m/s' : v.toFixed(2) + ' km/s', km = d => (d < 10 ? d.toFixed(1) : Math.round(d)) + ' km';
+let speed = 0, before = 1, sel = 0, view = '2', cam = 'side', tab = 'id', ammo = 'slug', range = 1900, R1 = 0, orb = { a: 0, e: 0, z: 1 }, clip = null, sheet = false, running = false, prev = null, last = 0, pT = 0;
+const label = e => 'T-' + e.num, sideN = { H: 'Hostile', N: 'Neutral', F: 'Allied', U: 'Unknown' }, kms = v => spd(v), km = d => (d < 10 ? d.toFixed(1) : Math.round(d).toLocaleString('en')) + ' km';
 function seeded(f) { const r = Math.random; let s = 20 + (sel || 1) * 7919; Math.random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; try { for (let i = 0; i < 6; i++) Math.random(); return f(); } finally { Math.random = r; } }
 
 // ---- sound, all synthesised
@@ -768,7 +941,7 @@ $('v2').onclick = () => { if (clip) closeClip(); setView('2'); }; $('v3').onclic
 function openClip(id) { const g = G.eng.find(q => q.id === id); if (!g) return; before = speed; setSpeed(0); clip = { g, s: 0, play: 1 }; setView('3'); $('rp').hidden = false; $('zm').hidden = true; drawLog(); }
 function closeClip() { clip = null; $('rp').hidden = true; $('zm').hidden = false; setSpeed(before); drawLog(); }
 $('rx').onclick = closeClip; $('rs').oninput = e => { clip.play = 0; clip.s = +e.target.value; };
-const zoom = f => { if (view === '2') range = clamp(range * f, 12, 340); else orb.z = clamp(orb.z * f, .22, 2.5); }; $('zi').onclick = () => zoom(.75); $('zo').onclick = () => zoom(1.33);
+const zoom = f => { if (view === '2' || $('cams').hidden) range = clamp(range * f, 60, 4200); else orb.z = clamp(orb.z * f, .22, 2.5); }; $('zi').onclick = () => zoom(.75); $('zo').onclick = () => zoom(1.33);
 const pts = new Map(); let moved = 0, pinch = 0;
 cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) moved = 0; pinch = 0; audio(); });
 cv.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch && d) zoom(pinch / d); pinch = d; moved = 99; } else { moved += Math.abs(dx) + Math.abs(dy); if (view === '3') { orb.a += dx * .008; orb.e = clamp(orb.e + dy * .006, -1.4, 1.3); } } });
@@ -776,22 +949,22 @@ const up = e => { if (pts.delete(e.pointerId) && e.type === 'pointerup' && moved
 function tap(X, Y) { if (clip || !spots.length) return; const r = cv.getBoundingClientRect(), c = spots.map(s => [s[0], Math.hypot(s[1] - X + r.left, s[2] - Y + r.top)]).filter(s => s[1] < 34).sort((a, b) => a[1] - b[1]); if (!c.length) return; const i = c.findIndex(s => s[0] === sel); choose(c[(i + 1) % c.length][0]); }
 
 // ---- contacts
-const tracks = () => G.ents.filter(e => !e.dead).sort((a, b) => (a.k === 'torp' ? 0 : 1) - (b.k === 'torp' ? 0 : 1) || dist(a) - dist(b));
+const tracks = () => G.ents.filter(e => !e.dead && !(e.k === 'torp' && (e.tg || e.sd === 'F'))).sort((a, b) => (a.k === 'torp' ? 0 : 1) - (b.k === 'torp' ? 0 : 1) || (G.fl ? (a.sd === 'F' ? 1 : 0) - (b.sd === 'F' ? 0 + 1 : 0) : 0) || dist(a) - dist(b));
 function choose(id) { sel = id; prev = null; const e = id && ent(id); setTab(!e ? 'id' : e.k === 'torp' || e.cls === 'H' && tab === 'wp' ? 'wp' : 'id'); $('lst').dataset.k = ''; panel(); drawLog(); }
-function setTab(t) { tab = t; const w = t === 'wp'; for (const b of $('tabs').children) b.classList.toggle('on', b.dataset.t === t); const ct = w || t === 'id'; $('lst').hidden = !ct || !!sel; $('det').hidden = !ct || !sel; $('tdf').hidden = t !== 'df'; $('tcr').hidden = t !== 'cr'; $('tid').hidden = w; $('twp').hidden = !w; prev = null; $('lst').dataset.k = ''; if (w && !G.w[ammo]) ammo = Object.keys(S.w).find(k => G.w[k]) || ammo; if (!clip && ct) setView(w && sel ? '3' : '2'); }
+function setTab(t) { if (t === 'df' && tab !== 'df') { R1 = range; range = Math.min(range, 420); } else if (t !== 'df' && tab === 'df' && R1) { range = R1; R1 = 0; } tab = t; const w = t === 'wp'; for (const b of $('tabs').children) b.classList.toggle('on', b.dataset.t === t); const ct = w || t === 'id'; $('lst').hidden = !ct || !!sel; $('det').hidden = !ct || !sel; $('tdf').hidden = t !== 'df'; $('tcr').hidden = t !== 'cr'; $('thm').hidden = t !== 'hm'; $('tid').hidden = w; $('twp').hidden = !w; prev = null; $('lst').dataset.k = ''; if (w && !G.w[ammo]) ammo = Object.keys(S.w).find(k => G.w[k]) || ammo; if (!clip && ct) setView(w && sel ? '3' : '2'); }
 $('tabs').onclick = e => { if (e.target.dataset.t) { setTab(e.target.dataset.t); panel(); } };
 const cyc = d => { const t = tracks(); if (t.length) choose(t[(t.findIndex(e => e.id === sel) + d + t.length) % t.length].id); }; $('nx').onclick = () => cyc(1); $('pv').onclick = () => cyc(-1); $('all').onclick = () => { choose(0); if (!clip) setView('2'); };
 const nameOf = e => e.k === 'torp' ? 'Torpedo, incoming' : e.typ ? T[e.typ].n + ', ' + T[e.typ].c : sideN[e.cls] + ' contact';
 function panel() {
-  txt($('tg'), G.kills + '/' + G.goal); txt($('sc'), '' + G.score); txt($('hu'), Math.max(0, Math.ceil(G.hp / S.hp * 100)) + '%'); txt($('sd2'), Math.round(G.sh / S.sh * 100) + '%'); $('sd2').style.color = G.sh < S.sh * .15 ? 'var(--H)' : ''; $('tabs').children[3].classList.toggle('al', Object.values(G.sy).some(y => y.f > 0 || y.h < 50)); $('tabs').children[2].classList.toggle('al', G.ents.some(q => q.k === 'torp' && !q.dead && !q.lost)); txt($('pn'), '' + G.pen); $('hu').style.color = G.hp < S.hp * .35 ? 'var(--H)' : ''; $('pn').style.color = G.pen >= 50 ? 'var(--H)' : '';
+  txt($('tg'), G.kills + '/' + G.goal); txt($('sc'), '' + G.score); txt($('hu'), Math.max(0, Math.ceil(G.hp / S.hp * 100)) + '%'); txt($('sd2'), Math.round(G.sh / S.sh * 100) + '%'); $('sd2').style.color = G.sh < S.sh * .15 ? 'var(--H)' : ''; $('tabs').children[3].classList.toggle('al', Object.values(G.sy).some(y => y.f > 0 || y.h < 50)); $('tabs').children[2].classList.toggle('al', G.ents.some(q => q.k === 'torp' && q.sd === 'H' && !q.tg && !q.dead && !q.lost)); $('tabs').children[4].classList.toggle('al', !S.uc && G.me.felt > T[S.k].g * 1.02); txt($('pn'), G.fl ? G.al + '/' + G.an : '' + G.pen); txt($('pl'), G.fl ? 'Allies' : 'Penalty'); $('hu').style.color = G.hp < S.hp * .35 ? 'var(--H)' : ''; $('pn').style.color = G.pen >= 50 ? 'var(--H)' : '';
   let e = sel && ent(sel); if (sel && (!e || e.dead) && !(shown() && !shown().pre)) { sel = 0; e = null; if (tab === 'id' || tab === 'wp') setTab('id'); drawLog(); }
-  if (tab === 'df') return defence(); if (tab === 'cr') return crew();
-  if (!sel) { const t = tracks(), L = $('lst'), key = t.map(q => q.id + q.cls + q.typ + Math.round(dist(q))).join(); if (L.dataset.k === key || L.dataset.down) return; L.dataset.k = key; const y = L.scrollTop; L.innerHTML = '<div id="lt"><p></p><button></button></div>'; L.querySelector('p').textContent = t.length ? t.length + (t.length > 1 ? ' contacts' : ' contact') : 'No contacts yet'; const au = L.querySelector('button'); au.textContent = 'Auto-classify ' + (G.au.cls ? 'on' : 'off'); au.className = G.au.cls ? 'on' : ''; au.onclick = () => { G.au.cls ^= 1; L.dataset.k = ''; delete L.dataset.down; panel(); };
-    for (const q of t) { const b = document.createElement('button'); b.dataset.i = q.id; b.className = 'tk'; b.innerHTML = '<svg class="sy" viewBox="18 14 164 140">' + symSvg(q) + '</svg><b></b><span></span><span></span>'; const s = b.children; s[1].textContent = label(q) + (q.k === 'torp' ? q.lost ? ' lost lock' : ' torpedo' : q.typ ? ' ' + T[q.typ].n : ''); s[2].textContent = km(dist(q)); s[3].textContent = dot(q.p, q.v) < 0 ? 'closing' : 'leaving'; L.append(b); } L.scrollTop = y; return; }
+  if (tab === 'df') return defence(); if (tab === 'cr') return crew(); if (tab === 'hm') return helmTab();
+  if (!sel) { const t = tracks(), L = $('lst'), key = t.map(q => q.id + q.cls + q.typ + Math.round(dist(q))).join(); if (L.dataset.k === key || L.dataset.down) return; L.dataset.k = key; const y = L.scrollTop; L.innerHTML = '<div id="lt"><p></p><button></button></div>'; L.querySelector('p').textContent = t.length ? t.length + (G.fl ? ' tracked' : t.length > 1 ? ' contacts' : ' contact') : 'No contacts yet'; const au = L.querySelector('button'); au.hidden = !!G.fl; au.textContent = 'Auto-classify ' + (G.au.cls ? 'on' : 'off'); au.className = G.au.cls ? 'on' : ''; au.onclick = () => { G.au.cls ^= 1; L.dataset.k = ''; delete L.dataset.down; panel(); };
+    for (const q of t) { const b = document.createElement('button'); b.dataset.i = q.id; b.className = 'tk'; b.innerHTML = '<svg class="sy" viewBox="18 14 164 140">' + symSvg(q) + '</svg><b></b><span></span><span></span>'; const s = b.children; s[1].textContent = label(q) + (q.k === 'torp' ? q.lost ? ' lost lock' : ' torpedo' : q.typ ? ' ' + T[q.typ].n : ''); s[2].textContent = km(dist(q)); s[3].textContent = G.fl && q.sd === 'F' ? 'allied' : dot(q.p, q.v) < 0 ? 'closing' : 'leaving'; L.append(b); } L.scrollTop = y; return; }
   if (!e) return; const torp = e.k === 'torp'; $('hs').innerHTML = symSvg(e); const nm = nameOf(e), H = $('hn'); if (H.dataset.t !== e.id + nm) { H.dataset.t = e.id + nm; H.textContent = label(e); const s = document.createElement('small'); s.textContent = nm; H.append(s); }
   if (tab === 'id') {
-    txt($('r1'), km(dist(e)) + (dot(e.p, e.v) < 0 ? ', closing' : ', leaving')); txt($('r2'), kms(len(e.v)) + (jammed(e) ? ', jammed' : jam(e) > .12 ? ', jamming' : '')); txt($('r3'), torp ? 'Torpedo drive' : e.trk < 5 ? 'Reading…' : cap(driveOf(e.k))); txt($('r4'), torp ? 'No crew' : hailTxt(e));
-    const D = DEF(e.k); txt($('r5'), torp ? 'Live warhead' : e.scan ? (D.sh ? 'Shield ' + Math.round(e.sh / D.sh * 100) + '%, hull ' : 'Hull ') + Math.max(0, Math.round(e.hp / D.hp * 100)) + '%' : 'Scan to see'); txt($('aS'), e.scan ? 'Scanned' : e.scT ? 'Scanning' : dist(e) > 220 ? 'Too far' : 'Scan'); $('aS').disabled = !!e.scan || !!e.scT || dist(e) > 220; txt($('aH'), e.hail ? 'Hailed' : 'Hail'); $('aH').disabled = !!e.hail || torp; $('aT').disabled = torp; for (const b of $('cl').children) { b.classList.toggle('on', b.dataset.c === e.cls); b.disabled = torp; } cloud($('eo'), e, performance.now() / 1000);
+    const V0 = len(add(e.v, G.me.v)), ge = e.ac ? len(e.ac) / G0 : 0; txt($('r2'), kms(V0) + (ge > .15 ? ', burning ' + ge.toFixed(1) + ' G' : ', coasting')); const jx = (jammed(e) ? ', jammed' : jam(e) > .12 ? ', jamming' : ''); txt($('r6'), torp ? '120 G drive' : e.typ || e.scan ? 'up to ' + (T[e.typ || e.k].g) + ' G' + (T[e.typ || e.k].uc ? ', no crew' : '') + jx : 'Unknown' + jx); txt($('r1'), km(dist(e)) + ', ' + (dot(e.p, e.v) < 0 ? 'closing ' : 'opening ') + kms(Math.abs(dot(nrm(e.p), e.v)))); $('cl').hidden = !!G.fl; $('aH').hidden = $('aT').hidden = !!G.fl; $('aS').hidden = !!G.fl; $('fx').hidden = !G.fl; $('r4').previousElementSibling.textContent = G.fl ? 'Target' : 'Hail'; if (G.fl) { const on = G.foc === e.id; txt($('aF'), e.sd === 'H' ? on ? 'Allies are attacking it' : 'Allies, attack this' : 'Allied ship'); $('aF').disabled = e.sd !== 'H' || torp; $('aF').classList.toggle('on', on); }  txt($('r3'), torp ? 'Torpedo drive' : e.trk < 5 ? 'Reading…' : cap(driveOf(e.k))); txt($('r4'), G.fl && !torp ? e.go === 0 ? 'None' : e.tg ? 'T-' + ent(e.tg)?.num : e.sd === 'H' ? 'Your ship' : 'None' : torp ? 'No crew' : hailTxt(e));
+    const D = DEF(e.k); txt($('r5'), torp ? 'Live warhead' : e.scan ? (D.sh ? 'Shield ' + Math.round(e.sh / D.sh * 100) + '%, hull ' : 'Hull ') + Math.max(0, Math.round(e.hp / D.hp * 100)) + '%' : 'Scan to see'); txt($('aS'), e.scan ? 'Scanned' : e.scT ? 'Scanning' : dist(e) > 2200 ? 'Too far' : 'Scan'); $('aS').disabled = !!e.scan || !!e.scT || dist(e) > 2200; txt($('aH'), e.hail ? 'Hailed' : 'Hail'); $('aH').disabled = !!e.hail || torp; $('aT').disabled = torp; for (const b of $('cl').children) { b.classList.toggle('on', b.dataset.c === e.cls); b.disabled = torp; } cloud($('eo'), e, performance.now() / 1000);
   } else {
     const af = $('af'); if (af.dataset.k !== '' + G.au.fire) { af.dataset.k = '' + G.au.fire; af.innerHTML = 'Auto fire<br>' + (G.au.fire ? 'on' : 'off'); af.classList.toggle('on', !!G.au.fire); }
     txt($('wy'), doneShot() ? 'Report' : 'Details'); const lv = armed(); for (const b of $('wp').children) { const k = b.dataset.w, o = G.w[k] ? seeded(() => odds(k, e)) : { no: 'Empty' }, s = b.children[1].children; b.classList.toggle('on', k === ammo); txt(s[0], '×' + G.w[k]); txt(s[2], o.no || Math.round(o.hit * 100) + '% hit'); if (k === ammo) { const why = canFire(k, e) || o.no || ''; $('fire').disabled = !!why; txt($('fire'), why ? why === 'Loading' ? 'Loading, ' + Math.ceil(G.rl[k] - G.t) + ' s' : why === 'Mark hostile' ? 'Mark it hostile first' : why === 'Too far' ? 'Out of range, reaches ' + W[k].rng + ' km' : why : 'Fire ' + W[k].n.toLowerCase()); const wR = W[k].R; if (lv) { $('fire').disabled = false; txt($('fire'), 'Detonate now'); } const near = wR && !o.no ? inBlast(k, e, o.T) : [], bad = near.filter(q => q.cls !== 'H'), own = wR && dist(e) < wR * 1.1; $('wd').style.color = wR && (bad.length || own) ? 'var(--H)' : '';
@@ -800,7 +973,7 @@ function panel() {
 }
 function advice(k, e) { const D = T[e.typ]; if (k === 'lance' && D.mir) return 'Mirror coating reflects most of the beam.'; if (k === 'flak' && D.ar) return 'Its armour stops flak.'; if (k === 'burst' && D.ar === 2) return 'Heavy armour stops most fragments.'; if (k === 'seek' && D.pd > .4) return 'It can shoot down most seekers.'; if (k === 'slug' && D.L < 40) return 'Small and quick, hard to hit with slugs.'; if (k === 'slug' && D.ar) return 'Slugs pierce its armour.'; if (k === 'ion') return 'Stops the ship and spares the crew.'; return ''; }
 $('lst').onpointerdown = () => { $('lst').dataset.down = 1; }; for (const v of ['pointerup', 'pointercancel']) addEventListener(v, () => setTimeout(() => delete $('lst').dataset.down, 60)); $('lst').onclick = e => { const b = e.target.closest('.tk'); if (b) choose(+b.dataset.i); };
-const act = f => () => { audio(); const e = ent(sel); if (e && !e.dead) { f(e); if (!speed && !clip) setSpeed(1); panel(); } }; $('aS').onclick = act(scan); $('aH').onclick = act(hail);
+const act = f => () => { audio(); const e = ent(sel); if (e && !e.dead) { f(e); if (!speed && !clip) setSpeed(1); panel(); } }; $('aS').onclick = act(scan); $('aH').onclick = act(hail); $('aF').onclick = act(e => { G.foc = G.foc === e.id ? 0 : e.id; if (G.foc) for (const o of G.ents) if (o.sd === 'F') o.tgT = 0; });
 $('cl').onclick = v => { const c = v.target.dataset.c, e = ent(sel); if (c && e) { classify(e, e.cls === c ? 'U' : c); panel(); } };
 $('wp').onclick = v => { const b = v.target.closest('button'); if (!b) return; ammo = b.dataset.w; prev = null; if (clip) closeClip(); if (view !== '3') setView('3'); panel(); };
 $('af').onclick = () => { G.au.fire ^= 1; hooks.log({ m: G.au.fire ? 'Auto fire on, only at ships marked hostile' : 'Auto fire off' }); panel(); };
@@ -808,9 +981,9 @@ $('fire').onclick = () => { audio(); if (armed()) { watch = armed().id; blowNow(
 
 // ---- type sheet
 $('aT').onclick = () => {
-  const e = ent(sel); if (!e) return; before = speed; setSpeed(0); sheet = true; $('ident').hidden = false; $('ident').scrollTop = 0; const h = $('it'); h.textContent = 'What is ' + label(e) + '?'; const sm = document.createElement('small'); sm.textContent = kms(len(e.v)) + (e.trk < 5 ? '' : ', ' + driveOf(e.k)); h.append(sm);
+  const e = ent(sel); if (!e) return; before = speed; setSpeed(0); sheet = true; $('ident').hidden = false; $('ident').scrollTop = 0; const h = $('it'); h.textContent = 'What is ' + label(e) + '?'; const sm = document.createElement('small'); sm.textContent = kms(len(add(e.v, G.me.v))) + (e.trk < 5 ? '' : ', ' + driveOf(e.k)); h.append(sm);
   const g = $('ic'); g.textContent = ''; for (const f of [FAC[S.f].foe, 'N', S.f]) { const c = f === 'N' ? 'N' : f === S.f ? 'F' : 'H', t = document.createElement('h3'); t.textContent = (f === 'N' ? 'Civilian' : FAC[f].n) + ', ' + sideN[c].toLowerCase(); t.style.color = CC[c]; const s = document.createElement('small'); s.textContent = f === 'N' ? 'Unarmed traffic' : cap(FAC[f].drive) + ', ' + FAC[f].trait; t.append(s); g.append(t);
-    for (const k of Object.keys(T).filter(k => T[k].f === f)) { const D = T[k], b = document.createElement('button'), p = document.createElement('canvas'), n = document.createElement('b'), i = document.createElement('span'); p.width = 340; p.height = 170; portrait(p, k); n.textContent = D.n; i.textContent = cap(D.c) + ', ' + D.L + ' m, about ' + kms(D.v) + (f === 'N' ? '. ' + cap(D.drive) : ''); b.append(p, n, i); b.onclick = () => { classify(e, c, k); shut(); }; g.append(b); } }
+    for (const k of Object.keys(T).filter(k => T[k].f === f)) { const D = T[k], b = document.createElement('button'), p = document.createElement('canvas'), n = document.createElement('b'), i = document.createElement('span'); p.width = 340; p.height = 170; portrait(p, k); n.textContent = D.n; i.textContent = cap(D.c) + ', ' + D.L + ' m, ' + D.g + ' G' + (D.uc ? ', no crew' : '') + ', about ' + kms(D.v * 10) + (f === 'N' ? '. ' + cap(D.drive) : ''); b.append(p, n, i); b.onclick = () => { classify(e, c, k); shut(); }; g.append(b); } }
 };
 const shut = () => { $('ident').hidden = true; sheet = false; setSpeed(before); panel(); }; $('ix').onclick = shut;
 
@@ -832,35 +1005,45 @@ function draw3(w, h, dt) {
 }
 
 // ---- home and debrief
-let hs = SHIPS.find(s => s.id === career.ship), heroG = null; const lvl = () => Math.min(12, 1 + career.wins);
+let hs = SHIPS.find(s => s.id === career.ship), heroG = null; const lvl = f => Math.min(12, 1 + ((f ?? career.mode) ? career.fw : career.wins)); const goal = () => G.fl ? 'Destroy all ' + G.goal + ' ' + FAC[FAC[S.f].foe].n + ' ships' : 'Destroy ' + G.goal + ' ' + FAC[FAC[S.f].foe].n + ' ships';
 function seg_(id, vals, cur, fn) { const n = $(id); n.textContent = ''; for (const [v, l] of vals) { const b = document.createElement('button'); b.textContent = l; b.className = v === cur ? 'on' : ''; b.onclick = () => { fn(v); home(); }; n.append(b); } }
 function home() {
-  seg_('sF', Object.entries(FAC).map(([k, f]) => [k, f.n]), hs.f, v => { hs = SHIPS.find(s => s.f === v && s.t === hs.t); }); seg_('sT', ['Frigate', 'Destroyer', 'Cruiser'].map(v => [v, v]), hs.t, v => { hs = SHIPS.find(s => s.f === hs.f && s.t === v); });
-  $('sn').textContent = hs.n; $('sd').textContent = 'Shield ' + hs.sh + ', hull ' + hs.hp + ', armour stops ' + Math.round(100 - hs.arm * 100) + '%. ' + FAC[hs.f].n + ' ' + hs.t.toLowerCase() + ', ' + T[hs.k].L + ' m. At war with the ' + FAC[FAC[hs.f].foe].n + '.'; const u = $('ws'); u.textContent = ''; for (const k in hs.w) { const li = document.createElement('li'), s = document.createElement('span'); li.textContent = W[k].n; s.textContent = '×' + hs.w[k]; li.append(s); u.append(li); }
-  let sv = store.get('save'); if (sv && sv.v !== 2) sv = null; const q = sv && SHIPS.find(s => s.id === sv.ship); $('res').hidden = !q; if (q) $('res').textContent = 'Resume ' + q.n + ', ' + sv.kills + ' of ' + sv.goal; $('car').textContent = career.wins + career.lost ? 'Won ' + career.wins + ', lost ' + career.lost + ', best score ' + career.best + '. Next mission is level ' + lvl() + '.' : 'You start at level 1. Each win raises the level.'; hero();
+  seg_('sM', [[0, 'Patrol'], [1, 'Fleet battle']], career.mode ? 1 : 0, v => { career.mode = v; store.set('career', career); }); $('md').textContent = career.mode ? 'Combat only. Every ship is identified, and allied ships fight beside you.' : 'Identify each contact first. Civilians and allies cross your sector.';
+  seg_('sF', Object.entries(FAC).map(([k, f]) => [k, f.n]), hs.f, v => { hs = SHIPS.find(s => s.f === v && s.t === hs.t); }); seg_('sT', ['Frigate', 'Destroyer', 'Cruiser', 'Uncrewed'].map(v => [v, v]), hs.t, v => { hs = SHIPS.find(s => s.f === hs.f && s.t === v); });
+  $('sn').textContent = hs.n; $('sd').textContent = 'Shield ' + hs.sh + ', hull ' + hs.hp + ', armour stops ' + Math.round(100 - hs.arm * 100) + '%. ' + FAC[hs.f].n + ' ' + hs.t.toLowerCase() + ', ' + T[hs.k].L + ' m. ' + (T[hs.k].uc ? 'No crew: holds ' + T[hs.k].g + ' G, but all stations work at 80%. ' : 'Crew works up to ' + T[hs.k].g + ' G, with ' + TECH[hs.f] + '. ') + 'At war with the ' + FAC[FAC[hs.f].foe].n + '.'; const u = $('ws'); u.textContent = ''; for (const k in hs.w) { const li = document.createElement('li'), s = document.createElement('span'); li.textContent = W[k].n; s.textContent = '×' + hs.w[k]; li.append(s); u.append(li); }
+  let sv = store.get('save'); if (sv && sv.v !== 3) sv = null; const q = sv && SHIPS.find(s => s.id === sv.ship); $('res').hidden = !q; if (q) $('res').textContent = 'Resume ' + (sv.fl ? 'battle, ' : 'patrol, ') + q.n + ', ' + sv.kills + ' of ' + sv.goal; $('car').textContent = (career.mode ? career.fw + career.fl : career.wins + career.lost) ? 'Won ' + (career.mode ? career.fw : career.wins) + ', lost ' + (career.mode ? career.fl : career.lost) + ', best score ' + (career.mode ? career.fb : career.best) + '. Next mission is level ' + lvl() + '.' : 'You start at level 1. Each win raises the level.'; hero();
 }
 function hero() { const r = Math.random; let s = 4242; Math.random = () => (s = s * 16807 % 2147483647) / 2147483647; const n = []; for (let i = 0; i <= NP; i++) { const u = i / NP; n.push([u * 100, 0, Math.sin(u * 2.2) * 2.4]); } const B = basis([1, 0, 0]); heroG = { w: 'flak', T: 12, n, B, R: .1, d: 100, tb: 1, pre: 1, k: hs.k, L: 150, p0: [78, 0, 2.2], v0: [0, 0, 0], f: [-.5, .8, .25], eps: [[0, 0, 0]], bh: 0, r: rounds('flak', 12, .047, B, 64) }; Math.random = r; }
 function goHome() { running = false; clip = null; $('rp').hidden = true; $('home').hidden = false; $('end').hidden = true; $('home').scrollTop = 0; home(); }
 function begin(msg) {
-  audio(); career.ship = S.id; store.set('career', career); logs.length = 0; clip = null; sel = 0; watch = 0; $('cr').textContent = ''; $('df').textContent = ''; room = 'guns'; prev = null; range = 190; $('rp').hidden = true; $('zm').hidden = false; $('home').hidden = $('end').hidden = true; $('lst').dataset.k = '';
+  audio(); career.ship = S.id; store.set('career', career); logs.length = 0; clip = null; sel = 0; watch = 0; $('cr').textContent = ''; $('df').textContent = ''; $('hm').textContent = ''; room = 'guns'; prev = null; range = G.fl ? 3400 : 1900; R1 = 0; $('rp').hidden = true; $('zm').hidden = false; $('home').hidden = $('end').hidden = true; $('lst').dataset.k = '';
   const p = $('wp'); p.textContent = ''; for (const k in S.w) { const b = document.createElement('button'); b.dataset.w = k; b.innerHTML = '<span></span><small><span></span><br><span></span></small>'; b.children[0].textContent = W[k].b; p.append(b); } p.className = ''; ammo = Object.keys(S.w)[0]; setCam('side'); setTab('id'); setView('2'); setSpeed(1); running = true; hooks.log({ m: msg }); panel();
 }
 // ---- defence tab
 const DF = [
-  ['ecm', 'ECM', () => G.ew.ecm, () => 'Spoils enemy aim', () => { G.ew.ecm ^= 1; }], ['oecm', 'OECM', () => G.ew.oecm, () => { const e = ent(G.ew.oecm ? G.ew.tgt : sel); return G.ew.oecm ? 'Jamming T-' + e?.num + (e && dist(e) > 200 ? ', too far' : '') : e && e.k !== 'torp' ? 'Jam T-' + e.num + ', reach 200 km' : 'Select a contact first'; }, () => { const e = ent(sel); if (G.ew.oecm) G.ew.oecm = 0; else if (e && e.k !== 'torp' && !e.dead) { G.ew.oecm = 1; G.ew.tgt = e.id; } }],
-  ['eccm', 'ECCM', () => G.ew.eccm, () => G.ents.some(e => !e.dead && (T[e.k]?.ecm || 0) > .12 && e.sd === 'H' && !jammed(e)) ? 'You are being jammed' : 'No jamming now', () => { G.ew.eccm ^= 1; }], ['ic', 'Interceptors', () => G.au.ic, () => 'Automatic, reach 75 km', () => { G.au.ic ^= 1; }, () => '×' + G.ic],
-  ['pd', 'Point defence', () => G.au.pd, () => 'Automatic, reach 16 km', () => { G.au.pd ^= 1; }], ['dc', 'Launch decoy', () => 0, () => { const n = G.ents.filter(e => e.k === 'torp' && !e.dead && !e.lost).length; return n ? n + (n > 1 ? ' torpedoes' : ' torpedo') + ' coming in' : 'No torpedoes now'; }, decoy, () => '×' + G.dc], ['bo', 'Boost shield', () => 0, () => 'Adds 30%, uses 35 power', boost], ['af', 'Auto fire', () => G.au.fire, () => 'At ships marked hostile', () => { G.au.fire ^= 1; }]];
+  ['ecm', 'ECM', () => G.ew.ecm, () => 'Spoils enemy aim', () => { G.ew.ecm ^= 1; }], ['oecm', 'OECM', () => G.ew.oecm, () => { const e = ent(G.ew.oecm ? G.ew.tgt : sel); return G.ew.oecm ? 'Jamming T-' + e?.num + (e && dist(e) > 2000 ? ', too far' : '') : e && e.k !== 'torp' && e.sd !== 'F' ? 'Jam T-' + e.num + ', reach 2,000 km' : 'Select a contact first'; }, () => { const e = ent(sel); if (G.ew.oecm) G.ew.oecm = 0; else if (e && e.k !== 'torp' && !e.dead && !(G.fl && e.sd === 'F')) { G.ew.oecm = 1; G.ew.tgt = e.id; } }],
+  ['eccm', 'ECCM', () => G.ew.eccm, () => G.ents.some(e => !e.dead && (T[e.k]?.ecm || 0) > .12 && e.sd === 'H' && !jammed(e)) ? 'You are being jammed' : 'No jamming now', () => { G.ew.eccm ^= 1; }], ['ic', 'Interceptors', () => G.au.ic, () => 'Automatic, reach 750 km', () => { G.au.ic ^= 1; }, () => '×' + G.ic],
+  ['pd', 'Point defence', () => G.au.pd, () => 'Automatic, reach 160 km', () => { G.au.pd ^= 1; }], ['dc', 'Launch decoy', () => 0, () => { const n = G.ents.filter(e => e.k === 'torp' && e.sd === 'H' && !e.tg && !e.dead && !e.lost).length; return n ? n + (n > 1 ? ' torpedoes' : ' torpedo') + ' coming in' : 'No torpedoes now'; }, decoy, () => '×' + G.dc], ['bo', 'Boost shield', () => 0, () => 'Adds 30%, uses 35 power', boost], ['af', 'Auto fire', () => G.au.fire, () => 'At ships marked hostile', () => { G.au.fire ^= 1; }]];
 function bar(p, n, v, m) { let d = p.querySelector('[data-b="' + n + '"]'); if (!d) { d = document.createElement('div'); d.dataset.b = n; d.innerHTML = '<span></span> <b></b><span class="bar"><i></i></span>'; d.children[0].textContent = n; p.append(d); } txt(d.children[1], Math.max(0, Math.ceil(v / m * 100)) + '%'); d.querySelector('i').style.width = clamp(v / m * 100, 0, 100) + '%'; }
 function defence() {
   bar($('db'), 'Power', G.pw, 100); bar($('db'), 'Shield', G.sh, S.sh); bar($('db'), 'Hull', G.hp, S.hp); const p = $('df'); if (!p.children.length) for (const [id] of DF) { const b = document.createElement('button'); b.dataset.d = id; b.innerHTML = '<b><span></span><span></span></b><small></small>'; p.append(b); }
   DF.forEach(([id, n, on, tx, , ct], i) => { const b = p.children[i], s = b.firstChild.children; txt(s[0], n); txt(s[1], ct ? ct() + (id === 'ic' ? on() ? ' on' : ' off' : '') : id === 'bo' ? '' : on() ? 'on' : 'off'); txt(b.children[1], tx()); b.classList.toggle('on', !!on()); b.disabled = id === 'dc' && !G.dc || id === 'bo' && (G.pw < 35 || G.sh >= S.sh); });
 }
 $('df').onclick = e => { const b = e.target.closest('button'); if (b) { audio(); DF.find(d => d[0] === b.dataset.d)[4](); defence(); } };
+// ---- helm tab
+const HB = ['close', 'match', 'open', 'cross', 'stop', 'coast'];
+function helmTab() {
+  const p = $('hm'), M = G.me, D = T[S.k], e = navT(); if (!p.children.length) p.innerHTML = '<p></p><div class="gl"><button data-g="-1" aria-label="Less thrust">−</button><div><span><b></b><em></em></span><span class="gb"><i></i><u></u></span></div><button data-g="1" aria-label="More thrust">+</button></div><div id="ho">' + HB.map(k => '<button data-o="' + k + '">' + ORD[k] + '</button>').join('') + '</div><div class="ge"><button data-e="1"><b></b><small></small></button><div><span>Fuel <b></b></span><span class="bar"><i></i></span></div></div>';
+  const [a, g, o, x] = p.children, r = e && -dot(nrm(e.p), e.v); txt(a, 'Speed ' + kms(len(M.v)) + (e ? '. T-' + e.num + ' at ' + km(dist(e)) + ', ' + (r > 0 ? 'closing ' : 'opening ') + kms(Math.abs(r)) : '') + '.' + (gFac() < .995 ? ' Crew works at ' + pc(gFac()) + '.' : ''));
+  const over = M.felt > D.g * 1.02 && !S.uc; txt(g.querySelector('b'), 'Thrust ' + M.set.toFixed(1) + ' G'); txt(g.querySelector('em'), 'now ' + M.felt.toFixed(1) + (S.uc ? ', limit ' : ', crew limit ') + D.g); const w = g.querySelector('.gb'); w.children[0].style.width = clamp(M.felt / D.gm * 100, 0, 100) + '%'; w.children[0].style.background = over ? 'var(--H)' : ''; w.children[1].style.left = D.g / D.gm * 100 + '%'; w.children[1].hidden = S.uc;
+  const q = g.querySelectorAll('button'); q[0].disabled = M.set <= .5; q[1].disabled = M.set >= D.gm; for (const b of o.children) b.classList.toggle('on', b.dataset.o === M.ord); const b = x.children[0]; b.classList.toggle('on', !!M.ev); txt(b.children[0], 'Evade ' + (M.ev ? 'on' : 'off')); txt(b.children[1], M.dod ? 'Dodging at ' + (M.lat || 0).toFixed(1) + ' G' : 'Dodges when shot at'); txt(x.querySelector('span b'), pc(M.dv / M.dv0)); x.querySelector('i').style.width = M.dv / M.dv0 * 100 + '%';
+}
+$('hm').onclick = v => { const b = v.target.closest('button'); if (!b) return; audio(); const M = G.me; if (b.dataset.g) M.set = clamp(M.set + b.dataset.g * .5, .5, T[S.k].gm); else if (b.dataset.o) { order(b.dataset.o, sel); if (!speed && !clip) setSpeed(1); } else M.ev ^= 1; helmTab(); };
 // ---- crew tab
 let room = 'guns';
 function crew() {
   const p = $('cr'); if (!p.children.length) { p.innerHTML = '<p></p><canvas id="cx" role="img" aria-label="Cross section of your ship"></canvas><div class="st"><button class="nm"><span><span></span><em></em></span><span class="bar"><i></i></span></button><button data-n="-1" aria-label="One team less">−</button><b></b><button data-n="1" aria-label="One team more">+</button></div><div class="ps"><button data-p="attack">Attack</button><button data-p="defend">Defend</button><button data-p="repair">Repair</button></div>'; }
-  const c = G.cr, fr = freeTeams(), k = room, y = G.sy[k], [t, , d] = p.children, n = d.querySelector('.nm'), sy = Object.values(G.sy); txt(t, c.fit + ' of ' + c.n + ' fit' + (c.hurt ? ', ' + c.hurt + ' injured' : '') + (c.dead ? ', ' + c.dead + ' lost' : '') + '. ' + (fr ? fr + ' team' + (fr > 1 ? 's' : '') + ' free.' : 'All ' + S.tm + ' teams busy.'));
+  const c = G.cr, fr = freeTeams(), k = room, y = G.sy[k], [t, , d] = p.children, n = d.querySelector('.nm'), sy = Object.values(G.sy); txt(t, S.uc ? 'No crew aboard. Repair robots: ' + (fr ? fr + ' team' + (fr > 1 ? 's' : '') + ' free.' : 'all ' + S.tm + ' teams busy.') : c.fit + ' of ' + c.n + ' fit' + (c.hurt ? ', ' + c.hurt + ' injured' : '') + (c.dead ? ', ' + c.dead + ' lost' : '') + '. ' + (fr ? fr + ' team' + (fr > 1 ? 's' : '') + ' free.' : 'All ' + S.tm + ' teams busy.'));
   const low = Object.keys(SYS).sort((a, b) => G.sy[a].h - G.sy[b].h)[0]; txt(n.querySelector('span span'), SYS[k] || POSTS[k]); n.querySelector('.bar').hidden = !y; n.classList.toggle('bad', !!y && (y.h < 50 || y.f > 0)); if (y) n.querySelector('i').style.width = y.h + '%';
   txt(n.querySelector('em'), y ? (y.f ? 'Fire, ' : '') + Math.round(y.h) + '%, output ' + Math.round(eff(k) * 100) + '%' : k === 'medical' ? c.hurt ? c.hurt + ' in care' : 'Nobody injured' : sy.some(q => q.f) ? 'Fighting fire' : sy.some(q => q.h < 100) ? 'Repairing ' + SYS[G.pri && G.sy[G.pri].h < 100 ? G.pri : low].toLowerCase() : G.hp < S.hp * .8 ? 'Patching the hull' : 'Nothing to repair');
   const re = k === 'reactor'; txt(d.querySelector('b'), re ? '' : '' + G.tm[k]); const q = d.querySelectorAll('[data-n]'); q[0].disabled = re || !G.tm[k]; q[1].disabled = re || !fr || G.tm[k] > 5; drawCut();
@@ -883,15 +1066,15 @@ function openCalc(id) {
 }
 const doneShot = () => { const g = shown(); return g && g.res && g.res !== 'gone' ? g : null; };
 $('wy').onclick = () => openCalc(doneShot()?.id || 0); $('cz').onclick = () => { $('calc').hidden = true; sheet = false; setSpeed(clip ? 0 : before); };
-$('go').onclick = () => { newGame(hs.id, lvl()); begin('Destroy ' + G.goal + ' ' + FAC[FAC[S.f].foe].n + ' ships'); }; $('res').onclick = () => { try { restore(store.get('save')); begin('Mission resumed'); } catch (e) { store.del('save'); home(); } }; $('en').onclick = () => { newGame(S.id, lvl()); begin('Destroy ' + G.goal + ' ' + FAC[FAC[S.f].foe].n + ' ships'); };
+$('go').onclick = () => { newGame(hs.id, lvl(), career.mode); begin(goal()); }; $('res').onclick = () => { try { restore(store.get('save')); begin('Mission resumed'); } catch (e) { store.del('save'); home(); } }; $('en').onclick = () => { newGame(S.id, lvl(G.fl), G.fl); begin(goal()); };
 $('eh').onclick = goHome; $('mn').onclick = () => { if (G.over) return; save(); goHome(); }; $('hlp').onclick = () => { $('about').hidden = false; $('about').scrollTop = 0; }; $('ax').onclick = () => { $('about').hidden = true; };
 for (const k of AMMO) { const a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = W[k].n; b.textContent = W[k].tip + ' Reaches ' + W[k].rng + ' km.'; $('ad').append(a, b); }
 function save() { if (running && G && !G.over) store.set('save', G); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) { save(); if (running && !clip && !sheet) setSpeed(0); } }); addEventListener('pagehide', save); setInterval(save, 8000);
 function debrief() {
-  running = false; clip = null; store.del('save'); const w = G.over === 'win'; w ? career.wins++ : career.lost++; career.best = Math.max(career.best, G.score); career.ids += G.stat.id; store.set('career', career);
-  $('et').textContent = w ? 'Sector clear' : G.over === 'lost' ? 'Ship lost' : 'Relieved of duty'; $('ep').textContent = w ? S.n + ' stopped ' + G.kills + ' hostile ships.' : G.over === 'lost' ? S.n + ' was destroyed after ' + G.kills + ' of ' + G.goal + ' targets.' : 'You fired on too many ships that were not your enemy.';
-  const t = $('eb'); t.textContent = ''; for (const [a, b] of [['Score', G.score], ['Best score', career.best], ['Hostile ships stopped', G.kills + ' of ' + G.goal], ['Types named correctly', G.stat.id], ['Shots that hit', G.stat.hits + ' of ' + G.stat.shots], ['Neutral losses', G.stat.nk], ['Allied losses', G.stat.ff], ['Hull left', Math.ceil(Math.max(0, G.hp) / S.hp * 100) + '%']]) { const r = t.insertRow(); r.insertCell().textContent = a; r.insertCell().textContent = b; } $('en').textContent = w ? 'Next mission, level ' + lvl() : 'Try again'; $('end').hidden = false; $('end').scrollTop = 0;
+  running = false; clip = null; store.del('save'); const w = G.over === 'win'; if (G.fl) { w ? career.fw++ : career.fl++; career.fb = Math.max(career.fb, G.score); career.mode = 1; } else { w ? career.wins++ : career.lost++; career.best = Math.max(career.best, G.score); } career.ids += G.stat.id; store.set('career', career);
+  $('et').textContent = w ? G.fl ? 'Battle won' : 'Sector clear' : G.over === 'lost' ? 'Ship lost' : 'Relieved of duty'; $('ep').textContent = w ? G.fl ? 'All ' + G.kills + ' enemy ships are out of the fight.' : S.n + ' stopped ' + G.kills + ' hostile ships.' : G.over === 'lost' ? S.n + ' was destroyed after ' + G.kills + ' of ' + G.goal + ' targets.' : 'You fired on too many ships that were not your enemy.';
+  const t = $('eb'); t.textContent = ''; for (const [a, b] of [['Score', G.score], ['Best score', G.fl ? career.fb : career.best], ['Hostile ships stopped', G.kills + ' of ' + G.goal], ...(G.fl ? [['Allied ships left', G.al + ' of ' + G.an]] : [['Types named correctly', G.stat.id]]), ['Shots that hit', G.stat.hits + ' of ' + G.stat.shots], ...(G.fl ? [['Allies hit by you', G.stat.ff]] : [['Neutral losses', G.stat.nk], ['Allied losses', G.stat.ff]]), ['Hull left', Math.ceil(Math.max(0, G.hp) / S.hp * 100) + '%']]) { const r = t.insertRow(); r.insertCell().textContent = a; r.insertCell().textContent = b; } $('en').textContent = w ? (G.fl ? 'Next battle, level ' : 'Next mission, level ') + lvl(G.fl) : 'Try again'; $('end').hidden = false; $('end').scrollTop = 0;
 }
 
 // ---- main loop
