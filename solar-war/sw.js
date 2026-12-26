@@ -1,9 +1,9 @@
 // Change VERSION whenever a file changes, so phones fetch the new copy.
-const VERSION = 'solar-war-18';
+const VERSION = 'solar-war-19';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 // Pictures have a cache of their own, so a new version of the game fetches only the pictures that are new.
 const PICC = 'solar-war-pics';
-const PICS = ["./faction-compact.webp?2ba717", "./faction-directorate.webp?31e1c5", "./faction-league.webp?58df5c", "./faction-union.webp?6f3364", "./title.webp?912adf"];
+const PICS = ["./faction-compact.webp?2ba717", "./faction-directorate.webp?31e1c5", "./faction-league.webp?58df5c", "./faction-union.webp?6f3364", "./title.webp?912adf", "./world-callisto.webp?622db5", "./world-ceres.webp?9f847f", "./world-earth.webp?2d0b66", "./world-enceladus.webp?3163fd", "./world-ganymede.webp?ed08df", "./world-hektor.webp?fa77cd", "./world-hygiea.webp?05f727", "./world-luna.webp?5c1945", "./world-mars.webp?e0d345", "./world-mercury.webp?0983d7", "./world-pallas.webp?644d4e", "./world-phobos.webp?41eef1", "./world-rhea.webp?40d9f9", "./world-titan.webp?7a5d99", "./world-titania.webp?63c63c", "./world-triton.webp?5409a6", "./world-venus.webp?e91a4e", "./world-vesta.webp?78b1ff"];
 async function pictures() {
   const c = await caches.open(PICC), want = new Set(PICS.map(p => new URL(p, location).href));
   for (const r of await c.keys()) if (!want.has(r.url)) await c.delete(r);
