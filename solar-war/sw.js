@@ -1,5 +1,5 @@
 // Change VERSION whenever a file changes, so phones fetch the new copy.
-const VERSION = 'solar-war-21';
+const VERSION = 'solar-war-22';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 // Pictures have a cache of their own, so a new version of the game fetches only the pictures that are new.
 const PICC = 'solar-war-pics';
