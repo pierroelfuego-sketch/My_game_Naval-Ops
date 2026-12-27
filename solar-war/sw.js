@@ -1,5 +1,5 @@
 // Change VERSION whenever a file changes, so phones fetch the new copy.
-const VERSION = 'solar-war-33';
+const VERSION = 'solar-war-34';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 // Pictures have a cache of their own, so a new version of the game fetches only the pictures that are new.
 const PICC = 'solar-war-pics';
@@ -11,7 +11,7 @@ async function pictures() {
   const L = []; for (const p of PICS) if (!await c.match(p)) L.push(p);
   await Promise.all([0, 1, 2, 3].map(async () => { while (L.length) { const p = L.shift(); try { const r = await fetch(p); if (r.ok) await c.put(p, r); } catch { return; } } }));
 }
-self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(pictures).then(() => self.skipWaiting())));
+self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil((async () => {
   // Only this game's old copies: Cone of Fire may live at the same address.
   for (const n of await caches.keys()) if (n.startsWith('solar-war-') && n !== VERSION && n !== PICC) await caches.delete(n);
@@ -22,3 +22,5 @@ self.addEventListener('fetch', e => {
   if (new URL(e.request.url).pathname.endsWith('.webp')) return e.respondWith(caches.open(PICC).then(c => c.match(e.request).then(r => r || fetch(e.request).then(n => { if (n.ok) c.put(e.request, n.clone()); return n; }))));
   e.respondWith(caches.open(VERSION).then(c => c.match(e.request, { ignoreSearch: true })).then(r => r || fetch(e.request)));
 });
+// The game asks for the pictures once it runs, so a new version does not have to wait for them.
+self.addEventListener('message', e => { if (e.data === 'pics') e.waitUntil(pictures()); });
