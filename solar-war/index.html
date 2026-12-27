@@ -11031,7 +11031,7 @@ function bindScreen() {
 }
 
 // ---- versions: an open page asks for a newer version when it comes back to the front and every half hour, and says when one is ready. sw.js takes its number from VERN
-const VERN = 35.4; let updR = 0, updY = 0;
+const VERN = 35.41; let updR = 0, updY = 0;
 const updGo = () => { try { if (DI.D && !$('disc').hidden) saveD(); } catch {} location.reload(); };
 function updS() { for (const b of document.querySelectorAll('.upb')) { b.hidden = !updR; b.onclick = updGo; b.textContent = 'Update ready. Load the new version'; } for (const e of document.querySelectorAll('.vrn')) e.textContent = 'Version ' + VERN; if (updR && !$('disc').hidden) dUI(); }
 function startUpd() {
@@ -11234,7 +11234,9 @@ function intelP(p) {
 }
 // ---------- MORE THAN ONE VIEW OF THE SAME GAME: a second panel on wide screens, windows that show the same game at the same moment, panels of any width, and the size of the text ----------
 // SEC (screen.js) = this window is a companion of another one. The first window keeps the events, the battles and the calendar. Every window sends the whole game after each change
-const BCH = (() => { try { return new BroadcastChannel('solarwar'); } catch { return null; } })(), WID = Math.random().toString(36).slice(2);
+// Only on a computer. On a phone or a tablet the game is always one window, as it was before
+const PC = MOUSE && !/Android|iPhone|iPad|Mobi/i.test(navigator.userAgent) && !/Android|iOS/i.test(navigator.userAgentData?.platform || '');
+const BCH = !PC ? null : (() => { try { return new BroadcastChannel('solarwar'); } catch { return null; } })(), WID = Math.random().toString(36).slice(2);
 const MWS = { lk: '', lk0: '', seen: 0, n: 0, in: 0, main: '', bye: 0 };
 const mPost = m => { if (BCH) try { BCH.postMessage({ ...m, id: WID }); } catch {} };
 const mGame = () => !$('disc').hidden && DI.D ? 'd' : !$('camp').hidden && C && !C.tut && !tu ? 'c' : '';
@@ -11313,6 +11315,10 @@ function mGrip(root) { const g = el('div', 'grip'); g.title = 'Pull to change th
 // ---- the size of the text: by itself it grows with the window
 const TXS = [['', 'Automatic'], [.95, 'Small'], [1.08, 'Large'], [1.2, 'Larger'], [1.35, 'Largest']], mZoom = () => +opt.txt || (WIDE ? innerWidth >= 2300 ? 1.18 : innerWidth >= 1800 ? 1.07 : 1 : clamp(innerWidth / 390, 1, 1.12));
 function mSize() { const s = document.documentElement.style; s.setProperty('--tz', Math.round(mZoom() * 1000) / 1000); if (opt.pw && WIDE) s.setProperty('--pw', Math.min(opt.pw, innerWidth * .6) + 'px'); else s.removeProperty('--pw'); }
+// on a phone: when a forgotten tab comes back to the front and another one has played on, it quietly takes over the newer save
+const mRaw = k => { try { return localStorage.getItem('sol.' + k); } catch { return null; } }; let mWas = null;
+function mFresh() { const g = mGame(), k = g === 'd' ? 'disc' : 'camp', w = mWas; mWas = null; if (!g || !w || !mRaw(k) || w[k] === mRaw(k)) return; if (g === 'd') { $('evs').hidden = true; DI.D = store.get('disc'); openDisc(); } else if (!mLock()) mTake({ g: 'c', s: store.get('camp') }); }
+if (!PC) document.addEventListener('visibilitychange', () => { if (document.hidden) mWas = { disc: mRaw('disc'), camp: mRaw('camp') }; else mFresh(); });
 function bindMulti() {
   mGrip('disc'); mGrip('cin'); mSize(); addEventListener('resize', () => { mSize(); if (!$('disc').hidden && DI.D) p2Disc(); if (!$('camp').hidden && C) p2War(); }); for (const i of ['dnx', 'cend']) $(i).addEventListener('click', mAct, true); mBoot();
 }
